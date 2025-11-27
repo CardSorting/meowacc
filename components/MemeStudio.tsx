@@ -1,0 +1,396 @@
+import React, { useState, useRef, useEffect } from 'react';
+import { Y2KButton } from './Y2KButton';
+import { transformImage, analyzeImageStream } from '../services/gemini';
+import { MemeStyle } from '../types';
+
+export const MemeStudio: React.FC = () => {
+  const [view, setView] = useState<'studio' | 'output'>('studio');
+  const [file, setFile] = useState<File | null>(null);
+  const [preview, setPreview] = useState<string | null>(null);
+  const [generatedImage, setGeneratedImage] = useState<string | null>(null);
+  const [prompt, setPrompt] = useState<string>("");
+  
+  // Streaming & Log State
+  const [logContent, setLogContent] = useState<string>("");
+  const [isLogActive, setIsLogActive] = useState<boolean>(false);
+  const logContainerRef = useRef<HTMLDivElement>(null);
+
+  const [loading, setLoading] = useState<boolean>(false);
+  const [analyzing, setAnalyzing] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
+  const [selectedStyle, setSelectedStyle] = useState<MemeStyle>(MemeStyle.ANIME_CAT_GIRL);
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (logContainerRef.current) {
+      logContainerRef.current.scrollTop = logContainerRef.current.scrollHeight;
+    }
+  }, [logContent]);
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selectedFile = e.target.files?.[0];
+    if (selectedFile) {
+      setFile(selectedFile);
+      setGeneratedImage(null);
+      setError(null);
+      setLogContent("");
+      setIsLogActive(false);
+      setPrompt("");
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setPreview(reader.result as string);
+      };
+      reader.readAsDataURL(selectedFile);
+    }
+  };
+
+  const handleAnalyze = async () => {
+    if (!preview) return;
+    setAnalyzing(true);
+    setError(null);
+    setLogContent("");
+    setIsLogActive(true);
+    setPrompt(""); 
+
+    try {
+      let fullResponse = "";
+      await analyzeImageStream(preview, (chunk) => {
+        setLogContent(prev => prev + chunk);
+        fullResponse += chunk;
+      });
+
+      const parts = fullResponse.split("---FINAL_PROMPT---");
+      if (parts.length > 1) {
+        setPrompt(parts[1].trim());
+      } else {
+        setPrompt(fullResponse.slice(-100)); 
+      }
+    } catch (err: any) {
+      setError("Analysis module failure. Manual input required.");
+      setLogContent(prev => prev + "\n\n[SYSTEM ERROR]: UPLINK_LOST");
+    } finally {
+      setAnalyzing(false);
+    }
+  };
+
+  const handleGenerate = async () => {
+    if (!preview) return;
+
+    setView('output');
+    setLoading(true);
+    setError(null);
+
+    try {
+      let finalPrompt = "";
+      if (selectedStyle === MemeStyle.ANIME_CAT_GIRL) {
+        finalPrompt = `Transform this image into a super cute 2000s era anime style. 
+        ACTION: Convert the main subject into a moe anime character (nekomimi/cat girl optional).
+        STYLE: Flat cel-shading, pastel colors, soft lighting, 4:3 TV ratio.
+        DETAILS: Big sparkling eyes, blush, cute accessories, ribbons.
+        OVERLAYS: Floating hearts, sparkles, stars, and Japanese sound effects.
+        VIBE: Kawaii, energetic, magical girl.
+        USER INSTRUCTION: ${prompt}`;
+      } else if (selectedStyle === MemeStyle.RETRO_VAPORWAVE) {
+        finalPrompt = `Apply a heavy Vaporwave and Y2K aesthetic.
+        STYLE: Windows 95 UI elements, glitch art, pastel neon pink and mint lighting.
+        OBJECTS: Marble busts, dolphins, palm trees, cds.
+        FILTER: Soft haze, VHS scanlines, chromatic aberration.
+        USER INSTRUCTION: ${prompt}`;
+      } else if (selectedStyle === MemeStyle.DEEP_FRIED) {
+        finalPrompt = `Deep fry this image but make it 'sparkle fried'.
+        STYLE: High contrast, heavy JPEG artifacts, but with intense pink/purple saturation.
+        EFFECTS: Lens flares, glowing eyes, noise.
+        VIBE: Chaos energy, dank meme.
+        USER INSTRUCTION: ${prompt}`;
+      } else {
+        finalPrompt = `Edit this image based on the following instruction.
+        INSTRUCTION: ${prompt || "Make it a funny meme."}
+        Ensure the result is a high-quality visual transformation.`;
+      }
+
+      const result = await transformImage(preview, finalPrompt);
+      setGeneratedImage(result);
+    } catch (err: any) {
+      setError(err.message || "Unknown error occurred during transformation.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDownload = () => {
+    if (generatedImage) {
+      const link = document.createElement('a');
+      link.href = generatedImage;
+      link.download = `kawaii-meme-${Date.now()}.png`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  };
+
+  const handleStartOver = () => {
+      setView('studio');
+      setFile(null);
+      setPreview(null);
+      setGeneratedImage(null);
+      setPrompt("");
+      setLogContent("");
+      setIsLogActive(false);
+  }
+
+  // --- OUTPUT VIEW (Success Overlay) ---
+  if (view === 'output') {
+      return (
+        <div className="h-full flex flex-col font-pixel relative">
+            {/* Background Texture for Output */}
+            <div className="absolute inset-0 bg-glitter opacity-50 pointer-events-none z-0"></div>
+
+            {/* Menu Bar */}
+            <div className="flex gap-4 mb-2 border-b border-win-shadow/20 pb-1 select-none text-sm text-black z-10 relative px-2">
+                 <span className="underline cursor-pointer hover:bg-win-blue hover:text-white px-1">F</span>ile
+                 <span className="underline cursor-pointer hover:bg-win-blue hover:text-white px-1">E</span>dit
+                 <span className="underline cursor-pointer hover:bg-win-blue hover:text-white px-1">V</span>iew
+                 <span className="underline cursor-pointer hover:bg-win-blue hover:text-white px-1">H</span>elp
+            </div>
+
+            {/* Main Content Area */}
+            <div className="flex-1 bg-white shadow-in relative overflow-hidden flex flex-col items-center justify-center p-4 z-10 m-2 mt-0">
+                
+                 {/* Iridescent Background inside Viewport */}
+                 <div className="absolute inset-0 bg-holo opacity-30 pointer-events-none"></div>
+
+                {generatedImage ? (
+                    <div className="relative z-10 w-full max-w-2xl flex flex-col items-center h-full justify-center">
+                        <div className="bg-win-gray p-1 shadow-out inline-block mb-4 max-h-[70%] overflow-hidden flex flex-col">
+                            <div className="bg-black border border-gray-500 overflow-auto">
+                                <img src={generatedImage} alt="Result" className="w-full h-auto object-contain" />
+                            </div>
+                        </div>
+                        
+                        <div className="flex gap-4 flex-wrap justify-center">
+                            <Y2KButton onClick={handleDownload} className="min-w-[120px]">
+                                💾 Save Image
+                            </Y2KButton>
+                            <Y2KButton onClick={handleStartOver} className="min-w-[120px]">
+                                ↺ Reset
+                            </Y2KButton>
+                        </div>
+                    </div>
+                ) : (
+                    <div className="relative z-10 flex flex-col items-center justify-center max-w-sm w-full">
+                         {/* Windows 95 Dialog */}
+                         <div className="bg-win-gray shadow-out p-1 w-full">
+                            <div className="bg-win-blue text-white px-1 font-bold font-gal text-sm mb-3 flex justify-between items-center">
+                                <span>Processing...</span>
+                                <button className="w-4 h-4 bg-win-gray shadow-out flex items-center justify-center text-[10px] text-black leading-none">×</button>
+                            </div>
+                            <div className="p-4 flex flex-col gap-4">
+                                <div className="flex items-center gap-4">
+                                    <div className="animate-spin-slow text-3xl">💿</div>
+                                    <div>
+                                        <div className="text-sm font-gal font-bold">Please wait...</div>
+                                        <div className="text-xs text-gray-600">Gemini Nano Banana is thinking</div>
+                                    </div>
+                                </div>
+                                
+                                {/* Progress Bar */}
+                                <div className="w-full h-5 bg-white shadow-in relative overflow-hidden">
+                                    <div className="h-full bg-win-blue w-1/3 animate-progress flex gap-1 px-1">
+                                        {[...Array(5)].map((_,i) => (
+                                            <div key={i} className="h-full w-2 bg-white/20"></div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                         </div>
+                    </div>
+                )}
+                
+                {error && !loading && (
+                     <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-win-gray shadow-out p-1 z-50 min-w-[300px]">
+                        <div className="bg-red-700 text-white px-1 font-bold font-gal text-sm mb-2 flex justify-between items-center">
+                            <span>Error</span>
+                            <button onClick={() => setError(null)} className="w-4 h-4 bg-win-gray shadow-out flex items-center justify-center text-[10px] text-black leading-none">×</button>
+                        </div>
+                        <div className="p-4 flex items-start gap-3">
+                            <div className="text-3xl">❌</div>
+                            <div>
+                                <p className="font-gal font-bold mb-2 text-sm">Operation Failed</p>
+                                <p className="text-xs font-mono mb-4 bg-white p-1 border border-gray-400 shadow-in max-h-24 overflow-y-auto">{error}</p>
+                                <div className="flex justify-center">
+                                    <Y2KButton onClick={() => setView('studio')} className="px-6">OK</Y2KButton>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                )}
+            </div>
+
+            {/* Status Bar */}
+            <div className="shrink-0 mt-1 shadow-in bg-win-gray px-2 py-0.5 text-xs font-pixel flex gap-4 text-black border-t border-win-light">
+                <span className="flex-1 truncate">Status: {generatedImage ? "Ready" : (loading ? "Busy..." : "Idle")}</span>
+                <span className="shadow-in px-2 w-16 hidden sm:block">CAPS</span>
+                <span className="shadow-in px-2 w-16 hidden sm:block">NUM</span>
+            </div>
+        </div>
+      )
+  }
+
+  // --- STUDIO VIEW (Explorer Style) ---
+  return (
+    <div className="h-full flex flex-col font-pixel">
+        {/* Address Bar */}
+        <div className="shrink-0 flex gap-2 items-center mb-2 px-1 flex-wrap md:flex-nowrap">
+             <span className="text-sm hidden md:inline">Address</span>
+             <div className="flex-1 bg-white shadow-in px-2 py-0.5 text-sm flex items-center gap-2 overflow-hidden whitespace-nowrap">
+                 <span className="text-yellow-500">📁</span>
+                 <span className="truncate">C:\My Documents\Meme_Studio\</span>
+                 <span className="text-gal-pink font-bold truncate">{selectedStyle.toLowerCase().replace(/ /g, '_')}</span>
+             </div>
+             <span className="text-sm text-gray-500 cursor-pointer hover:text-black hidden md:inline">Go</span>
+        </div>
+
+        {/* Main Content Split - Responsive Flex */}
+        <div className="flex-1 flex flex-col md:flex-row gap-1 overflow-hidden">
+            
+            {/* LEFT PANE: FOLDERS / STYLES - Horizontal Strip on Mobile, Sidebar on Desktop */}
+            <div className="w-full md:w-48 bg-white shadow-in p-2 flex flex-row md:flex-col gap-1 overflow-x-auto md:overflow-y-auto shrink-0 min-h-[50px] md:min-h-0">
+                 <div className="font-bold text-xs mb-1 text-gray-500 px-1 hidden md:block">Folders</div>
+                 
+                 {Object.values(MemeStyle).map((style) => (
+                    <div 
+                        key={style}
+                        onClick={() => setSelectedStyle(style)}
+                        className={`flex items-center gap-2 px-1 py-0.5 cursor-pointer text-sm group shrink-0 md:shrink whitespace-nowrap ${selectedStyle === style ? 'bg-win-blue text-white' : 'hover:underline'}`}
+                    >
+                        <span className="text-yellow-500 group-hover:scale-110 transition-transform">
+                            {selectedStyle === style ? '📂' : '📁'}
+                        </span>
+                        <span>{style}</span>
+                    </div>
+                 ))}
+
+                 <div className="mt-auto hidden md:block border-t border-gray-200 pt-2">
+                    <div className="flex flex-col items-center gap-2 p-2 bg-yellow-50 border border-yellow-100 rounded text-center">
+                        <div className="text-2xl animate-float">🐱</div>
+                        <div className="font-gal text-xs text-black leading-tight">
+                            "I will turn you into a cute cat girl!"
+                        </div>
+                    </div>
+                 </div>
+            </div>
+
+            {/* RIGHT PANE: FILE VIEW (Main Area) */}
+            <div className="flex-1 bg-white shadow-in p-0 overflow-hidden flex flex-col relative">
+                {/* Header for File View */}
+                <div className="bg-win-gray border-b border-win-shadow px-2 py-1 flex justify-between items-center shrink-0">
+                    <span className="font-bold text-sm">Name</span>
+                    <span className="text-xs text-gray-500 hidden sm:inline">Size</span>
+                    <span className="text-xs text-gray-500">Type</span>
+                </div>
+
+                <div className="flex-1 overflow-y-auto p-4 bg-white relative">
+                    {/* Holographic Background Gradient */}
+                    <div className="absolute inset-0 bg-holo opacity-40 pointer-events-none"></div>
+                    {/* Animated Glitter Background */}
+                    <div className="absolute inset-0 bg-glitter opacity-30 pointer-events-none"></div>
+
+                    {/* Content Stack - Stack on Mobile, Row on Large Screens */}
+                    <div className="relative z-10 flex flex-col lg:flex-row gap-6 h-full min-h-min">
+                        
+                        {/* 1. Image Preview Area */}
+                        <div className="flex-1 flex flex-col gap-2 min-h-[250px] lg:min-h-[300px]">
+                            <div 
+                                className="flex-1 bg-gray-100 border-2 border-dashed border-gray-300 relative group cursor-pointer flex items-center justify-center hover:bg-white transition-colors"
+                                onClick={() => fileInputRef.current?.click()}
+                            >
+                                <input ref={fileInputRef} type="file" className="hidden" accept="image/*" onChange={handleFileChange} />
+                                
+                                {preview ? (
+                                    <div className="relative w-full h-full p-2 flex items-center justify-center">
+                                        <img src={preview} alt="Preview" className="max-w-full max-h-full object-contain shadow-lg" />
+                                        {/* Cute overlay sticker */}
+                                        <div className="absolute top-2 right-2 text-3xl animate-pulse">✨</div>
+                                    </div>
+                                ) : (
+                                    <div className="text-center p-4">
+                                        <div className="text-4xl mb-2 opacity-50">🖼️</div>
+                                        <div className="font-gal font-bold text-gray-500">Double-click to add image</div>
+                                    </div>
+                                )}
+                            </div>
+                            <div className="text-xs text-gray-500 flex justify-between px-1">
+                                <span className="truncate max-w-[200px]">{file ? file.name : "No file selected"}</span>
+                                <span>{file ? "Image File" : ""}</span>
+                            </div>
+                        </div>
+
+                        {/* 2. Properties / Controls */}
+                        <div className="w-full lg:w-80 flex flex-col gap-4 pb-4 lg:pb-0">
+                            
+                            {/* System Console (Brain Log) */}
+                            <div className="bg-black border-2 border-gray-500 shadow-in p-1 flex flex-col h-40 lg:h-48 font-pixel text-green-500 text-xs relative overflow-hidden">
+                                <div className="absolute top-0 left-0 right-0 h-full bg-[linear-gradient(transparent_50%,rgba(0,0,0,0.25)_50%)] bg-[length:100%_4px] pointer-events-none opacity-20"></div>
+                                <div className="flex-1 overflow-y-auto scrollbar-none p-1 whitespace-pre-wrap font-mono" ref={logContainerRef}>
+                                    <span className="text-gray-500">Microsoft(R) Windows 98</span>
+                                    <br/>
+                                    <span className="text-gray-500">(C) Copyright Microsoft Corp 1981-1999.</span>
+                                    <br/><br/>
+                                    {isLogActive ? (
+                                        <>
+                                            <span className="text-gal-pink">C:\GEMINI\BRAIN_LOG{'>'}</span> run analysis.exe
+                                            <br/>
+                                            {logContent}
+                                            {analyzing && <span className="animate-blink">_</span>}
+                                        </>
+                                    ) : (
+                                        <span className="text-gray-500">C:\>_ Waiting for input...</span>
+                                    )}
+                                </div>
+                            </div>
+
+                            {/* Prompt Input */}
+                            <div className="flex flex-col gap-1">
+                                <label className="text-xs font-bold text-black">Instruction Properties:</label>
+                                <div className="flex gap-2 mb-1">
+                                    <button 
+                                        onClick={handleAnalyze} 
+                                        disabled={!preview || analyzing}
+                                        className="text-xs border border-gray-400 px-2 py-0.5 bg-gray-100 hover:bg-white shadow-out active:shadow-in disabled:opacity-50"
+                                    >
+                                        Auto-Detect
+                                    </button>
+                                </div>
+                                <textarea 
+                                    value={prompt}
+                                    onChange={(e) => setPrompt(e.target.value)}
+                                    className="w-full h-20 lg:h-24 border-2 border-win-shadow shadow-in p-2 font-gal text-sm focus:bg-yellow-50 outline-none resize-none"
+                                    placeholder="Enter transformation details..."
+                                    disabled={analyzing}
+                                />
+                            </div>
+
+                            <Y2KButton 
+                                onClick={handleGenerate} 
+                                disabled={!preview || loading || analyzing}
+                                className="h-10 font-bold w-full"
+                            >
+                                <span className="text-shine">Apply Changes</span>
+                            </Y2KButton>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        {/* Footer Status */}
+        <div className="bg-win-gray border-t border-win-light px-2 py-0.5 text-xs flex justify-between shadow-out shrink-0">
+            <span>{Object.keys(MemeStyle).length} object(s)</span>
+            <span>{(file?.size || 0) / 1024}KB</span>
+            <span>My Computer</span>
+        </div>
+    </div>
+  );
+};
