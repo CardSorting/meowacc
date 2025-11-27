@@ -3,6 +3,13 @@ import { Y2KButton } from './Y2KButton';
 import { transformImage, analyzeImageStream } from '../services/gemini';
 import { MemeStyle } from '../types';
 
+const styleDescriptions: Record<MemeStyle, string> = {
+  [MemeStyle.ANIME_CAT_GIRL]: "Turns subject into a cute 2000s anime character with cat ears! ✨",
+  [MemeStyle.RETRO_VAPORWAVE]: "Aesthetic with neon pastels, Windows 95 UI elements, and glitch art. 🌴",
+  [MemeStyle.DEEP_FRIED]: "High contrast, oversaturated, and noisy for that chaotic dank meme look. 🔥",
+  [MemeStyle.CUSTOM]: "Total creative freedom. You describe the vision, we build it. 🛠️"
+};
+
 export const MemeStudio: React.FC = () => {
   const [view, setView] = useState<'studio' | 'output'>('studio');
   const [file, setFile] = useState<File | null>(null);
@@ -286,19 +293,27 @@ export const MemeStudio: React.FC = () => {
         <div className="flex-1 flex flex-col md:flex-row gap-1 overflow-hidden">
             
             {/* LEFT PANE: FOLDERS / STYLES - Horizontal Strip on Mobile, Sidebar on Desktop */}
-            <div className="w-full md:w-48 bg-white shadow-in p-2 flex flex-row md:flex-col gap-1 overflow-x-auto md:overflow-y-auto shrink-0 min-h-[50px] md:min-h-0">
-                 <div className="font-bold text-xs mb-1 text-gray-500 px-1 hidden md:block">Folders</div>
+            <div className="w-full md:w-48 bg-white shadow-in p-2 flex flex-row md:flex-col gap-1 overflow-x-auto md:overflow-y-auto shrink-0 min-h-[50px] md:min-h-0 relative z-20">
+                 <div className="font-bold text-xs mb-1 text-gray-500 px-1 hidden md:block">
+                     1. Choose Style
+                 </div>
                  
                  {Object.values(MemeStyle).map((style) => (
-                    <div 
-                        key={style}
-                        onClick={() => setSelectedStyle(style)}
-                        className={`flex items-center gap-2 px-1 py-0.5 cursor-pointer text-sm group shrink-0 md:shrink whitespace-nowrap ${selectedStyle === style ? 'bg-win-blue text-white' : 'hover:underline'}`}
-                    >
-                        <span className="text-yellow-500 group-hover:scale-110 transition-transform">
-                            {selectedStyle === style ? '📂' : '📁'}
-                        </span>
-                        <span>{style}</span>
+                    <div key={style} className="relative group">
+                        <div 
+                            onClick={() => setSelectedStyle(style)}
+                            className={`flex items-center gap-2 px-1 py-0.5 cursor-pointer text-sm shrink-0 md:shrink whitespace-nowrap ${selectedStyle === style ? 'bg-win-blue text-white' : 'hover:underline'}`}
+                        >
+                            <span className="text-yellow-500 group-hover:scale-110 transition-transform">
+                                {selectedStyle === style ? '📂' : '📁'}
+                            </span>
+                            <span>{style}</span>
+                        </div>
+                        
+                        {/* Y2K Tooltip */}
+                        <div className="hidden group-hover:block absolute left-2 top-full md:left-full md:top-0 md:ml-2 z-50 w-48 bg-[#ffffe1] text-black border border-black shadow-[2px_2px_0px_rgba(0,0,0,0.5)] p-1.5 text-xs font-pixel leading-tight pointer-events-none">
+                            {styleDescriptions[style]}
+                        </div>
                     </div>
                  ))}
 
@@ -333,10 +348,17 @@ export const MemeStudio: React.FC = () => {
                         {/* 1. Image Preview Area */}
                         <div className="flex-1 flex flex-col gap-2 min-h-[250px] lg:min-h-[300px]">
                             <div 
-                                className="flex-1 bg-gray-100 border-2 border-dashed border-gray-300 relative group cursor-pointer flex items-center justify-center hover:bg-white transition-colors"
+                                className={`flex-1 bg-gray-100 border-2 border-dashed relative group cursor-pointer flex items-center justify-center transition-colors ${!file ? 'hover:bg-white border-gray-300' : 'border-win-blue border-solid bg-white'}`}
                                 onClick={() => fileInputRef.current?.click()}
                             >
                                 <input ref={fileInputRef} type="file" className="hidden" accept="image/*" onChange={handleFileChange} />
+                                
+                                {/* Label for step 2 */}
+                                {!file && (
+                                    <div className="absolute top-2 left-2 bg-win-blue text-white text-[10px] px-1 font-bold">
+                                        2. UPLOAD IMAGE
+                                    </div>
+                                )}
                                 
                                 {preview ? (
                                     <div className="relative w-full h-full p-2 flex items-center justify-center">
@@ -346,7 +368,7 @@ export const MemeStudio: React.FC = () => {
                                     </div>
                                 ) : (
                                     <div className="text-center p-4">
-                                        <div className="text-4xl mb-2 opacity-50">🖼️</div>
+                                        <div className="text-4xl mb-2 opacity-50 group-hover:scale-110 transition-transform">🖼️</div>
                                         <div className="font-gal font-bold text-gray-500">Double-click to add image</div>
                                     </div>
                                 )}
@@ -360,6 +382,60 @@ export const MemeStudio: React.FC = () => {
                         {/* 2. Properties / Controls */}
                         <div className="w-full lg:w-80 flex flex-col gap-4 pb-4 lg:pb-0">
                             
+                            {/* Prompt Logic Control Center - REDESIGNED */}
+                            <div className="flex flex-col gap-1.5 mt-1 bg-win-gray p-1 border border-win-shadow/50 relative">
+                                {/* Label Row with Action Button */}
+                                <div className="flex justify-between items-center mb-0.5">
+                                    <label className="text-xs font-bold text-win-blue uppercase tracking-wider">
+                                        Step 3: Magic
+                                    </label>
+                                </div>
+                                
+                                {/* The Action Button */}
+                                <button 
+                                    onClick={handleAnalyze} 
+                                    disabled={!preview || analyzing}
+                                    className={`
+                                        w-full flex items-center justify-center gap-2 py-1.5 px-2 text-xs font-bold transition-all
+                                        border-2 rounded-sm relative
+                                        ${!preview 
+                                          ? 'border-gray-400 bg-gray-100 text-gray-400 cursor-not-allowed' 
+                                          : analyzing 
+                                            ? 'border-win-shadow bg-gal-mint text-black cursor-wait shadow-in' 
+                                            : 'border-white bg-gradient-to-b from-white to-gray-200 shadow-out active:shadow-in active:translate-y-[1px] hover:bg-white text-black'
+                                        }
+                                    `}
+                                    title="Use Gemini AI to scan the image and write a prompt for you"
+                                >
+                                    <span className={`text-base ${analyzing ? 'animate-spin' : 'animate-pulse'}`}>
+                                        {analyzing ? '⏳' : '🪄'}
+                                    </span>
+                                    <div className="flex flex-col items-start leading-none">
+                                        <span>{analyzing ? "ANALYZING..." : "AUTO-WRITE PROMPT"}</span>
+                                        <span className="text-[9px] font-normal opacity-70">
+                                            {!preview ? '(Upload image first)' : 'Using Gemini Vision'}
+                                        </span>
+                                    </div>
+                                </button>
+
+                                {/* Text Input Area */}
+                                <div className="relative group">
+                                    <textarea 
+                                        value={prompt}
+                                        onChange={(e) => setPrompt(e.target.value)}
+                                        className={`w-full h-20 lg:h-24 border-2 border-win-shadow shadow-in p-2 font-gal text-sm outline-none resize-none
+                                            ${!preview ? 'bg-gray-100 text-gray-400' : 'bg-white focus:bg-yellow-50 focus:border-win-blue'}`}
+                                        placeholder={!preview ? "Waiting for image..." : "Enter manual instructions or click 'Auto-Write' above..."}
+                                        disabled={analyzing}
+                                    />
+                                    {analyzing && (
+                                        <div className="absolute inset-0 bg-white/50 flex items-center justify-center pointer-events-none">
+                                            <span className="text-xs font-pixel bg-white border border-black px-2 shadow-out animate-pulse">WRITING...</span>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+
                             {/* System Console (Brain Log) */}
                             <div className={`bg-black border-2 shadow-in p-1 flex flex-col h-40 lg:h-48 font-pixel text-xs relative overflow-hidden transition-colors duration-200 ${analyzing ? 'border-gal-mint' : 'border-gray-500'}`}>
                                 {/* Scanlines */}
@@ -394,33 +470,12 @@ export const MemeStudio: React.FC = () => {
                                 </div>
                             </div>
 
-                            {/* Prompt Input */}
-                            <div className="flex flex-col gap-1">
-                                <label className="text-xs font-bold text-black">Instruction Properties:</label>
-                                <div className="flex gap-2 mb-1">
-                                    <button 
-                                        onClick={handleAnalyze} 
-                                        disabled={!preview || analyzing}
-                                        className="text-xs border border-gray-400 px-2 py-0.5 bg-gray-100 hover:bg-white shadow-out active:shadow-in disabled:opacity-50"
-                                    >
-                                        Auto-Detect
-                                    </button>
-                                </div>
-                                <textarea 
-                                    value={prompt}
-                                    onChange={(e) => setPrompt(e.target.value)}
-                                    className="w-full h-20 lg:h-24 border-2 border-win-shadow shadow-in p-2 font-gal text-sm focus:bg-yellow-50 outline-none resize-none"
-                                    placeholder="Enter transformation details..."
-                                    disabled={analyzing}
-                                />
-                            </div>
-
                             <Y2KButton 
                                 onClick={handleGenerate} 
                                 disabled={!preview || loading || analyzing}
                                 className="h-10 font-bold w-full"
                             >
-                                <span className="text-shine">Apply Changes</span>
+                                <span className="text-shine">🚀 LAUNCH APP</span>
                             </Y2KButton>
                         </div>
 
