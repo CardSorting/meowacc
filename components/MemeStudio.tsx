@@ -155,25 +155,56 @@ export const MemeStudio: React.FC = () => {
             </div>
 
             {/* Main Content Area */}
-            <div className="flex-1 bg-white shadow-in relative overflow-hidden flex flex-col items-center justify-center p-4 z-10 m-2 mt-0">
+            <div className="flex-1 bg-white shadow-in relative overflow-hidden flex flex-col items-center justify-center p-2 z-10 m-2 mt-0">
                 
                  {/* Iridescent Background inside Viewport */}
                  <div className="absolute inset-0 bg-holo opacity-30 pointer-events-none"></div>
 
                 {generatedImage ? (
-                    <div className="relative z-10 w-full max-w-2xl flex flex-col items-center h-full justify-center">
-                        <div className="bg-win-gray p-1 shadow-out inline-block mb-4 max-h-[70%] overflow-hidden flex flex-col">
-                            <div className="bg-black border border-gray-500 overflow-auto">
-                                <img src={generatedImage} alt="Result" className="w-full h-auto object-contain" />
+                    <div className="relative z-10 w-full h-full flex flex-col items-center justify-center gap-4">
+                        {/* Improved Image Frame */}
+                        <div className="flex-1 w-full min-h-0 flex flex-col items-center justify-center p-1 md:p-4">
+                            <div className="bg-win-gray p-1 shadow-out relative flex flex-col max-w-full max-h-full">
+                                {/* Retro Title Bar */}
+                                <div className="bg-gradient-to-r from-blue-800 to-blue-600 px-2 py-0.5 text-white font-bold font-pixel text-xs flex justify-between items-center shrink-0 mb-1 select-none">
+                                    <div className="flex items-center gap-1">
+                                      <span>🖼️</span>
+                                      <span>image_viewer.exe</span>
+                                    </div>
+                                    <div className="flex gap-0.5">
+                                      <span className="w-3 h-3 flex items-center justify-center bg-win-gray text-black shadow-out text-[8px] cursor-pointer">_</span>
+                                      <span className="w-3 h-3 flex items-center justify-center bg-win-gray text-black shadow-out text-[8px] cursor-pointer">□</span>
+                                      <span className="w-3 h-3 flex items-center justify-center bg-win-gray text-black shadow-out text-[8px] cursor-pointer">×</span>
+                                    </div>
+                                </div>
+
+                                {/* Frame Border with Texture */}
+                                <div className="bg-win-gray border-2 border-white shadow-[inset_1px_1px_0px_#808080,inset_-1px_-1px_0px_#fff] p-1 sm:p-2">
+                                    {/* Inner Texture Pattern */}
+                                    <div className="bg-pattern-grid bg-grid-sm bg-gray-100 p-2 sm:p-4 shadow-in h-full w-full flex items-center justify-center overflow-hidden relative">
+                                        
+                                         {/* Image Container */}
+                                        <div className="relative w-full h-full flex items-center justify-center">
+                                             {/* CRT Scanline Overlay */}
+                                             <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.1)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] z-10 bg-[length:100%_4px,3px_100%] opacity-50"></div>
+                                             
+                                            <img 
+                                                src={generatedImage} 
+                                                alt="Result" 
+                                                className="max-w-full max-h-full object-contain shadow-lg block border border-black/10" 
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         
-                        <div className="flex gap-4 flex-wrap justify-center">
-                            <Y2KButton onClick={handleDownload} className="min-w-[120px]">
-                                💾 Save Image
+                        <div className="shrink-0 flex gap-4 flex-wrap justify-center pb-2">
+                            <Y2KButton onClick={handleDownload} className="min-w-[140px] shadow-out font-bold">
+                                💾 Save to Disk
                             </Y2KButton>
-                            <Y2KButton onClick={handleStartOver} className="min-w-[120px]">
-                                ↺ Reset
+                            <Y2KButton onClick={handleStartOver} className="min-w-[140px] shadow-out">
+                                ↺ New Project
                             </Y2KButton>
                         </div>
                     </div>
@@ -330,19 +361,32 @@ export const MemeStudio: React.FC = () => {
                         <div className="w-full lg:w-80 flex flex-col gap-4 pb-4 lg:pb-0">
                             
                             {/* System Console (Brain Log) */}
-                            <div className="bg-black border-2 border-gray-500 shadow-in p-1 flex flex-col h-40 lg:h-48 font-pixel text-green-500 text-xs relative overflow-hidden">
-                                <div className="absolute top-0 left-0 right-0 h-full bg-[linear-gradient(transparent_50%,rgba(0,0,0,0.25)_50%)] bg-[length:100%_4px] pointer-events-none opacity-20"></div>
-                                <div className="flex-1 overflow-y-auto scrollbar-none p-1 whitespace-pre-wrap font-mono" ref={logContainerRef}>
+                            <div className={`bg-black border-2 shadow-in p-1 flex flex-col h-40 lg:h-48 font-pixel text-xs relative overflow-hidden transition-colors duration-200 ${analyzing ? 'border-gal-mint' : 'border-gray-500'}`}>
+                                {/* Scanlines */}
+                                <div className="absolute top-0 left-0 right-0 h-full bg-[linear-gradient(transparent_50%,rgba(0,0,0,0.25)_50%)] bg-[length:100%_4px] pointer-events-none opacity-20 z-10"></div>
+                                
+                                {/* Header / Status Line inside Terminal */}
+                                <div className="flex justify-between items-center bg-gray-900 px-1 mb-1 text-[10px] text-gray-400 select-none z-20 shrink-0">
+                                    <span>TERMINAL.EXE - PID:8080</span>
+                                    <div className="flex items-center gap-1">
+                                        <span>{analyzing ? "RX" : "IDLE"}</span>
+                                        <div className={`w-2 h-2 rounded-full ${analyzing ? 'bg-gal-mint animate-pulse shadow-[0_0_5px_#98FF98]' : 'bg-red-900'}`}></div>
+                                    </div>
+                                </div>
+
+                                <div className={`flex-1 overflow-y-auto scrollbar-none p-1 whitespace-pre-wrap font-mono z-0 transition-all duration-300 ${analyzing ? 'text-gal-mint drop-shadow-[0_0_2px_rgba(152,255,152,0.8)]' : 'text-green-600'}`} ref={logContainerRef}>
                                     <span className="text-gray-500">Microsoft(R) Windows 98</span>
                                     <br/>
                                     <span className="text-gray-500">(C) Copyright Microsoft Corp 1981-1999.</span>
                                     <br/><br/>
                                     {isLogActive ? (
                                         <>
-                                            <span className="text-gal-pink">C:\GEMINI\BRAIN_LOG{'>'}</span> run analysis.exe
+                                            <span className="text-gal-pink">C:\GEMINI\BRAIN_LOG{'>'}</span> run analysis.exe --stream
                                             <br/>
                                             {logContent}
-                                            {analyzing && <span className="animate-blink">_</span>}
+                                            {analyzing && (
+                                                <span className="inline-block w-2 h-4 align-middle bg-gal-mint ml-0.5 animate-blink shadow-[0_0_8px_#98FF98]"></span>
+                                            )}
                                         </>
                                     ) : (
                                         <span className="text-gray-500">C:\>_ Waiting for input...</span>
