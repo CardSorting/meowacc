@@ -4,6 +4,7 @@ import { Y2KButton } from './Y2KButton';
 import { transformImage, analyzeImageStream } from '../services/gemini';
 import { MemeStyle } from '../types';
 import { playUpload, playMagic, playProcess, playSuccess, playError, playClick, playHover } from '../services/audio';
+import { RetroLoader } from './RetroLoader';
 
 export const MemeStudio: React.FC = () => {
   const [view, setView] = useState<'studio' | 'output'>('studio');
@@ -220,7 +221,7 @@ export const MemeStudio: React.FC = () => {
             <div className="absolute inset-0 bg-pattern-grid bg-grid-sm opacity-10 pointer-events-none z-0"></div>
 
             {/* Main Content Area */}
-            <div className="flex-1 overflow-y-auto overflow-x-hidden flex flex-col items-center p-4 z-10">
+            <div className="flex-1 overflow-y-auto overflow-x-hidden flex flex-col items-center p-4 z-10 justify-center">
                 
                 {generatedImage ? (
                     <div className="flex flex-col items-center gap-6 max-w-2xl w-full animate-float my-auto">
@@ -304,19 +305,12 @@ export const MemeStudio: React.FC = () => {
 
                     </div>
                 ) : (
-                    /* Loading State */
-                    <div className="flex flex-col items-center justify-center h-full gap-4">
-                        {/* Pixel Cat Animation Placeholder */}
-                         <div className="w-24 h-24 relative animate-bounce">
-                            <span className="text-8xl">🐱</span>
-                         </div>
-                        
-                        <div className="font-gal font-bold text-xl text-gal-pink animate-pulse">
-                            {loading ? "Creating Magic... ✨" : "Processing..."}
-                        </div>
+                    /* Loading or Error State */
+                    <div className="w-full flex flex-col items-center justify-center gap-4">
+                        {loading && <RetroLoader />}
                         
                         {/* Error Message */}
-                        {error && (
+                        {error && !loading && (
                             <div className="bg-red-100 border-2 border-red-500 p-4 max-w-sm text-center shadow-out">
                                 <div className="font-bold text-red-600 mb-1">⚠️ Error</div>
                                 <div className="text-xs text-red-800">{error}</div>
