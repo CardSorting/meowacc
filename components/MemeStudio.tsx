@@ -113,10 +113,6 @@ export const MemeStudio: React.FC = () => {
       3. SUBJECT: Transform the photo's subject into a cute Anime Cat Girl (Nekomimi) within the 'post' image area.
       4. UI ELEMENTS: Draw stylized social media icons (Heart/Like, Retweet, Share, Comment) around the character.
 
-      TEXT REQUIREMENTS (CRITICAL - MUST BE VISIBLE IN IMAGE):
-      You MUST include a text area/caption bubble in the image containing:
-      Hashtag: "#MEOWACC"
-
       Make the transformed image into a viral social media post that is very cute and very captivating.`;
 
       const result = await transformImage(preview, finalPrompt);
