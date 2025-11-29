@@ -5,8 +5,12 @@ import { transformImage, analyzeImageStream } from '../services/gemini';
 import { MemeStyle } from '../types';
 import { playUpload, playMagic, playProcess, playSuccess, playError, playClick, playHover } from '../services/audio';
 import { RetroLoader } from './RetroLoader';
+import { Language, translations } from '../utils/translations';
 
 export const MemeStudio: React.FC = () => {
+  const [language, setLanguage] = useState<Language>('en');
+  const t = translations[language]; // Current translation dictionary
+
   const [view, setView] = useState<'studio' | 'output'>('studio');
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
@@ -21,7 +25,6 @@ export const MemeStudio: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const [analyzing, setAnalyzing] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
-  // Style is now implicit/auto-selected (Anime Cat Girl)
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -37,6 +40,11 @@ export const MemeStudio: React.FC = () => {
         playSuccess();
     }
   }, [generatedImage, view, loading]);
+
+  const toggleLanguage = () => {
+      playClick();
+      setLanguage(prev => prev === 'en' ? 'jp' : 'en');
+  };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];
@@ -80,7 +88,7 @@ export const MemeStudio: React.FC = () => {
       }
     } catch (err: any) {
       playError();
-      setError("Analysis module failure. Manual input required.");
+      setError(t.systemError);
       setLogContent(prev => prev + "\n\n[SYSTEM ERROR]: UPLINK_LOST");
     } finally {
       setAnalyzing(false);
@@ -113,7 +121,7 @@ export const MemeStudio: React.FC = () => {
       setGeneratedImage(result);
     } catch (err: any) {
       playError();
-      setError(err.message || "Unknown error occurred during transformation.");
+      setError(err.message || t.unknownError);
     } finally {
       setLoading(false);
     }
@@ -131,16 +139,10 @@ export const MemeStudio: React.FC = () => {
     }
   };
 
-  const getShareText = () => {
-      // Enhanced bilingual messaging for the movement
-      return `Join the #MEOWACC movement! 🎀✨\nTurning the world into anime cat girls!\n\n#MEOWACC 運動に参加してね！🐾💕`;
-  };
-
   const handleTwitterShare = () => {
     playClick();
-    // Twitter Intent does not support file attachment via URL.
-    // We explicitly tell the user to attach the image.
-    const text = encodeURIComponent(getShareText() + "\n\n(Don't forget to attach your saved image! / 画像を添付してね!)");
+    // Twitter Intent
+    const text = encodeURIComponent(t.shareMessage + t.twitterAttach);
     window.open(`https://twitter.com/intent/tweet?text=${text}`, '_blank');
   };
 
@@ -150,7 +152,7 @@ export const MemeStudio: React.FC = () => {
          try {
             // Feature detection
             if (!navigator.share) {
-                alert("System sharing is not available on this device. Please Save the image! 💾");
+                alert(t.systemShareError);
                 return;
             }
 
@@ -171,7 +173,7 @@ export const MemeStudio: React.FC = () => {
             
             const shareData = {
                 title: '#MEOWACC',
-                text: getShareText(),
+                text: t.shareMessage,
                 files: [file],
             };
 
@@ -182,7 +184,7 @@ export const MemeStudio: React.FC = () => {
                 // If file sharing isn't supported, fallback to text/url
                 await navigator.share({
                     title: '#MEOWACC',
-                    text: getShareText(),
+                    text: t.shareMessage,
                     url: window.location.href // Fallback to app link
                 });
             }
@@ -194,10 +196,10 @@ export const MemeStudio: React.FC = () => {
             }
             console.error("Share failed", e);
             // Only alert for unknown errors to avoid annoyance on cancel
-            alert("Could not open system share menu. Please try the 'Post on X' button or Save manually! 💾");
+            alert(t.shareFailError);
          }
     } else {
-        alert("No image to share!");
+        alert(t.noImageError);
     }
   };
 
@@ -228,8 +230,8 @@ export const MemeStudio: React.FC = () => {
                         
                         {/* Title / Movement Header */}
                         <div className="text-center">
-                            <h2 className="font-gal font-black text-3xl md:text-5xl text-shine drop-shadow-md tracking-tighter mb-1">#MEOWACC</h2>
-                            <p className="font-pixel text-gray-500 text-xs md:text-sm tracking-widest uppercase bg-white/50 px-2 rounded-full inline-block">The Movement Is Now</p>
+                            <h2 className="font-gal font-black text-3xl md:text-5xl text-shine drop-shadow-md tracking-tighter mb-1">{t.movementTitle}</h2>
+                            <p className="font-pixel text-gray-500 text-xs md:text-sm tracking-widest uppercase bg-white/50 px-2 rounded-full inline-block">{t.movementSubtitle}</p>
                         </div>
 
                         {/* Image Frame - Simple Gallery Style */}
@@ -246,7 +248,7 @@ export const MemeStudio: React.FC = () => {
                         {/* Export Wizard Toolbar */}
                         <div className="bg-win-gray shadow-out p-1 w-full max-w-lg animate-float" style={{ animationDelay: '0.5s' }}>
                             <div className="bg-gradient-to-r from-gal-pink to-gal-purple px-2 py-1 flex items-center gap-2 mb-1">
-                                <span className="font-gal font-bold text-white text-sm">🪄 Export Wizard</span>
+                                <span className="font-gal font-bold text-white text-sm">{t.exportWizard}</span>
                             </div>
                             <div className="bg-white border-2 border-inset border-gray-400 p-4 flex flex-col gap-4">
                                 
@@ -258,8 +260,8 @@ export const MemeStudio: React.FC = () => {
                                     >
                                         <span className="text-2xl group-active:scale-95 transition-transform">💾</span>
                                         <div className="text-left leading-tight">
-                                            <div className="font-bold font-pixel text-lg">Save Image</div>
-                                            <div className="text-xs text-gray-500 font-pixel">Save to local disk</div>
+                                            <div className="font-bold font-pixel text-lg">{t.saveImage}</div>
+                                            <div className="text-xs text-gray-500 font-pixel">{t.saveLocal}</div>
                                         </div>
                                     </button>
 
@@ -270,8 +272,8 @@ export const MemeStudio: React.FC = () => {
                                     >
                                         <span className="text-xl">🐦</span>
                                         <div className="text-left leading-tight">
-                                            <div className="font-bold font-pixel">Post to X</div>
-                                            <div className="text-[10px] opacity-90 font-pixel">Attach manually!</div>
+                                            <div className="font-bold font-pixel">{t.postToX}</div>
+                                            <div className="text-[10px] opacity-90 font-pixel">{t.attachManually}</div>
                                         </div>
                                     </button>
 
@@ -282,15 +284,15 @@ export const MemeStudio: React.FC = () => {
                                     >
                                         <span className="text-xl">📱</span>
                                         <div className="text-left leading-tight">
-                                            <div className="font-bold font-pixel">Share...</div>
-                                            <div className="text-[10px] opacity-75 font-pixel">Native Menu</div>
+                                            <div className="font-bold font-pixel">{t.shareSystem}</div>
+                                            <div className="text-[10px] opacity-75 font-pixel">{t.nativeMenu}</div>
                                         </div>
                                     </button>
                                 </div>
 
                                 <div className="bg-[#ffebf5] border border-gal-pink p-2 text-center">
                                     <p className="font-gal text-xs text-gal-pink font-bold">
-                                        ✨ Tip: Save the image first, then post it! ✨
+                                        {t.shareTip}
                                     </p>
                                 </div>
 
@@ -298,7 +300,7 @@ export const MemeStudio: React.FC = () => {
                                     onClick={handleStartOver}
                                     className="text-xs text-gray-500 underline hover:text-gal-pink font-pixel mt-1"
                                 >
-                                    Start New Project / 新しいプロジェクト
+                                    {t.startNew}
                                 </button>
                             </div>
                         </div>
@@ -307,15 +309,15 @@ export const MemeStudio: React.FC = () => {
                 ) : (
                     /* Loading or Error State */
                     <div className="w-full flex flex-col items-center justify-center gap-4">
-                        {loading && <RetroLoader />}
+                        {loading && <RetroLoader language={language} />}
                         
                         {/* Error Message */}
                         {error && !loading && (
                             <div className="bg-red-100 border-2 border-red-500 p-4 max-w-sm text-center shadow-out">
-                                <div className="font-bold text-red-600 mb-1">⚠️ Error</div>
+                                <div className="font-bold text-red-600 mb-1">{t.errorTitle}</div>
                                 <div className="text-xs text-red-800">{error}</div>
                                 <Y2KButton onClick={() => setView('studio')} className="mt-2 w-full justify-center">
-                                    Try Again
+                                    {t.tryAgain}
                                 </Y2KButton>
                             </div>
                         )}
@@ -330,11 +332,20 @@ export const MemeStudio: React.FC = () => {
   return (
     <div className="flex flex-col h-full bg-[#f0f0f0] overflow-hidden">
         {/* Menu Bar (Fake) */}
-        <div className="flex bg-win-gray border-b border-white shadow-sm px-1 py-0.5 gap-2 text-sm font-pixel select-none shrink-0">
-            <span className="underline cursor-pointer">F</span>ile
-            <span className="underline cursor-pointer">E</span>dit
-            <span className="underline cursor-pointer">V</span>iew
-            <span className="underline cursor-pointer">H</span>elp
+        <div className="flex bg-win-gray border-b border-white shadow-sm px-1 py-0.5 gap-2 text-sm font-pixel select-none shrink-0 items-center justify-between">
+            <div className="flex gap-2">
+                <span className="underline cursor-pointer hover:bg-blue-800 hover:text-white px-1">{t.file}</span>
+                <span className="underline cursor-pointer hover:bg-blue-800 hover:text-white px-1">{t.edit}</span>
+                <span className="underline cursor-pointer hover:bg-blue-800 hover:text-white px-1">{t.view}</span>
+                <span className="underline cursor-pointer hover:bg-blue-800 hover:text-white px-1">{t.help}</span>
+            </div>
+            {/* Language Toggle */}
+            <div 
+                onClick={toggleLanguage}
+                className="cursor-pointer bg-blue-100 hover:bg-blue-200 border border-blue-400 px-2 rounded-sm text-xs text-blue-900 font-bold active:bg-blue-300 select-none"
+            >
+                {t.language}
+            </div>
         </div>
 
         {/* Toolbar (Fake) */}
@@ -347,11 +358,11 @@ export const MemeStudio: React.FC = () => {
 
         {/* Address Bar */}
         <div className="bg-win-gray px-2 py-1 flex items-center gap-2 font-pixel shrink-0 text-sm md:text-base border-b border-gray-400">
-            <span>Address:</span>
+            <span>{t.addressLabel}</span>
             <div className="flex-1 bg-white border border-gray-500 inset-shadow px-1 h-6 flex items-center overflow-hidden whitespace-nowrap">
-                C:\My Documents\Meme_Projects\New_Meme.kawaii
+                {t.addressPath}
             </div>
-            <span className="text-green-600 cursor-pointer">Go</span>
+            <span className="text-green-600 cursor-pointer">{t.go}</span>
         </div>
 
         {/* Main Split View */}
@@ -361,15 +372,15 @@ export const MemeStudio: React.FC = () => {
             <div className="md:w-48 bg-white border-r border-gray-400 flex md:flex-col overflow-x-auto md:overflow-y-auto shrink-0 p-1 md:p-2 gap-1 md:gap-2">
                 <div className="flex items-center gap-2 p-1 hover:bg-blue-600 hover:text-white cursor-pointer group rounded-sm min-w-[100px] md:min-w-0">
                     <span className="text-xl">📂</span>
-                    <span className="font-pixel text-sm truncate">My Pictures</span>
+                    <span className="font-pixel text-sm truncate">{t.myPictures}</span>
                 </div>
                  <div className="flex items-center gap-2 p-1 hover:bg-blue-600 hover:text-white cursor-pointer group rounded-sm min-w-[100px] md:min-w-0">
                     <span className="text-xl">✨</span>
-                    <span className="font-pixel text-sm truncate">Meme Templates</span>
+                    <span className="font-pixel text-sm truncate">{t.memeTemplates}</span>
                 </div>
                  <div className="flex items-center gap-2 p-1 bg-blue-600 text-white cursor-pointer group rounded-sm min-w-[100px] md:min-w-0">
                     <span className="text-xl">🐈</span>
-                    <span className="font-pixel text-sm truncate">Nekomimi Gen</span>
+                    <span className="font-pixel text-sm truncate">{t.nekomimiGen}</span>
                 </div>
             </div>
 
@@ -384,40 +395,47 @@ export const MemeStudio: React.FC = () => {
                      <div className="flex-1 flex flex-col gap-2 min-h-[300px]">
                         <div className="font-gal font-bold text-gal-pink flex items-center gap-2">
                             <span className="text-xl">📸</span> 
-                            <span>Step 1: Source Image</span>
+                            <span>{t.step1Title}</span>
                         </div>
                         
-                        <div 
-                            className="flex-1 bg-gray-800 border-4 border-double border-gray-400 shadow-in relative group cursor-pointer overflow-hidden flex items-center justify-center bg-stripes bg-[length:20px_20px]"
-                            onClick={() => fileInputRef.current?.click()}
-                            onMouseEnter={playHover}
-                        >
-                             <input 
-                                type="file" 
-                                ref={fileInputRef}
-                                className="hidden" 
-                                accept="image/*"
-                                onChange={handleFileChange}
-                            />
-                            
-                            {preview ? (
-                                <img 
-                                    src={preview} 
-                                    alt="Preview" 
-                                    className="max-w-full max-h-[40vh] md:max-h-full object-contain pointer-events-none"
-                                />
-                            ) : (
-                                <div className="text-center p-6 bg-win-gray border-2 border-t-white border-l-white border-b-black border-r-black shadow-out">
-                                    <div className="text-4xl mb-2 animate-bounce">🖼️</div>
-                                    <p className="font-pixel mb-2">Double-click to upload</p>
-                                    <Y2KButton variant="secondary" className="mx-auto">Browse...</Y2KButton>
-                                </div>
-                            )}
+                        {/* Wrapper for Sparkling Border Effect */}
+                        <div className="flex-1 relative p-[4px] bg-gradient-to-r from-gal-pink via-purple-300 to-gal-mint shadow-in rounded-sm">
+                            {/* Animated Glitter Overlay on the border */}
+                            <div className="absolute inset-0 bg-glitter opacity-50 pointer-events-none"></div>
 
-                             {/* Hover Overlay */}
-                             <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none flex items-center justify-center">
-                                 <span className="text-white font-pixel text-lg drop-shadow-md">Click to Change</span>
-                             </div>
+                            {/* Actual Preview Container */}
+                            <div 
+                                className="w-full h-full bg-gray-800 border-2 border-gray-600 shadow-inner relative group cursor-pointer overflow-hidden flex items-center justify-center bg-stripes bg-[length:20px_20px]"
+                                onClick={() => fileInputRef.current?.click()}
+                                onMouseEnter={playHover}
+                            >
+                                <input 
+                                    type="file" 
+                                    ref={fileInputRef}
+                                    className="hidden" 
+                                    accept="image/*"
+                                    onChange={handleFileChange}
+                                />
+                                
+                                {preview ? (
+                                    <img 
+                                        src={preview} 
+                                        alt="Preview" 
+                                        className="max-w-full max-h-[40vh] md:max-h-full object-contain pointer-events-none"
+                                    />
+                                ) : (
+                                    <div className="text-center p-6 bg-win-gray border-2 border-t-white border-l-white border-b-black border-r-black shadow-out relative z-10">
+                                        <div className="text-4xl mb-2 animate-bounce">🖼️</div>
+                                        <p className="font-pixel mb-2">{t.doubleClickUpload}</p>
+                                        <Y2KButton variant="secondary" className="mx-auto">{t.browse}</Y2KButton>
+                                    </div>
+                                )}
+
+                                {/* Hover Overlay */}
+                                <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none flex items-center justify-center z-20">
+                                    <span className="text-white font-pixel text-lg drop-shadow-md">{t.clickToChange}</span>
+                                </div>
+                            </div>
                         </div>
                      </div>
 
@@ -426,12 +444,12 @@ export const MemeStudio: React.FC = () => {
                          
                          {/* Title Bar for Controls */}
                          <div className="bg-gradient-to-r from-purple-700 to-pink-600 px-2 py-1 text-white font-gal font-bold text-sm shadow-sm">
-                             System Properties
+                             {t.systemProperties}
                          </div>
 
                          {/* Prompt Logic */}
                          <div className="flex flex-col gap-2 p-2 border-2 border-inset border-gray-400 bg-[#fbfbfb]">
-                             <label className="font-pixel font-bold">Step 2: Magic</label>
+                             <label className="font-pixel font-bold">{t.step2Title}</label>
                              
                              <button
                                 disabled={!preview || analyzing}
@@ -446,18 +464,18 @@ export const MemeStudio: React.FC = () => {
                                  {analyzing ? (
                                      <>
                                         <span className="animate-spin">⚙️</span> 
-                                        <span>Reading...</span>
+                                        <span>{t.reading}</span>
                                      </>
                                  ) : !preview ? (
-                                     <span>(Upload image first)</span>
+                                     <span>{t.uploadFirst}</span>
                                  ) : (
                                      <>
-                                        <span>✨ Auto-Write Prompt</span>
+                                        <span>{t.autoWritePrompt}</span>
                                      </>
                                  )}
                              </button>
                              <p className="text-[10px] text-gray-500 font-pixel text-center">
-                                 Uses Gemini 3 Thinking to create the perfect prompt
+                                 {t.thinkingDesc}
                              </p>
                          </div>
 
@@ -468,7 +486,7 @@ export const MemeStudio: React.FC = () => {
                          `}>
                              {/* Terminal Header */}
                              <div className="absolute top-0 left-0 right-0 bg-[#333] border-b border-gray-600 px-1 py-0.5 flex justify-between items-center z-10">
-                                 <span className="text-[10px] text-green-500 font-pixel">GEMINI_LINK.EXE</span>
+                                 <span className="text-[10px] text-green-500 font-pixel">{t.geminiLink}</span>
                                  <div className={`w-2 h-2 rounded-full ${analyzing ? 'bg-green-400 animate-pulse shadow-[0_0_5px_#4ade80]' : 'bg-red-900'}`}></div>
                              </div>
 
@@ -482,7 +500,7 @@ export const MemeStudio: React.FC = () => {
                                          {analyzing && <span className="animate-pulse inline-block w-2 h-4 bg-green-500 ml-1 align-middle"></span>}
                                      </>
                                  ) : (
-                                     <span className="opacity-50 text-green-800">Waiting for uplink...</span>
+                                     <span className="opacity-50 text-green-800">{t.waitingForUplink}</span>
                                  )}
                              </div>
                          </div>
@@ -499,7 +517,7 @@ export const MemeStudio: React.FC = () => {
                                         : 'bg-win-blue text-white border-t-blue-400 border-l-blue-400 border-b-black border-r-black hover:bg-blue-800'}
                                 `}
                             >
-                                {loading ? 'PROCESSING...' : 'LAUNCH >>'}
+                                {loading ? t.processing : t.launch}
                             </button>
                          </div>
                      </div>
@@ -509,9 +527,9 @@ export const MemeStudio: React.FC = () => {
 
         {/* Status Bar */}
         <div className="bg-win-gray border-t border-white shadow-out px-2 py-0.5 text-xs font-pixel flex gap-4 shrink-0">
-            <span className="flex-1">Ready</span>
-            <div className="border border-gray-400 shadow-in px-2 w-24 bg-white hidden sm:block">MEM: 64MB</div>
-            <div className="border border-gray-400 shadow-in px-2 w-16 bg-white hidden sm:block">CAPS</div>
+            <span className="flex-1">{t.ready}</span>
+            <div className="border border-gray-400 shadow-in px-2 w-24 bg-white hidden sm:block">{t.mem}</div>
+            <div className="border border-gray-400 shadow-in px-2 w-16 bg-white hidden sm:block">{t.caps}</div>
         </div>
     </div>
   );
