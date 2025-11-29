@@ -54,6 +54,8 @@ export const translations = {
     saveImage: "Save Image",
     saveLocal: "Save to local disk",
     postToX: "Post to X",
+    postToInsta: "Post to Insta",
+    mobileOnly: "Native Menu",
     attachManually: "Attach manually!",
     shareSystem: "Share...",
     nativeMenu: "Native Menu",
@@ -67,6 +69,7 @@ export const translations = {
     shareMessage: "Join the #MEOWACC uprising! 🎀✨\nTurning reality into a NYANTASTIC anime cat girl world! 🌍🐈\n\nCreate your own magic at meowacc.com ✨\n\n#MEOWACC 革命に参加して、世界をカワイイで埋め尽くそう！🐾",
     twitterAttach: "\n\n(Don't forget to attach your saved image! / 画像を添付してね!)",
     systemShareError: "System sharing is not available on this device. Please Save the image! 💾",
+    instaDesktopError: "To post to Instagram on Desktop: \n1. Save the image 💾\n2. Transfer to phone or use creator tools!",
     noImageError: "No image to share!",
     shareFailError: "Could not open system share menu. Please try the 'Post on X' button or Save manually! 💾",
     
@@ -139,6 +142,8 @@ export const translations = {
     saveImage: "画像を保存",
     saveLocal: "ローカルに保存",
     postToX: "Xに投稿",
+    postToInsta: "インスタに投稿",
+    mobileOnly: "メニューを開く",
     attachManually: "手動で添付！",
     shareSystem: "共有...",
     nativeMenu: "システムメニュー",
@@ -152,6 +157,7 @@ export const translations = {
     shareMessage: "Join the #MEOWACC uprising! 🎀✨\nTurning reality into a NYANTASTIC anime cat girl world! 🌍🐈\n\nCreate your own magic at meowacc.com ✨\n\n#MEOWACC 革命に参加して、世界をカワイイで埋め尽くそう！🐾",
     twitterAttach: "\n\n(保存した画像を添付するのを忘れないでね！)",
     systemShareError: "このデバイスではシステム共有が利用できません。画像を保存してください！💾",
+    instaDesktopError: "PCからインスタに投稿するには：\n1. 画像を保存 💾\n2. スマホに転送するかクリエイターツールを使ってね！",
     noImageError: "共有する画像がありません！",
     shareFailError: "共有メニューを開けませんでした。「Xに投稿」ボタンを試すか、手動で保存してください！💾",
     

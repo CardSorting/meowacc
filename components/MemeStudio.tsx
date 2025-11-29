@@ -146,61 +146,90 @@ export const MemeStudio: React.FC = () => {
     window.open(`https://twitter.com/intent/tweet?text=${text}`, '_blank');
   };
 
+  // Helper for generating share data
+  const getShareData = () => {
+    if (!generatedImage) return null;
+    
+    const dataUrlToFile = (dataUrl: string, filename: string): File => {
+        const arr = dataUrl.split(',');
+        const mime = arr[0].match(/:(.*?);/)?.[1] || 'image/png';
+        const bstr = atob(arr[1]);
+        let n = bstr.length;
+        const u8arr = new Uint8Array(n);
+        while(n--){
+            u8arr[n] = bstr.charCodeAt(n);
+        }
+        return new File([u8arr], filename, {type:mime});
+    };
+
+    const file = dataUrlToFile(generatedImage, "meowacc.png");
+    return {
+        title: '#MEOWACC',
+        text: t.shareMessage,
+        files: [file],
+    };
+  };
+
   const handleShare = async () => {
     playClick();
     if (generatedImage) {
          try {
-            // Feature detection
             if (!navigator.share) {
                 alert(t.systemShareError);
                 return;
             }
 
-            // Convert Base64 to File synchronously to keep user gesture valid for Safari
-            const dataUrlToFile = (dataUrl: string, filename: string): File => {
-                const arr = dataUrl.split(',');
-                const mime = arr[0].match(/:(.*?);/)?.[1] || 'image/png';
-                const bstr = atob(arr[1]);
-                let n = bstr.length;
-                const u8arr = new Uint8Array(n);
-                while(n--){
-                    u8arr[n] = bstr.charCodeAt(n);
-                }
-                return new File([u8arr], filename, {type:mime});
-            };
+            const shareData = getShareData();
+            if (!shareData) return;
 
-            const file = dataUrlToFile(generatedImage, "meowacc.png");
-            
-            const shareData = {
-                title: '#MEOWACC',
-                text: t.shareMessage,
-                files: [file],
-            };
-
-            // Check if we can specifically share files
             if (navigator.canShare && navigator.canShare(shareData)) {
                 await navigator.share(shareData);
             } else {
-                // If file sharing isn't supported, fallback to text/url
                 await navigator.share({
                     title: '#MEOWACC',
                     text: t.shareMessage,
-                    url: window.location.href // Fallback to app link
+                    url: window.location.href 
                 });
             }
          } catch (e: any) {
-            // Robust Error Handling
-            // Ignore AbortError (User Cancelled) and NotAllowedError (Permission issues)
             if (e.name === 'AbortError' || e.name === 'NotAllowedError') {
                 return; 
             }
             console.error("Share failed", e);
-            // Only alert for unknown errors to avoid annoyance on cancel
             alert(t.shareFailError);
          }
     } else {
         alert(t.noImageError);
     }
+  };
+
+  const handleInstaShare = async () => {
+      playClick();
+      if (!generatedImage) {
+          alert(t.noImageError);
+          return;
+      }
+
+      // Check for share support first
+      if (!navigator.share || !navigator.canShare) {
+          alert(t.instaDesktopError);
+          return;
+      }
+
+      try {
+          const shareData = getShareData();
+          if (shareData && navigator.canShare(shareData)) {
+              // On Mobile, this opens the system sheet where they can select Instagram Stories/Feed
+              await navigator.share(shareData);
+          } else {
+              alert(t.instaDesktopError);
+          }
+      } catch (e: any) {
+          // If cancelled, do nothing
+          if (e.name === 'AbortError') return;
+          // Otherwise warn
+          alert(t.instaDesktopError);
+      }
   };
 
   const handleStartOver = () => {
@@ -234,15 +263,26 @@ export const MemeStudio: React.FC = () => {
                             <p className="font-pixel text-gray-500 text-xs md:text-sm tracking-widest uppercase bg-white/50 px-2 rounded-full inline-block">{t.movementSubtitle}</p>
                         </div>
 
-                        {/* Image Frame - Simple Gallery Style */}
-                        <div className="bg-white p-2 shadow-lg border-2 border-white transform rotate-1 transition-transform hover:rotate-0 duration-300">
-                             <div className="bg-gray-100 border border-gray-200">
-                                <img 
-                                    src={generatedImage} 
-                                    alt="Generated Meme" 
-                                    className="max-w-full max-h-[60vh] object-contain mx-auto shadow-inner"
-                                />
-                             </div>
+                        {/* Image Frame - Enhanced Y2K Window Style */}
+                        <div className="relative group w-auto inline-block mx-auto">
+                            {/* Decorative Glow */}
+                            <div className="absolute -inset-1 bg-gradient-to-r from-gal-pink via-purple-400 to-gal-mint rounded-sm opacity-50 blur-sm group-hover:opacity-80 transition-opacity duration-700 animate-pulse"></div>
+                            
+                            {/* Structural Window Frame */}
+                            <div className="relative bg-win-gray p-1 border-2 border-t-white border-l-white border-b-black border-r-black shadow-out">
+                                 {/* Inner Inset Bevel */}
+                                 <div className="border-2 border-t-black border-l-black border-b-white border-r-white p-[2px] bg-[#2a2a2a]">
+                                     {/* Textured Background for transparency/fitting */}
+                                     <div className="bg-pattern-grid bg-[length:8px_8px] flex items-center justify-center overflow-hidden">
+                                        <img 
+                                            src={generatedImage} 
+                                            alt="Generated Meme" 
+                                            // Constrained sizing for responsive inline fit
+                                            className="max-h-[45vh] md:max-h-[55vh] w-auto max-w-full object-contain block shadow-[0_0_15px_rgba(0,0,0,0.5)]"
+                                        />
+                                     </div>
+                                 </div>
+                            </div>
                         </div>
 
                         {/* Export Wizard Toolbar */}
@@ -252,11 +292,11 @@ export const MemeStudio: React.FC = () => {
                             </div>
                             <div className="bg-white border-2 border-inset border-gray-400 p-4 flex flex-col gap-4">
                                 
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <div className="grid grid-cols-2 gap-3">
                                     {/* Primary Action: Save */}
                                     <button 
                                         onClick={handleDownload}
-                                        className="col-span-1 md:col-span-2 flex items-center justify-center gap-2 bg-win-gray border-2 border-t-white border-l-white border-b-black border-r-black active:border-t-black active:border-l-black active:border-b-white active:border-r-white p-3 hover:bg-gray-100 transition-colors group"
+                                        className="col-span-2 flex items-center justify-center gap-2 bg-win-gray border-2 border-t-white border-l-white border-b-black border-r-black active:border-t-black active:border-l-black active:border-b-white active:border-r-white p-3 hover:bg-gray-100 transition-colors group"
                                     >
                                         <span className="text-2xl group-active:scale-95 transition-transform">💾</span>
                                         <div className="text-left leading-tight">
@@ -277,10 +317,22 @@ export const MemeStudio: React.FC = () => {
                                         </div>
                                     </button>
 
-                                    {/* System Share */}
+                                    {/* Social: Instagram */}
+                                    <button 
+                                        onClick={handleInstaShare}
+                                        className="flex items-center justify-center gap-2 bg-gradient-to-tr from-yellow-400 via-red-500 to-purple-600 text-white border-2 border-t-white border-l-white border-b-black border-r-black active:border-t-black active:border-l-black active:border-b-white active:border-r-white p-2 hover:brightness-110 active:translate-y-px"
+                                    >
+                                        <span className="text-xl">📸</span>
+                                        <div className="text-left leading-tight">
+                                            <div className="font-bold font-pixel">{t.postToInsta}</div>
+                                            <div className="text-[10px] opacity-90 font-pixel">{t.mobileOnly}</div>
+                                        </div>
+                                    </button>
+
+                                    {/* System Share (Full Width on mobile if needed, but keeping grid uniform) */}
                                     <button 
                                         onClick={handleShare}
-                                        className="flex items-center justify-center gap-2 bg-gal-mint text-black border-2 border-t-white border-l-white border-b-black border-r-black active:border-t-black active:border-l-black active:border-b-white active:border-r-white p-2 hover:brightness-110 active:translate-y-px"
+                                        className="col-span-2 md:col-span-2 flex items-center justify-center gap-2 bg-gal-mint text-black border-2 border-t-white border-l-white border-b-black border-r-black active:border-t-black active:border-l-black active:border-b-white active:border-r-white p-2 hover:brightness-110 active:translate-y-px"
                                     >
                                         <span className="text-xl">📱</span>
                                         <div className="text-left leading-tight">
