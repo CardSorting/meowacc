@@ -5,10 +5,6 @@ import { transformImage, analyzeImageStream } from '../services/gemini';
 import { MemeStyle } from '../types';
 import { playUpload, playMagic, playProcess, playSuccess, playError, playClick, playHover } from '../services/audio';
 
-const styleDescriptions: Record<MemeStyle, string> = {
-  [MemeStyle.ANIME_CAT_GIRL]: "Turns subject into a cute 2000s anime character with cat ears! ✨"
-};
-
 export const MemeStudio: React.FC = () => {
   const [view, setView] = useState<'studio' | 'output'>('studio');
   const [file, setFile] = useState<File | null>(null);
@@ -24,7 +20,7 @@ export const MemeStudio: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const [analyzing, setAnalyzing] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
-  const [selectedStyle, setSelectedStyle] = useState<MemeStyle>(MemeStyle.ANIME_CAT_GIRL);
+  // Style is now implicit/auto-selected (Anime Cat Girl)
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -99,9 +95,6 @@ export const MemeStudio: React.FC = () => {
     setError(null);
 
     try {
-      // User prompt or default fallback
-      const userText = prompt.trim() || "Meow! 🐱";
-
       // Enhanced Prompt for Social Media Post Style with Bilingual Text
       const finalPrompt = `Create a viral 'Social Media Post' style image featuring an Anime Cat Girl.
 
@@ -442,34 +435,9 @@ export const MemeStudio: React.FC = () => {
                              System Properties
                          </div>
 
-                         {/* Style Selector */}
-                         <div className="flex flex-col gap-2 p-2 border-2 border-inset border-gray-400 bg-[#fbfbfb]">
-                             <label className="font-pixel font-bold flex items-center gap-2">
-                                 <span>Step 2: Style</span>
-                                 <div className="group relative">
-                                    <span className="cursor-help text-xs bg-yellow-200 border border-black rounded-full w-4 h-4 flex items-center justify-center text-black">?</span>
-                                    {/* Tooltip */}
-                                    <div className="absolute right-0 top-6 w-48 bg-[#ffffe0] border border-black p-2 shadow-[2px_2px_0px_rgba(0,0,0,1)] z-50 hidden group-hover:block">
-                                        <p className="font-pixel text-xs leading-tight">
-                                            {styleDescriptions[MemeStyle.ANIME_CAT_GIRL]}
-                                        </p>
-                                    </div>
-                                 </div>
-                             </label>
-                             <select 
-                                className="w-full font-pixel bg-white border-2 border-inset border-gray-400 p-1 focus:outline-none focus:bg-blue-100"
-                                value={selectedStyle}
-                                onChange={(e) => setSelectedStyle(e.target.value as MemeStyle)}
-                             >
-                                 {Object.values(MemeStyle).map(style => (
-                                     <option key={style} value={style}>{style}</option>
-                                 ))}
-                             </select>
-                         </div>
-
                          {/* Prompt Logic */}
                          <div className="flex flex-col gap-2 p-2 border-2 border-inset border-gray-400 bg-[#fbfbfb]">
-                             <label className="font-pixel font-bold">Step 3: Magic</label>
+                             <label className="font-pixel font-bold">Step 2: Magic</label>
                              
                              <button
                                 disabled={!preview || analyzing}
