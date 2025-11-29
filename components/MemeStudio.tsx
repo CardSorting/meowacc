@@ -111,7 +111,7 @@ export const MemeStudio: React.FC = () => {
       1. COMPOSITION: The image MUST look like a screenshot of a viral social media post (resembling Twitter/X or Instagram interface).
       2. AESTHETIC: Y2K Kawaii, Pastel colors, Holographic UI, Sparkles.
       3. SUBJECT: Transform the photo's subject into a cute Anime Cat Girl (Nekomimi) within the 'post' image area.
-      4. UI ELEMENTS: Draw stylized social media icons (Heart/Like, Retweet, Share, Comment) around the character.
+      4. UI ELEMENTS: Draw stylized social media icons (Heart/Like, Retweet, Share, Comment) around the character. ADD HASHTAG #MEOWACC appended to the image
 
       Make the transformed image into a viral social media post that is very cute and very captivating.`;
 
