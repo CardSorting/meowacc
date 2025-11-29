@@ -4,10 +4,7 @@ import { transformImage, analyzeImageStream } from '../services/gemini';
 import { MemeStyle } from '../types';
 
 const styleDescriptions: Record<MemeStyle, string> = {
-  [MemeStyle.ANIME_CAT_GIRL]: "Turns subject into a cute 2000s anime character with cat ears! ✨",
-  [MemeStyle.RETRO_VAPORWAVE]: "Aesthetic with neon pastels, Windows 95 UI elements, and glitch art. 🌴",
-  [MemeStyle.DEEP_FRIED]: "High contrast, oversaturated, and noisy for that chaotic dank meme look. 🔥",
-  [MemeStyle.CUSTOM]: "Total creative freedom. You describe the vision, we build it. 🛠️"
+  [MemeStyle.ANIME_CAT_GIRL]: "Turns subject into a cute 2000s anime character with cat ears! ✨"
 };
 
 export const MemeStudio: React.FC = () => {
@@ -89,32 +86,18 @@ export const MemeStudio: React.FC = () => {
     setError(null);
 
     try {
-      let finalPrompt = "";
-      if (selectedStyle === MemeStyle.ANIME_CAT_GIRL) {
-        finalPrompt = `Transform this image into a super cute 2000s era anime style. 
-        ACTION: Convert the main subject into a moe anime character (nekomimi/cat girl optional).
-        STYLE: Flat cel-shading, pastel colors, soft lighting, 4:3 TV ratio.
-        DETAILS: Big sparkling eyes, blush, cute accessories, ribbons.
-        OVERLAYS: Floating hearts, sparkles, stars, and Japanese sound effects.
-        VIBE: Kawaii, energetic, magical girl.
+      // Default to Anime Cat Girl logic since it is the only one left
+      const finalPrompt = `Transform this image into a VIRAL SOCIAL MEDIA ANIME MANGA PANEL.
+        
+        CRITICAL VISUAL REQUIREMENTS:
+        1. SUBJECT: Transform the main subject into a high-quality "Anime Cat Girl" (Nekomimi). Cute ears, tail, expressive eyes, "Moe-Moe" aesthetic.
+        2. FORMAT: You MUST retain the layout of a Social Media Screenshot (like a Tweet or Post) but redraw the UI elements in a bubbly Y2K/Kawaii aesthetic.
+        3. TEXT: You MUST include text bubbles or UI text that displays the user's prompt in BOTH ENGLISH AND JAPANESE (Bilingual).
+        4. HASHTAG: You MUST display the text "#MEOWACC" prominently in the image.
+        5. VIBE: Super Kawaii, sparkly, pastel colors, holographic textures, very captivating and cute.
+        6. COMPOSITION: A manga panel style with a focus on the character's cute expression.
+        
         USER INSTRUCTION: ${prompt}`;
-      } else if (selectedStyle === MemeStyle.RETRO_VAPORWAVE) {
-        finalPrompt = `Apply a heavy Vaporwave and Y2K aesthetic.
-        STYLE: Windows 95 UI elements, glitch art, pastel neon pink and mint lighting.
-        OBJECTS: Marble busts, dolphins, palm trees, cds.
-        FILTER: Soft haze, VHS scanlines, chromatic aberration.
-        USER INSTRUCTION: ${prompt}`;
-      } else if (selectedStyle === MemeStyle.DEEP_FRIED) {
-        finalPrompt = `Deep fry this image but make it 'sparkle fried'.
-        STYLE: High contrast, heavy JPEG artifacts, but with intense pink/purple saturation.
-        EFFECTS: Lens flares, glowing eyes, noise.
-        VIBE: Chaos energy, dank meme.
-        USER INSTRUCTION: ${prompt}`;
-      } else {
-        finalPrompt = `Edit this image based on the following instruction.
-        INSTRUCTION: ${prompt || "Make it a funny meme."}
-        Ensure the result is a high-quality visual transformation.`;
-      }
 
       const result = await transformImage(preview, finalPrompt);
       setGeneratedImage(result);
@@ -190,7 +173,7 @@ export const MemeStudio: React.FC = () => {
                                     {/* Inner Texture Pattern */}
                                     <div className="bg-pattern-grid bg-grid-sm bg-gray-100 p-2 sm:p-4 shadow-in h-full w-full flex items-center justify-center overflow-hidden relative">
                                         
-                                         {/* Image Container */}
+                                         {/* Image Container - Constrained for Thumbnail/Preview feel */}
                                         <div className="relative w-full h-full flex items-center justify-center">
                                              {/* CRT Scanline Overlay */}
                                              <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.1)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] z-10 bg-[length:100%_4px,3px_100%] opacity-50"></div>
@@ -198,7 +181,7 @@ export const MemeStudio: React.FC = () => {
                                             <img 
                                                 src={generatedImage} 
                                                 alt="Result" 
-                                                className="max-w-full max-h-full object-contain shadow-lg block border border-black/10" 
+                                                className="max-w-full max-h-[60vh] w-auto h-auto object-contain shadow-lg block border border-black/10" 
                                             />
                                         </div>
                                     </div>
@@ -345,10 +328,10 @@ export const MemeStudio: React.FC = () => {
                     {/* Content Stack - Stack on Mobile, Row on Large Screens */}
                     <div className="relative z-10 flex flex-col lg:flex-row gap-6 h-full min-h-min">
                         
-                        {/* 1. Image Preview Area */}
-                        <div className="flex-1 flex flex-col gap-2 min-h-[250px] lg:min-h-[300px]">
+                        {/* 1. Image Preview Area - CONSTRAINED TO BE THUMBNAIL SIZE */}
+                        <div className="flex-1 flex flex-col gap-2">
                             <div 
-                                className={`flex-1 bg-gray-100 border-2 border-dashed relative group cursor-pointer flex items-center justify-center transition-colors ${!file ? 'hover:bg-white border-gray-300' : 'border-win-blue border-solid bg-white'}`}
+                                className={`w-full h-64 lg:h-96 bg-gray-100 border-2 border-dashed relative group cursor-pointer flex items-center justify-center transition-colors ${!file ? 'hover:bg-white border-gray-300' : 'border-win-blue border-solid bg-white'}`}
                                 onClick={() => fileInputRef.current?.click()}
                             >
                                 <input ref={fileInputRef} type="file" className="hidden" accept="image/*" onChange={handleFileChange} />
@@ -361,8 +344,8 @@ export const MemeStudio: React.FC = () => {
                                 )}
                                 
                                 {preview ? (
-                                    <div className="relative w-full h-full p-2 flex items-center justify-center">
-                                        <img src={preview} alt="Preview" className="max-w-full max-h-full object-contain shadow-lg" />
+                                    <div className="relative w-full h-full p-2 flex items-center justify-center overflow-hidden">
+                                        <img src={preview} alt="Preview" className="max-w-full max-h-full w-auto h-auto object-contain shadow-lg" />
                                         {/* Cute overlay sticker */}
                                         <div className="absolute top-2 right-2 text-3xl animate-pulse">✨</div>
                                     </div>

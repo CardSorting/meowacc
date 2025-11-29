@@ -6,8 +6,5 @@ export interface GeneratedImageState {
 }
 
 export enum MemeStyle {
-  ANIME_CAT_GIRL = "Anime Cat Girl",
-  RETRO_VAPORWAVE = "Retro Vaporwave",
-  DEEP_FRIED = "Deep Fried",
-  CUSTOM = "Custom"
+  ANIME_CAT_GIRL = "Anime Cat Girl"
 }
