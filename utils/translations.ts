@@ -64,7 +64,7 @@ export const translations = {
     unknownError: "Unknown error occurred.",
     
     // Logic/Alerts
-    shareMessage: "Join the #MEOWACC movement! 🎀✨\nTurning the world into anime cat girls!\n\n#MEOWACC 運動に参加してね！🐾💕",
+    shareMessage: "Join the #MEOWACC uprising! 🎀✨\nTurning reality into a NYANTASTIC anime cat girl world! 🌍🐈\n\nCreate your own magic at meowacc.com ✨\n\n#MEOWACC 革命に参加して、世界をカワイイで埋め尽くそう！🐾",
     twitterAttach: "\n\n(Don't forget to attach your saved image! / 画像を添付してね!)",
     systemShareError: "System sharing is not available on this device. Please Save the image! 💾",
     noImageError: "No image to share!",
@@ -148,8 +148,8 @@ export const translations = {
     tryAgain: "再試行",
     unknownError: "不明なエラーが発生しました。",
     
-    // Logic/Alerts - Share message remains bilingual for the post content itself
-    shareMessage: "Join the #MEOWACC movement! 🎀✨\nTurning the world into anime cat girls!\n\n#MEOWACC 運動に参加してね！🐾💕",
+    // Logic/Alerts
+    shareMessage: "Join the #MEOWACC uprising! 🎀✨\nTurning reality into a NYANTASTIC anime cat girl world! 🌍🐈\n\nCreate your own magic at meowacc.com ✨\n\n#MEOWACC 革命に参加して、世界をカワイイで埋め尽くそう！🐾",
     twitterAttach: "\n\n(保存した画像を添付するのを忘れないでね！)",
     systemShareError: "このデバイスではシステム共有が利用できません。画像を保存してください！💾",
     noImageError: "共有する画像がありません！",
