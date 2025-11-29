@@ -99,18 +99,25 @@ export const MemeStudio: React.FC = () => {
     setError(null);
 
     try {
-      // Default to Anime Cat Girl logic since it is the only one left
-      const finalPrompt = `Transform this image into a VIRAL SOCIAL MEDIA ANIME MANGA PANEL.
-        
-        CRITICAL VISUAL REQUIREMENTS:
-        1. SUBJECT: Transform the main subject into a high-quality "Anime Cat Girl" (Nekomimi). Cute ears, tail, expressive eyes, "Moe-Moe" aesthetic.
-        2. FORMAT: You MUST retain the layout of a Social Media Screenshot (like a Tweet or Post) but redraw the UI elements in a bubbly Y2K/Kawaii aesthetic.
-        3. TEXT: You MUST include text bubbles or UI text that displays the user's prompt in BOTH ENGLISH AND JAPANESE (Bilingual).
-        4. HASHTAG: You MUST display the text "#MEOWACC" prominently in the image.
-        5. VIBE: Super Kawaii, sparkly, pastel colors, holographic textures, very captivating and cute.
-        6. COMPOSITION: A manga panel style with a focus on the character's cute expression.
-        
-        USER INSTRUCTION: ${prompt}`;
+      // User prompt or default fallback
+      const userText = prompt.trim() || "Meow! 🐱";
+
+      // Enhanced Prompt for Social Media Post Style with Bilingual Text
+      const finalPrompt = `Create a viral 'Social Media Post' style image featuring an Anime Cat Girl.
+
+      CORE INSTRUCTION: "MUST DISPLAY BOTH ENGLISH and JAPANESE BILINGUAL TEXT with #MEOWACC, transform this image into a anime cat girl meme, make the ui y2k, and super kawaii, provide a manga panel retain the social media ui".
+
+      VISUAL REQUIREMENTS:
+      1. COMPOSITION: The image MUST look like a screenshot of a viral social media post (resembling Twitter/X or Instagram interface).
+      2. AESTHETIC: Y2K Kawaii, Pastel colors, Holographic UI, Sparkles.
+      3. SUBJECT: Transform the photo's subject into a cute Anime Cat Girl (Nekomimi) within the 'post' image area.
+      4. UI ELEMENTS: Draw stylized social media icons (Heart/Like, Retweet, Share, Comment) around the character.
+
+      TEXT REQUIREMENTS (CRITICAL - MUST BE VISIBLE IN IMAGE):
+      You MUST include a text area/caption bubble in the image containing:
+      Hashtag: "#MEOWACC"
+
+      Make the transformed image into a viral social media post that is very cute and very captivating.`;
 
       const result = await transformImage(preview, finalPrompt);
       setGeneratedImage(result);
@@ -127,10 +134,32 @@ export const MemeStudio: React.FC = () => {
       playClick();
       const link = document.createElement('a');
       link.href = generatedImage;
-      link.download = `kawaii-meme-${Date.now()}.png`;
+      link.download = `meowacc-${Date.now()}.png`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+    }
+  };
+
+  const handleShare = async () => {
+    playClick();
+    if (generatedImage) {
+      if (navigator.share) {
+         try {
+            const blob = await (await fetch(generatedImage)).blob();
+            const file = new File([blob], "meowacc.png", { type: blob.type });
+            await navigator.share({
+                title: '#MEOWACC',
+                text: 'Join the movement! #MEOWACC',
+                files: [file],
+            });
+         } catch (e) {
+            console.error("Share failed", e);
+         }
+      } else {
+         // Fallback
+         alert("Image generated! Save it and tag #MEOWACC");
+      }
     }
   };
 
@@ -148,96 +177,104 @@ export const MemeStudio: React.FC = () => {
   // --- OUTPUT VIEW (Success Overlay) ---
   if (view === 'output') {
       return (
-        <div className="h-full flex flex-col font-pixel relative">
-            {/* Background Texture for Output */}
-            <div className="absolute inset-0 bg-glitter opacity-50 pointer-events-none z-0"></div>
-
-            {/* Menu Bar */}
-            <div className="flex gap-4 mb-2 border-b border-win-shadow/20 pb-1 select-none text-sm text-black z-10 relative px-2">
-                 <span className="underline cursor-pointer hover:bg-win-blue hover:text-white px-1" onMouseEnter={playHover} onClick={playClick}>F</span>ile
-                 <span className="underline cursor-pointer hover:bg-win-blue hover:text-white px-1" onMouseEnter={playHover} onClick={playClick}>E</span>dit
-                 <span className="underline cursor-pointer hover:bg-win-blue hover:text-white px-1" onMouseEnter={playHover} onClick={playClick}>V</span>iew
-                 <span className="underline cursor-pointer hover:bg-win-blue hover:text-white px-1" onMouseEnter={playHover} onClick={playClick}>H</span>elp
-            </div>
+        <div className="h-full flex flex-col font-pixel relative bg-[#f0f0f0] overflow-hidden">
+            {/* Background Textures */}
+            <div className="absolute inset-0 bg-glitter opacity-40 pointer-events-none z-0"></div>
+            <div className="absolute inset-0 bg-pattern-grid bg-grid-sm opacity-10 pointer-events-none z-0"></div>
 
             {/* Main Content Area */}
-            <div className="flex-1 bg-white shadow-in relative overflow-hidden flex flex-col items-center justify-center p-2 z-10 m-2 mt-0">
+            <div className="flex-1 overflow-y-auto overflow-x-hidden flex flex-col items-center p-4 z-10">
                 
-                 {/* Iridescent Background inside Viewport */}
-                 <div className="absolute inset-0 bg-holo opacity-30 pointer-events-none"></div>
-
                 {generatedImage ? (
-                    <div className="relative z-10 w-full h-full flex flex-col items-center justify-center gap-4">
-                        {/* Improved Image Frame */}
-                        <div className="flex-1 w-full min-h-0 flex flex-col items-center justify-center p-1 md:p-4">
-                            <div className="bg-win-gray p-1 shadow-out relative flex flex-col max-w-full max-h-full">
-                                {/* Retro Title Bar */}
-                                <div className="bg-gradient-to-r from-blue-800 to-blue-600 px-2 py-0.5 text-white font-bold font-pixel text-xs flex justify-between items-center shrink-0 mb-1 select-none">
-                                    <div className="flex items-center gap-1">
-                                      <span>🖼️</span>
-                                      <span>image_viewer.exe</span>
-                                    </div>
-                                    <div className="flex gap-0.5">
-                                      <span className="w-3 h-3 flex items-center justify-center bg-win-gray text-black shadow-out text-[8px] cursor-pointer hover:bg-gray-300" onClick={playClick}>_</span>
-                                      <span className="w-3 h-3 flex items-center justify-center bg-win-gray text-black shadow-out text-[8px] cursor-pointer hover:bg-gray-300" onClick={playClick}>□</span>
-                                      <span className="w-3 h-3 flex items-center justify-center bg-win-gray text-black shadow-out text-[8px] cursor-pointer hover:bg-red-500 hover:text-white" onClick={handleStartOver}>×</span>
-                                    </div>
-                                </div>
+                    <div className="flex flex-col items-center gap-6 max-w-2xl w-full animate-float my-auto">
+                        
+                        {/* Title / Movement Header */}
+                        <div className="text-center">
+                            <h2 className="font-gal font-black text-3xl md:text-5xl text-shine drop-shadow-md tracking-tighter mb-1">#MEOWACC</h2>
+                            <p className="font-pixel text-gray-500 text-xs md:text-sm tracking-widest uppercase bg-white/50 px-2 rounded-full inline-block">The Movement Is Now</p>
+                        </div>
 
-                                {/* Frame Border with Texture */}
-                                <div className="bg-win-gray border-2 border-white shadow-[inset_1px_1px_0px_#808080,inset_-1px_-1px_0px_#fff] p-1 sm:p-2">
-                                    {/* Inner Texture Pattern */}
-                                    <div className="bg-pattern-grid bg-grid-sm bg-gray-100 p-2 sm:p-4 shadow-in h-full w-full flex items-center justify-center overflow-hidden relative">
-                                        
-                                         {/* Image Container - Constrained for Thumbnail/Preview feel */}
-                                        <div className="relative w-full h-full flex items-center justify-center">
-                                             {/* CRT Scanline Overlay */}
-                                             <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.1)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] z-10 bg-[length:100%_4px,3px_100%] opacity-50"></div>
-                                             
-                                            <img 
-                                                src={generatedImage} 
-                                                alt="Result" 
-                                                className="max-w-full max-h-[60vh] w-auto h-auto object-contain shadow-lg block border border-black/10" 
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                        {/* Image Frame - Simple Gallery Style */}
+                        <div className="bg-white p-3 md:p-4 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.3)] rotate-1 hover:rotate-0 transition-transform duration-300 w-full flex justify-center border border-gray-200">
+                             <img 
+                                src={generatedImage} 
+                                alt="Generated Meme" 
+                                className="max-w-full max-h-[50vh] object-contain block"
+                             />
+                        </div>
+
+                        {/* Action Grid */}
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 w-full mt-2">
+                            <Y2KButton onClick={handleDownload} className="h-12 text-sm md:text-base bg-win-blue text-white shadow-out hover:brightness-110 col-span-2 md:col-span-1 group">
+                                <span className="group-hover:animate-bounce inline-block">💾</span> DOWNLOAD
+                            </Y2KButton>
+                            
+                            <Y2KButton onClick={handleShare} className="h-12 text-sm md:text-base bg-gal-mint text-black shadow-out hover:brightness-110 group">
+                                <span className="group-hover:animate-spin-slow inline-block">📢</span> SHARE
+                            </Y2KButton>
+
+                            <Y2KButton onClick={handleStartOver} className="h-12 text-sm md:text-base bg-win-gray text-black shadow-out hover:bg-white group">
+                                <span className="group-hover:-rotate-180 transition-transform duration-500 inline-block">↺</span> NEW
+                            </Y2KButton>
                         </div>
                         
-                        <div className="shrink-0 flex gap-4 flex-wrap justify-center pb-2">
-                            <Y2KButton onClick={handleDownload} className="min-w-[140px] shadow-out font-bold">
-                                💾 Save to Disk
-                            </Y2KButton>
-                            <Y2KButton onClick={handleStartOver} className="min-w-[140px] shadow-out">
-                                ↺ New Project
-                            </Y2KButton>
+                        <div className="text-center text-[10px] text-gray-400 font-pixel mt-2">
+                           *Share your creation to support the #MEOWACC initiative.
                         </div>
+
                     </div>
                 ) : (
-                    <div className="relative z-10 flex flex-col items-center justify-center max-w-sm w-full">
-                         {/* Windows 95 Dialog */}
-                         <div className="bg-win-gray shadow-out p-1 w-full">
-                            <div className="bg-win-blue text-white px-1 font-bold font-gal text-sm mb-3 flex justify-between items-center">
-                                <span>Processing...</span>
-                                <button className="w-4 h-4 bg-win-gray shadow-out flex items-center justify-center text-[10px] text-black leading-none" onClick={handleStartOver}>×</button>
+                    // Loading State
+                    <div className="flex flex-col items-center justify-center h-full w-full pointer-events-none">
+                         <div className="bg-win-gray shadow-out p-1 w-full max-w-xs relative overflow-hidden group pointer-events-auto">
+                            {/* Header */}
+                            <div className="bg-[#000080] text-white px-2 py-0.5 font-bold font-pixel text-xs mb-4 flex justify-between items-center shadow-flat">
+                                <span className="animate-pulse">PROCESSING_REQUEST...</span>
+                                <button className="text-xs hover:text-red-300">X</button>
                             </div>
-                            <div className="p-4 flex flex-col gap-4">
-                                <div className="flex items-center gap-4">
-                                    <div className="animate-spin-slow text-3xl">💿</div>
-                                    <div>
-                                        <div className="text-sm font-gal font-bold">Please wait...</div>
-                                        <div className="text-xs text-gray-600">Gemini Nano Banana is thinking</div>
+                            
+                            <div className="p-8 flex flex-col gap-6 items-center text-center relative z-10">
+                                {/* Pixel Cat SVG Animation */}
+                                <div className="relative">
+                                     <div className="absolute inset-0 bg-gal-pink blur-xl opacity-40 animate-pulse"></div>
+                                     <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="animate-bounce drop-shadow-md">
+                                        <rect x="2" y="5" width="5" height="4" fill="black"/>
+                                        <rect x="17" y="5" width="5" height="4" fill="black"/>
+                                        <rect x="3" y="6" width="3" height="2" fill="#FFB6C1"/>
+                                        <rect x="18" y="6" width="3" height="2" fill="#FFB6C1"/>
+                                        
+                                        <rect x="2" y="9" width="20" height="11" fill="black"/>
+                                        <rect x="3" y="10" width="18" height="9" fill="#FFB6C1"/>
+                                        
+                                        {/* Eyes */}
+                                        <rect x="6" y="13" width="3" height="3" fill="black"/>
+                                        <rect x="15" y="13" width="3" height="3" fill="black"/>
+                                        <rect x="7" y="14" width="1" height="1" fill="white"/>
+                                        <rect x="16" y="14" width="1" height="1" fill="white"/>
+                                        
+                                        {/* Mouth */}
+                                        <rect x="11" y="16" width="2" height="1" fill="#FF69B4"/>
+                                     </svg>
+                                </div>
+
+                                {/* Loading Text */}
+                                <div className="w-full">
+                                    <div className="font-pixel text-xl tracking-[0.2em] mb-2 text-black flex justify-center gap-1">
+                                        <span className="animate-[bounce_1s_infinite]">L</span>
+                                        <span className="animate-[bounce_1.1s_infinite]">O</span>
+                                        <span className="animate-[bounce_1.2s_infinite]">A</span>
+                                        <span className="animate-[bounce_1.3s_infinite]">D</span>
+                                        <span className="animate-[bounce_1.4s_infinite]">I</span>
+                                        <span className="animate-[bounce_1.5s_infinite]">N</span>
+                                        <span className="animate-[bounce_1.6s_infinite]">G</span>
+                                    </div>
+                                    <div className="h-1 w-full bg-gray-300 shadow-in relative overflow-hidden">
+                                        <div className="absolute inset-y-0 left-0 bg-gal-pink w-1/3 animate-progress"></div>
                                     </div>
                                 </div>
                                 
-                                {/* Progress Bar */}
-                                <div className="w-full h-5 bg-white shadow-in relative overflow-hidden">
-                                    <div className="h-full bg-win-blue w-1/3 animate-progress flex gap-1 px-1">
-                                        {[...Array(5)].map((_,i) => (
-                                            <div key={i} className="h-full w-2 bg-white/20"></div>
-                                        ))}
-                                    </div>
+                                <div className="font-pixel text-[10px] text-gray-400">
+                                    Meow-ifying pixels...
                                 </div>
                             </div>
                          </div>
@@ -245,30 +282,16 @@ export const MemeStudio: React.FC = () => {
                 )}
                 
                 {error && !loading && (
-                     <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-win-gray shadow-out p-1 z-50 min-w-[300px]">
-                        <div className="bg-red-700 text-white px-1 font-bold font-gal text-sm mb-2 flex justify-between items-center">
-                            <span>Error</span>
-                            <button onClick={() => { playClick(); setError(null); }} className="w-4 h-4 bg-win-gray shadow-out flex items-center justify-center text-[10px] text-black leading-none">×</button>
-                        </div>
-                        <div className="p-4 flex items-start gap-3">
-                            <div className="text-3xl">❌</div>
-                            <div>
-                                <p className="font-gal font-bold mb-2 text-sm">Operation Failed</p>
-                                <p className="text-xs font-mono mb-4 bg-white p-1 border border-gray-400 shadow-in max-h-24 overflow-y-auto">{error}</p>
-                                <div className="flex justify-center">
-                                    <Y2KButton onClick={() => { setView('studio'); setError(null); }} className="px-6">OK</Y2KButton>
-                                </div>
-                            </div>
+                     <div className="bg-win-gray shadow-out p-1 max-w-sm mx-auto mt-auto mb-auto animate-float">
+                        <div className="bg-red-700 text-white px-2 py-1 font-bold text-sm mb-2 shadow-flat">System Error</div>
+                        <div className="p-4 flex flex-col gap-3 items-center text-center">
+                            <div className="text-3xl">⚠️</div>
+                            <p className="font-bold">Transformation Failed</p>
+                            <p className="text-xs bg-white border p-2 font-mono shadow-in text-left w-full max-h-32 overflow-auto">{error}</p>
+                            <Y2KButton onClick={() => setView('studio')} className="w-full">Return to Studio</Y2KButton>
                         </div>
                     </div>
                 )}
-            </div>
-
-            {/* Status Bar */}
-            <div className="shrink-0 mt-1 shadow-in bg-win-gray px-2 py-0.5 text-xs font-pixel flex gap-4 text-black border-t border-win-light">
-                <span className="flex-1 truncate">Status: {generatedImage ? "Ready" : (loading ? "Busy..." : "Idle")}</span>
-                <span className="shadow-in px-2 w-16 hidden sm:block">CAPS</span>
-                <span className="shadow-in px-2 w-16 hidden sm:block">NUM</span>
             </div>
         </div>
       )
