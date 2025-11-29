@@ -1,7 +1,9 @@
+
 import React, { useState, useRef, useEffect } from 'react';
 import { Y2KButton } from './Y2KButton';
 import { transformImage, analyzeImageStream } from '../services/gemini';
 import { MemeStyle } from '../types';
+import { playUpload, playMagic, playProcess, playSuccess, playError, playClick, playHover } from '../services/audio';
 
 const styleDescriptions: Record<MemeStyle, string> = {
   [MemeStyle.ANIME_CAT_GIRL]: "Turns subject into a cute 2000s anime character with cat ears! ✨"
@@ -32,9 +34,17 @@ export const MemeStudio: React.FC = () => {
     }
   }, [logContent]);
 
+  useEffect(() => {
+    // Play success sound when generation finishes
+    if (view === 'output' && generatedImage && !loading) {
+        playSuccess();
+    }
+  }, [generatedImage, view, loading]);
+
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];
     if (selectedFile) {
+      playUpload(); // Play sound
       setFile(selectedFile);
       setGeneratedImage(null);
       setError(null);
@@ -51,6 +61,7 @@ export const MemeStudio: React.FC = () => {
 
   const handleAnalyze = async () => {
     if (!preview) return;
+    playMagic(); // Play sound
     setAnalyzing(true);
     setError(null);
     setLogContent("");
@@ -71,6 +82,7 @@ export const MemeStudio: React.FC = () => {
         setPrompt(fullResponse.slice(-100)); 
       }
     } catch (err: any) {
+      playError();
       setError("Analysis module failure. Manual input required.");
       setLogContent(prev => prev + "\n\n[SYSTEM ERROR]: UPLINK_LOST");
     } finally {
@@ -80,6 +92,7 @@ export const MemeStudio: React.FC = () => {
 
   const handleGenerate = async () => {
     if (!preview) return;
+    playProcess(); // Play sound
 
     setView('output');
     setLoading(true);
@@ -102,6 +115,7 @@ export const MemeStudio: React.FC = () => {
       const result = await transformImage(preview, finalPrompt);
       setGeneratedImage(result);
     } catch (err: any) {
+      playError();
       setError(err.message || "Unknown error occurred during transformation.");
     } finally {
       setLoading(false);
@@ -110,6 +124,7 @@ export const MemeStudio: React.FC = () => {
 
   const handleDownload = () => {
     if (generatedImage) {
+      playClick();
       const link = document.createElement('a');
       link.href = generatedImage;
       link.download = `kawaii-meme-${Date.now()}.png`;
@@ -120,6 +135,7 @@ export const MemeStudio: React.FC = () => {
   };
 
   const handleStartOver = () => {
+      playClick();
       setView('studio');
       setFile(null);
       setPreview(null);
@@ -138,10 +154,10 @@ export const MemeStudio: React.FC = () => {
 
             {/* Menu Bar */}
             <div className="flex gap-4 mb-2 border-b border-win-shadow/20 pb-1 select-none text-sm text-black z-10 relative px-2">
-                 <span className="underline cursor-pointer hover:bg-win-blue hover:text-white px-1">F</span>ile
-                 <span className="underline cursor-pointer hover:bg-win-blue hover:text-white px-1">E</span>dit
-                 <span className="underline cursor-pointer hover:bg-win-blue hover:text-white px-1">V</span>iew
-                 <span className="underline cursor-pointer hover:bg-win-blue hover:text-white px-1">H</span>elp
+                 <span className="underline cursor-pointer hover:bg-win-blue hover:text-white px-1" onMouseEnter={playHover} onClick={playClick}>F</span>ile
+                 <span className="underline cursor-pointer hover:bg-win-blue hover:text-white px-1" onMouseEnter={playHover} onClick={playClick}>E</span>dit
+                 <span className="underline cursor-pointer hover:bg-win-blue hover:text-white px-1" onMouseEnter={playHover} onClick={playClick}>V</span>iew
+                 <span className="underline cursor-pointer hover:bg-win-blue hover:text-white px-1" onMouseEnter={playHover} onClick={playClick}>H</span>elp
             </div>
 
             {/* Main Content Area */}
@@ -162,9 +178,9 @@ export const MemeStudio: React.FC = () => {
                                       <span>image_viewer.exe</span>
                                     </div>
                                     <div className="flex gap-0.5">
-                                      <span className="w-3 h-3 flex items-center justify-center bg-win-gray text-black shadow-out text-[8px] cursor-pointer">_</span>
-                                      <span className="w-3 h-3 flex items-center justify-center bg-win-gray text-black shadow-out text-[8px] cursor-pointer">□</span>
-                                      <span className="w-3 h-3 flex items-center justify-center bg-win-gray text-black shadow-out text-[8px] cursor-pointer">×</span>
+                                      <span className="w-3 h-3 flex items-center justify-center bg-win-gray text-black shadow-out text-[8px] cursor-pointer hover:bg-gray-300" onClick={playClick}>_</span>
+                                      <span className="w-3 h-3 flex items-center justify-center bg-win-gray text-black shadow-out text-[8px] cursor-pointer hover:bg-gray-300" onClick={playClick}>□</span>
+                                      <span className="w-3 h-3 flex items-center justify-center bg-win-gray text-black shadow-out text-[8px] cursor-pointer hover:bg-red-500 hover:text-white" onClick={handleStartOver}>×</span>
                                     </div>
                                 </div>
 
@@ -204,7 +220,7 @@ export const MemeStudio: React.FC = () => {
                          <div className="bg-win-gray shadow-out p-1 w-full">
                             <div className="bg-win-blue text-white px-1 font-bold font-gal text-sm mb-3 flex justify-between items-center">
                                 <span>Processing...</span>
-                                <button className="w-4 h-4 bg-win-gray shadow-out flex items-center justify-center text-[10px] text-black leading-none">×</button>
+                                <button className="w-4 h-4 bg-win-gray shadow-out flex items-center justify-center text-[10px] text-black leading-none" onClick={handleStartOver}>×</button>
                             </div>
                             <div className="p-4 flex flex-col gap-4">
                                 <div className="flex items-center gap-4">
@@ -232,7 +248,7 @@ export const MemeStudio: React.FC = () => {
                      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-win-gray shadow-out p-1 z-50 min-w-[300px]">
                         <div className="bg-red-700 text-white px-1 font-bold font-gal text-sm mb-2 flex justify-between items-center">
                             <span>Error</span>
-                            <button onClick={() => setError(null)} className="w-4 h-4 bg-win-gray shadow-out flex items-center justify-center text-[10px] text-black leading-none">×</button>
+                            <button onClick={() => { playClick(); setError(null); }} className="w-4 h-4 bg-win-gray shadow-out flex items-center justify-center text-[10px] text-black leading-none">×</button>
                         </div>
                         <div className="p-4 flex items-start gap-3">
                             <div className="text-3xl">❌</div>
@@ -240,7 +256,7 @@ export const MemeStudio: React.FC = () => {
                                 <p className="font-gal font-bold mb-2 text-sm">Operation Failed</p>
                                 <p className="text-xs font-mono mb-4 bg-white p-1 border border-gray-400 shadow-in max-h-24 overflow-y-auto">{error}</p>
                                 <div className="flex justify-center">
-                                    <Y2KButton onClick={() => setView('studio')} className="px-6">OK</Y2KButton>
+                                    <Y2KButton onClick={() => { setView('studio'); setError(null); }} className="px-6">OK</Y2KButton>
                                 </div>
                             </div>
                         </div>
@@ -269,7 +285,7 @@ export const MemeStudio: React.FC = () => {
                  <span className="truncate">C:\My Documents\Meme_Studio\</span>
                  <span className="text-gal-pink font-bold truncate">{selectedStyle.toLowerCase().replace(/ /g, '_')}</span>
              </div>
-             <span className="text-sm text-gray-500 cursor-pointer hover:text-black hidden md:inline">Go</span>
+             <span className="text-sm text-gray-500 cursor-pointer hover:text-black hidden md:inline" onClick={playClick}>Go</span>
         </div>
 
         {/* Main Content Split - Responsive Flex */}
@@ -284,7 +300,8 @@ export const MemeStudio: React.FC = () => {
                  {Object.values(MemeStyle).map((style) => (
                     <div key={style} className="relative group">
                         <div 
-                            onClick={() => setSelectedStyle(style)}
+                            onClick={() => { playClick(); setSelectedStyle(style); }}
+                            onMouseEnter={playHover}
                             className={`flex items-center gap-2 px-1 py-0.5 cursor-pointer text-sm shrink-0 md:shrink whitespace-nowrap ${selectedStyle === style ? 'bg-win-blue text-white' : 'hover:underline'}`}
                         >
                             <span className="text-yellow-500 group-hover:scale-110 transition-transform">
@@ -332,7 +349,8 @@ export const MemeStudio: React.FC = () => {
                         <div className="flex-1 flex flex-col gap-2">
                             <div 
                                 className={`w-full h-64 lg:h-96 bg-gray-100 border-2 border-dashed relative group cursor-pointer flex items-center justify-center transition-colors ${!file ? 'hover:bg-white border-gray-300' : 'border-win-blue border-solid bg-white'}`}
-                                onClick={() => fileInputRef.current?.click()}
+                                onClick={() => { playClick(); fileInputRef.current?.click(); }}
+                                onMouseEnter={playHover}
                             >
                                 <input ref={fileInputRef} type="file" className="hidden" accept="image/*" onChange={handleFileChange} />
                                 
@@ -378,6 +396,7 @@ export const MemeStudio: React.FC = () => {
                                 <button 
                                     onClick={handleAnalyze} 
                                     disabled={!preview || analyzing}
+                                    onMouseEnter={playHover}
                                     className={`
                                         w-full flex items-center justify-center gap-2 py-1.5 px-2 text-xs font-bold transition-all
                                         border-2 rounded-sm relative

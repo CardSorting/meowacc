@@ -23,7 +23,7 @@ function App() {
       </div>
 
       <div className="max-w-5xl w-full z-10 h-[92vh] md:h-[85vh] flex flex-col">
-        <Window title="Meme Studio 2000" icon="🎨" className="h-full">
+        <Window title="MEOWACC 2000" icon="🎨" className="h-full">
           <MemeStudio />
         </Window>
       </div>
