@@ -199,19 +199,45 @@ export const MemeStudio: React.FC = () => {
                              />
                         </div>
 
-                        {/* Action Grid */}
-                        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 w-full mt-2">
-                            <Y2KButton onClick={handleDownload} className="h-12 text-sm md:text-base bg-win-blue text-white shadow-out hover:brightness-110 col-span-2 md:col-span-1 group">
-                                <span className="group-hover:animate-bounce inline-block">💾</span> DOWNLOAD
-                            </Y2KButton>
+                        {/* Action Control Panel (Replaces old grid) */}
+                        <div className="w-full mt-4 bg-win-gray shadow-out p-1 animate-float" style={{ animationDelay: '0.5s' }}>
+                            {/* Toolbar Header */}
+                            <div className="bg-gradient-to-r from-gal-pink to-gal-purple text-black font-bold font-pixel px-2 py-0.5 text-xs mb-1 flex justify-between items-center shadow-flat border border-b-black border-r-black border-t-pink-200 border-l-pink-200">
+                                <span>EXPORT_WIZARD</span>
+                                <span className="text-[10px] opacity-70">v2.0</span>
+                            </div>
                             
-                            <Y2KButton onClick={handleShare} className="h-12 text-sm md:text-base bg-gal-mint text-black shadow-out hover:brightness-110 group">
-                                <span className="group-hover:animate-spin-slow inline-block">📢</span> SHARE
-                            </Y2KButton>
+                            {/* Button Group */}
+                            <div className="flex flex-col sm:flex-row gap-2 p-1">
+                                <Y2KButton onClick={handleDownload} className="flex-1 h-14 bg-white shadow-in hover:bg-blue-50 group relative overflow-hidden">
+                                     <div className="absolute inset-0 bg-stripes opacity-10 pointer-events-none"></div>
+                                     <div className="relative z-10 flex items-center justify-center gap-3">
+                                        <div className="text-2xl group-hover:scale-110 transition-transform">💾</div>
+                                        <div className="flex flex-col items-start text-left">
+                                            <span className="font-bold text-sm group-hover:text-blue-600 font-pixel tracking-wide">SAVE FILE</span>
+                                            <span className="text-[9px] text-gray-400">.PNG format</span>
+                                        </div>
+                                     </div>
+                                </Y2KButton>
+                                
+                                <Y2KButton onClick={handleShare} className="flex-1 h-14 bg-white shadow-in hover:bg-pink-50 group relative overflow-hidden">
+                                     <div className="absolute inset-0 bg-stripes opacity-10 pointer-events-none"></div>
+                                     <div className="relative z-10 flex items-center justify-center gap-3">
+                                        <div className="text-2xl group-hover:rotate-12 transition-transform">✨</div>
+                                        <div className="flex flex-col items-start text-left">
+                                            <span className="font-bold text-sm group-hover:text-pink-500 font-pixel tracking-wide">SHARE</span>
+                                            <span className="text-[9px] text-gray-400">Spread #MEOWACC</span>
+                                        </div>
+                                     </div>
+                                </Y2KButton>
+                            </div>
 
-                            <Y2KButton onClick={handleStartOver} className="h-12 text-sm md:text-base bg-win-gray text-black shadow-out hover:bg-white group">
-                                <span className="group-hover:-rotate-180 transition-transform duration-500 inline-block">↺</span> NEW
-                            </Y2KButton>
+                            {/* Secondary Action */}
+                            <div className="px-1 pb-1">
+                                <Y2KButton onClick={handleStartOver} className="w-full h-8 text-xs bg-transparent shadow-none hover:bg-gray-200 text-gray-600 hover:text-black border border-transparent hover:border-gray-400">
+                                    ← Start New Project
+                                </Y2KButton>
+                            </div>
                         </div>
                         
                         <div className="text-center text-[10px] text-gray-400 font-pixel mt-2">
@@ -438,23 +464,7 @@ export const MemeStudio: React.FC = () => {
                                         </span>
                                     </div>
                                 </button>
-
-                                {/* Text Input Area */}
-                                <div className="relative group">
-                                    <textarea 
-                                        value={prompt}
-                                        onChange={(e) => setPrompt(e.target.value)}
-                                        className={`w-full h-20 lg:h-24 border-2 border-win-shadow shadow-in p-2 font-gal text-sm outline-none resize-none
-                                            ${!preview ? 'bg-gray-100 text-gray-400' : 'bg-white focus:bg-yellow-50 focus:border-win-blue'}`}
-                                        placeholder={!preview ? "Waiting for image..." : "Enter manual instructions or click 'Auto-Write' above..."}
-                                        disabled={analyzing}
-                                    />
-                                    {analyzing && (
-                                        <div className="absolute inset-0 bg-white/50 flex items-center justify-center pointer-events-none">
-                                            <span className="text-xs font-pixel bg-white border border-black px-2 shadow-out animate-pulse">WRITING...</span>
-                                        </div>
-                                    )}
-                                </div>
+                                {/* Manual entry textarea removed as per request */}
                             </div>
 
                             {/* System Console (Brain Log) */}
