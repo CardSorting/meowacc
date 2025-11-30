@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MEOWACC 2000</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=M+PLUS+Rounded+1c:wght@400;700;900&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              'pixel': ['"VT323"', 'monospace'],
+              'gal': ['"M PLUS Rounded 1c"', 'sans-serif'],
+            },
+            colors: {
+              // Authentic Windows 95/98 Palette
+              'win-gray': '#C0C0C0', 
+              'win-light': '#FFFFFF',
+              'win-shadow': '#808080',
+              'win-dark': '#000000',
+              'win-blue': '#000080',
+              // Kawaii / Gal Accents
+              'gal-pink': '#FF69B4',
+              'gal-light': '#FFB6C1',
+              'gal-mint': '#98FF98',
+              'gal-purple': '#E6E6FA',
+            },
+            boxShadow: {
+              // Authentic 2px borders
+              'out': 'inset 1px 1px #fff, inset -1px -1px #000, inset 2px 2px #dfdfdf, inset -2px -2px #808080',
+              'in': 'inset 1px 1px #000, inset -1px -1px #fff, inset 2px 2px #808080, inset -2px -2px #dfdfdf',
+              'flat': '1px 1px 0px #000',
+            },
+            backgroundImage: {
+              'holo': 'linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.4) 100%)',
+              'iridescent': 'linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%)',
+              'stripes': 'repeating-linear-gradient(45deg, #e5e7eb 25%, transparent 25%, transparent 75%, #e5e7eb 75%, #e5e7eb), repeating-linear-gradient(45deg, #e5e7eb 25%, #f9fafb 25%, #f9fafb 75%, #e5e7eb 75%, #e5e7eb)',
+              'pattern-grid': 'radial-gradient(#808080 1px, transparent 1px)',
+            },
+            backgroundSize: {
+              'grid-sm': '4px 4px',
+            },
+            animation: {
+              'blink': 'blink 1s steps(2, start) infinite',
+              'float': 'float 3s ease-in-out infinite',
+              'spin-slow': 'spin 3s linear infinite',
+              'progress': 'progress 2s linear infinite',
+              'shine': 'shine 3s linear infinite',
+            },
+            cursor: {
+              'pixel': 'crosshair',
+              'pointer': 'pointer',
+              'wait': 'wait',
+            },
+            keyframes: {
+              blink: {
+                '0%, 100%': { opacity: '1' },
+                '50%': { opacity: '0' },
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-5px)' },
+              },
+              progress: {
+                '0%': { transform: 'translateX(-100%)' },
+                '100%': { transform: 'translateX(400%)' },
+              },
+              shine: {
+                '0%': { backgroundPosition: '200% center' },
+                '100%': { backgroundPosition: '-200% center' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #008080; /* Classic Teal */
+        background-image: 
+          url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      }
+      
+      /* Retro Scrollbar */
+      ::-webkit-scrollbar {
+        width: 16px;
+        height: 16px;
+        background: #dfdfdf;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #C0C0C0;
+        box-shadow: inset 1px 1px #fff, inset -1px -1px #000;
+      }
+      ::-webkit-scrollbar-button {
+        background: #C0C0C0;
+        width: 16px;
+        height: 16px;
+        box-shadow: inset 1px 1px #fff, inset -1px -1px #000;
+      }
+      
+      /* Glitter Effect */
+      @keyframes glitter-anim {
+        0% { background-position: 0 0, 40px 60px, 130px 270px, 70px 100px; }
+        100% { background-position: 50px 50px, 90px 110px, 180px 320px, 120px 150px; }
+      }
+
+      .bg-glitter {
+        background-image: 
+          radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40%),
+          radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30%),
+          radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 40%),
+          radial-gradient(rgba(255,255,255,.4), rgba(255,255,255,.1) 2px, transparent 30%);
+        background-size: 550px 550px, 350px 350px, 250px 250px, 150px 150px; 
+        background-position: 0 0, 40px 60px, 130px 270px, 70px 100px;
+        animation: glitter-anim 4s linear infinite alternate;
+      }
+
+      .text-shine {
+        background: linear-gradient(90deg, #ff00cc, #3333ff, #ff00cc);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-size: 200% auto;
+        animation: shine 3s linear infinite;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

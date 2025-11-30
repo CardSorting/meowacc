@@ -1,0 +1,53 @@
+# Cloud Run service configuration file
+# This can be used with gcloud run services update --config
+# Not currently used but good for documentation
+
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: meowacc-frontend
+  labels:
+    cloud.googleapis.com/location: us-central1
+spec:
+  template:
+    metadata:
+      labels:
+        cloud.googleapis.com/location: us-central1
+      annotations:
+        autoscaling.knative.dev/minScale: "0"
+        autoscaling.knative.dev/maxScale: "10"
+        run.googleapis.com/execution-environment: gen2
+        run.googleapis.com/cpu-throttling: "true"
+    spec:
+      containerConcurrency: 80
+      timeoutSeconds: 300
+      serviceAccountName: default
+      containers:
+      - image: gcr.io/PROJECT_ID/meowacc-frontend:latest
+        ports:
+        - name: http1
+          containerPort: 8080
+        env:
+        - name: VITE_ARCHIVE_API_URL
+          value: https://api.meowacc.com/v1/archive
+        resources:
+          limits:
+            cpu: "1000m"
+            memory: 512Mi
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 0
+          periodSeconds: 30
+          timeoutSeconds: 3
+          failureThreshold: 3
+        startupProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 0
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+
