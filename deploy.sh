@@ -72,7 +72,7 @@ echo -e "${GREEN}📦 Building Docker image with optimizations...${NC}"
 gcloud builds submit \
   --config=cloudbuild.yaml \
   --region=$REGION \
-  --substitutions=_GEMINI_API_KEY="$GEMINI_API_KEY",_ARCHIVE_API_URL="$ARCHIVE_API_URL" \
+  --substitutions=_GEMINI_API_KEY="$GEMINI_API_KEY",_ARCHIVE_API_URL="$ARCHIVE_API_URL",_TAG_NAME="latest" \
   --machine-type=e2-highcpu-8 \
   --timeout=20m
 

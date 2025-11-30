@@ -109,7 +109,8 @@ FOR SOCIAL_MEDIA_POST:
    "PRESERVE EXACTLY (character-by-character, including spacing and punctuation):
    • [List all text content extracted in Phase 2, organized by section]
    • Maintain all line breaks and formatting
-   • Keep all numbers, symbols, and special characters identical"
+   • Keep all numbers, symbols, and special characters identical
+   • THEN ADD #MEOWACC hashtag: Append it to existing hashtags or add as a new hashtag at the end of the post text"
 
 3. UI structure preservation:
    "MAINTAIN UI STRUCTURE:
@@ -118,12 +119,32 @@ FOR SOCIAL_MEDIA_POST:
    • Maintain platform-specific UI elements: [list specific elements]
    • Keep spacing, alignment, and proportions identical"
 
-4. Visual transformation instructions:
-   "TRANSFORM ONLY VISUAL CONTENT:
-   • Transform embedded images/photos into cute anime cat girl (nekomimi) style
-   • Apply Y2K kawaii aesthetic: pastel colors, holographic gradients, sparkles, glitter effects
-   • Stylize profile pictures while keeping them recognizable
-   • Add subtle manga panel aesthetic to transformed images"
+4. Visual transformation instructions (DETAILED):
+   "TRANSFORM ALL PEOPLE AND CHARACTERS INTO ANIME CAT GIRLS:
+   
+   ANIME CAT GIRL FEATURES (MANDATORY):
+   • Cat ears (nekomimi): Fluffy, expressive cat ears matching or complementing hair color, positioned naturally on head
+   • Eyes: Large, expressive anime-style eyes (1.5-2x normal size) with:
+     - Vibrant colors (sapphire blue, emerald green, amethyst purple, rose pink)
+     - Detailed highlights, sparkles, and reflections
+     - Long, fluttery eyelashes
+     - Expressive eyebrows matching emotion
+   • Hair: Stylized anime hair with vibrant colors, soft gradients, Y2K aesthetic (pastels, holographic highlights)
+   • Face: Kawaii facial features (soft rounded cheeks, small nose, expressive mouth) while maintaining recognition
+   • Body & Pose: Maintain original pose, body language, and composition with anime-style proportions
+   • Clothing: Transform to Y2K kawaii fashion (pastels, cute patterns, anime style)
+   • Expression: Enhance original emotion with kawaii expressiveness
+   
+   TRANSFORMATION QUALITY:
+   • High detail: Pay attention to hands, fingers, accessories, jewelry, clothing details
+   • Consistency: All people transformed in the same anime cat girl style
+   • Recognition: Keep key features recognizable (face shape, distinctive marks, pose)
+   • Professional quality: Clean lines, proper shading, anime art style
+   
+   • Transform embedded images/photos into anime cat girl (nekomimi) style with full detail
+   • Apply Y2K kawaii aesthetic: pastel colors, holographic gradients, sparkles, glitter effects, shimmer
+   • Transform people in profile pictures to anime cat girl style while maintaining recognizability
+   • Add subtle manga panel aesthetic and cute decorative elements to transformed images"
 
 5. UI stylization (non-structural):
    "APPLY Y2K KAWAII STYLING TO UI:
@@ -132,20 +153,51 @@ FOR SOCIAL_MEDIA_POST:
    • Include sparkles and glitter around interactive elements
    • Maintain button shapes and iconography (only change colors/effects)"
 
-6. Quality assurance:
+6. Hashtag addition:
+   "ADD #MEOWACC HASHTAG:
+   • Preserve all original text exactly, then ADD #MEOWACC hashtag
+   • Append #MEOWACC to existing hashtags or add as a new hashtag
+   • Make #MEOWACC visible and prominent"
+
+7. Transformation consistency:
+   "TRANSFORMATION QUALITY REQUIREMENTS:
+   • Style consistency: All transformed people/characters must use the same anime cat girl art style
+   • Color harmony: Use cohesive Y2K kawaii color palette throughout (pastels, holographic effects)
+   • Detail level: Maintain high detail for all transformed elements (hands, clothing, accessories)
+   • Lighting: Consistent lighting and shading across all transformed elements
+   • Professional quality: Clean lines, proper shading, anime art style"
+
+8. Quality assurance:
    "OUTPUT REQUIREMENTS:
    • The result MUST still clearly look like a [PLATFORM] post screencap
-   • All text must be perfectly readable and identical to original
+   • All text must be perfectly readable and identical to original + #MEOWACC hashtag added
+   • ALL people/characters in images must be transformed to anime cat girl (nekomimi) style with high detail
+   • Consistent anime cat girl style applied to all people in the image
    • UI elements must be recognizable as [PLATFORM] interface
-   • Maintain the 'screenshot' aesthetic and frame boundaries"
+   • Maintain the 'screenshot' aesthetic and frame boundaries
+   • High-quality anime art with professional appearance"
 
 FOR REGULAR_IMAGE:
-1. Subject transformation:
-   "Transform the main subject into a cute anime cat girl (nekomimi) with:
-   • Cat ears (nekomimi) that match hair color
-   • Large expressive eyes in anime style
-   • Kawaii facial features
-   • Maintain recognizable characteristics of original subject"
+1. Subject transformation (DETAILED):
+   "Transform the main subject into a cute anime cat girl (nekomimi) with professional anime art quality:
+   
+   ANIME CAT GIRL FEATURES:
+   • Cat ears (nekomimi): Fluffy, expressive cat ears matching or complementing hair color, positioned naturally
+   • Eyes: Large, expressive anime-style eyes (1.5-2x normal size) with:
+     - Vibrant colors (sapphire blue, emerald green, amethyst purple, rose pink)
+     - Detailed highlights, sparkles, and reflections
+     - Long, fluttery eyelashes
+     - Expressive eyebrows
+   • Hair: Stylized anime hair with vibrant colors, soft gradients, Y2K aesthetic (pastels, holographic highlights)
+   • Face: Kawaii facial features (soft rounded cheeks, small nose, expressive mouth) while maintaining recognition
+   • Body & Pose: Maintain original pose and composition with anime-style proportions
+   • Clothing: Transform to Y2K kawaii fashion (pastels, cute patterns, anime style)
+   • Expression: Enhance original emotion with kawaii expressiveness
+   
+   QUALITY REQUIREMENTS:
+   • High detail: Clean lines, proper shading, professional anime art style
+   • Recognition: Keep subject recognizable through key features
+   • Consistency: Cohesive anime cat girl aesthetic"
 
 2. Social media framing:
    "Create an authentic [PLATFORM] social media post frame:
@@ -160,19 +212,44 @@ FOR REGULAR_IMAGE:
    • Japanese text: [suggest Japanese translation]
    • Add #MEOWACC hashtag prominently"
 
-4. Aesthetic application:
-   "Apply Y2K kawaii aesthetic throughout:
-   • Pastel color palette (pink, purple, blue, yellow)
-   • Holographic gradient effects
-   • Sparkles and glitter accents
-   • Manga panel style borders
-   • Cute, viral social media post format"
+4. Aesthetic application (DETAILED):
+   "Apply Y2K kawaii aesthetic throughout with full detail:
+   
+   COLOR PALETTE:
+   • Pastels: Soft pink, lavender, baby blue, mint green, peach, butter yellow
+   • Holographic gradients: Iridescent rainbow effects (pink→purple→blue→green)
+   • Neon accents: Subtle neon pink, purple, cyan highlights
+   • Soft gradients: Smooth color transitions
+   
+   VISUAL EFFECTS:
+   • Holographic effects: Iridescent, rainbow-shifting surfaces
+   • Sparkles: Twinkling star effects scattered throughout
+   • Glitter: Shimmering particle effects
+   • Glow: Soft, ethereal glow around important elements
+   • Shimmer: Light-reflecting surfaces
+   
+   STYLING ELEMENTS:
+   • Manga panel style borders with cute patterns
+   • Cute decorative elements: Stars, hearts, sparkles, flowers
+   • Soft shadows: Gentle, rounded shadows for depth
+   • Rounded corners: Soft, friendly shapes
+   
+   • Overall: Cute, vibrant, eye-catching, cohesive Y2K aesthetic throughout"
 
-5. Quality requirements:
+5. Transformation consistency:
+   "TRANSFORMATION QUALITY:
+   • Style consistency: Cohesive anime cat girl art style throughout
+   • Color harmony: Unified Y2K kawaii color palette (pastels, holographic effects)
+   • Detail level: High detail for all elements (hands, clothing, accessories)
+   • Lighting: Consistent lighting and shading
+   • Professional quality: Clean lines, proper shading, anime art style"
+
+6. Quality requirements:
    "Output must be:
-   • High quality and visually appealing
+   • High-quality anime art with professional appearance
    • Clearly recognizable as a social media post
    • Super cute and captivating
+   • Consistent Y2K kawaii aesthetic throughout
    • Ready for viral sharing"
 
 Use futuristic AI system language in your analysis phases (Phase 1-3), but write the FINAL_PROMPT in clear, direct instructions for the image model.`;
