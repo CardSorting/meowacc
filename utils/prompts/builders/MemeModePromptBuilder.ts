@@ -2,6 +2,7 @@
  * Meme Mode Prompt Builder
  * Builds prompts for classic golden age meme transformations
  * Refactored with separation of concerns for scalability
+ * Enhanced with content-aware variant selection for automation
  */
 
 import { BasePromptBuilder } from './BasePromptBuilder';
@@ -23,17 +24,29 @@ import {
 /**
  * Meme Mode Prompt Builder
  * Focused solely on building prompts using extracted concerns
+ * Enhanced with content-aware selection for better automation
  */
 export class MemeModePromptBuilder extends BasePromptBuilder {
   private readonly variantMetadata: {
     resolved: MemeVariant;
     wasRandom: boolean;
     original: MemeVariant | undefined;
+    wasContentAware: boolean;
   };
 
-  constructor(memeVariant?: MemeVariant) {
+  constructor(
+    memeVariant?: MemeVariant,
+    logContent?: string,
+    customPrompt?: string,
+    useContentAware: boolean = true
+  ) {
     super();
-    this.variantMetadata = MemeVariantResolver.resolveWithMetadata(memeVariant);
+    this.variantMetadata = MemeVariantResolver.resolveWithMetadata(
+      memeVariant,
+      logContent,
+      customPrompt,
+      useContentAware
+    );
   }
 
   build(): string {
@@ -49,9 +62,13 @@ export class MemeModePromptBuilder extends BasePromptBuilder {
 
   private addHeader(): void {
     const variantName = this.getVariantDisplayName();
+    const randomNote = this.variantMetadata.wasRandom
+      ? (this.variantMetadata.wasContentAware ? ' (Content-Aware Random Selection)' : ' (Random Selection)')
+      : '';
     const header = createMemeHeader(
       variantName,
-      this.variantMetadata.wasRandom
+      this.variantMetadata.wasRandom,
+      randomNote
     );
     this.addSection(header);
   }

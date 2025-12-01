@@ -22,6 +22,8 @@ import {
 import { ModeType, InfographicVariant } from '../components/ModeSelector';
 import { analyzeLayout, getLayoutRecommendations, LayoutAnalysis } from './layoutAnalyzer';
 import { MangaPanelConfig } from '../components/MangaPanelConfig';
+import { PromptFactory } from './prompts/factory';
+import { MemeVariant } from './prompts/types';
 
 export interface PromptEnhancementOptions {
   customPrompt?: string;
@@ -355,13 +357,22 @@ export const enhancePrompt = (options: PromptEnhancementOptions): string => {
     return enhancedPrompt;
   }
   
-  // If meme mode is selected, use meme mode prompt
+  // If meme mode is selected, use meme mode prompt with content-aware selection
   if (mode === 'meme') {
+    // Use the factory to create meme prompt with content-aware variant selection
+    // This enables automatic intelligent variant selection based on content for complete automation
+    const memePrompt = PromptFactory.createMemePrompt(
+      MemeVariant.RANDOM, // Use random/automatic selection with content-aware intelligence
+      logContent,
+      customPrompt,
+      true // Enable content-aware selection for automation
+    );
+    
     if (customPrompt && customPrompt.trim().length > 0) {
-      // Combine custom prompt with meme mode template
-      return `${customPrompt.trim()}\n\n${MEME_MODE_PROMPT}`;
+      // Combine custom prompt with generated meme mode template
+      return `${customPrompt.trim()}\n\n${memePrompt}`;
     }
-    return MEME_MODE_PROMPT;
+    return memePrompt;
   }
   
   // Determine if this is a social media post

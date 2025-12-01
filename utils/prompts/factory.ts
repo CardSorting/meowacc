@@ -51,26 +51,50 @@ export class PromptFactory {
   /**
    * Creates a prompt for meme mode
    * If no variant is specified, defaults to random selection
+   * Enhanced with content-aware selection for automation
+   * 
+   * @param memeVariant - The meme variant to use (or undefined/random for random selection)
+   * @param logContent - Optional log content for content-aware selection
+   * @param customPrompt - Optional custom prompt for content-aware selection
+   * @param useContentAware - Whether to use content-aware selection (default: true)
    */
-  static createMemePrompt(memeVariant?: MemeVariant): string {
+  static createMemePrompt(
+    memeVariant?: MemeVariant,
+    logContent?: string,
+    customPrompt?: string,
+    useContentAware: boolean = true
+  ): string {
     // Default to random if no variant specified
     const variant = memeVariant ?? MemeVariant.RANDOM;
-    return new MemeModePromptBuilder(variant).build();
+    return new MemeModePromptBuilder(variant, logContent, customPrompt, useContentAware).build();
   }
 
   /**
    * Creates a prompt based on mode and variant
    * Modernized with better type safety
+   * Enhanced with content-aware selection for meme mode
    */
-  static createPrompt(mode: ModeType, variant?: InfographicVariant, memeVariant?: MemeVariant): string {
+  static createPrompt(
+    mode: ModeType,
+    variant?: InfographicVariant,
+    memeVariant?: MemeVariant,
+    logContent?: string,
+    customPrompt?: string,
+    useContentAware: boolean = true
+  ): string {
     switch (mode) {
       case 'infographic':
         return this.createInfographicPrompt(variant ?? 'kawaii');
       case 'manga-panel':
         return this.createMangaPanelPrompt(variant ?? 'kawaii');
       case 'meme':
-        // Default to random if no variant specified
-        return this.createMemePrompt(memeVariant ?? MemeVariant.RANDOM);
+        // Default to random if no variant specified, with content-aware selection
+        return this.createMemePrompt(
+          memeVariant ?? MemeVariant.RANDOM,
+          logContent,
+          customPrompt,
+          useContentAware
+        );
       case 'standard':
       default:
         // Standard mode uses regular image or social media prompts
@@ -82,9 +106,14 @@ export class PromptFactory {
   /**
    * Creates a prompt from options object
    * Modernized with options pattern
+   * Enhanced with content-aware selection for meme mode
    */
   static createPromptFromOptions(options: PromptOptions): string {
     const { mode, variant, memeVariant, isPreservation } = options;
+    // Extract content for content-aware selection (if available in options)
+    const logContent = (options as any).logContent;
+    const customPrompt = (options as any).customPrompt;
+    const useContentAware = (options as any).useContentAware !== false; // Default to true
 
     switch (mode) {
       case 'infographic':
@@ -92,8 +121,13 @@ export class PromptFactory {
       case 'manga-panel':
         return this.createMangaPanelPrompt(variant ?? 'kawaii');
       case 'meme':
-        // Default to random if no variant specified
-        return this.createMemePrompt(memeVariant ?? MemeVariant.RANDOM);
+        // Default to random if no variant specified, with content-aware selection
+        return this.createMemePrompt(
+          memeVariant ?? MemeVariant.RANDOM,
+          logContent,
+          customPrompt,
+          useContentAware
+        );
       case 'standard':
       default:
         return isPreservation

@@ -6,14 +6,18 @@
 /**
  * Standard meme header section
  */
-export function createMemeHeader(variantName: string, isRandom: boolean): string {
+export function createMemeHeader(
+  variantName: string,
+  isRandom: boolean,
+  randomNote?: string
+): string {
   const variantText = variantName ? ` - ${variantName}` : '';
-  const randomNote = isRandom ? ' (Randomly Selected Format)' : '';
+  const randomNoteText = randomNote || (isRandom ? ' (Randomly Selected Format)' : '');
   
-  return `Transform this image into a classic golden age era meme (2000s-2010s) with anime cat girl transformation, using iconic meme templates and artstyle${variantText}${randomNote}.
+  return `Transform this image into a classic golden age era meme (2000s-2010s) with anime cat girl transformation, using iconic meme templates and artstyle${variantText}${randomNoteText}.
 
 ═══════════════════════════════════════════════════════════════
-MEME MODE TRANSFORMATION - CLASSIC GOLDEN AGE MEME STYLE${variantText.toUpperCase()}${randomNote.toUpperCase()}
+MEME MODE TRANSFORMATION - CLASSIC GOLDEN AGE MEME STYLE${variantText.toUpperCase()}${randomNoteText.toUpperCase()}
 ═══════════════════════════════════════════════════════════════`;
 }
 

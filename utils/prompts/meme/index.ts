@@ -7,4 +7,6 @@ export * from './variantRegistry';
 export * from './textGuidance';
 export * from './variantResolver';
 export * from './promptSections';
+export * from './contentAwareSelector';
+export * from './varietyManager';
 
