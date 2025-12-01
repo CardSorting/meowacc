@@ -137,6 +137,22 @@ export const StudioView: React.FC<StudioViewProps> = ({
             <span className="text-xl">📖</span>
             <span className="font-pixel text-sm truncate">{t.mangaPanelMode}</span>
           </div>
+          
+          {/* Meme Mode */}
+          <div 
+            onClick={() => {
+              playClick();
+              onModeChange('meme');
+            }}
+            className={`flex items-center gap-2 p-1 cursor-pointer group rounded-sm min-w-[100px] md:min-w-0 transition-colors ${
+              mode === 'meme' 
+                ? 'bg-blue-600 text-white' 
+                : 'hover:bg-blue-600 hover:text-white'
+            }`}
+          >
+            <span className="text-xl">😂</span>
+            <span className="font-pixel text-sm truncate">{t.memeMode}</span>
+          </div>
         </div>
 
         {/* Right Content Area */}

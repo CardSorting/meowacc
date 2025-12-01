@@ -4,7 +4,7 @@ import { analyzeForInfographic, InfographicRecommendation } from '../utils/infog
 import { analyzeLayout, LayoutAnalysis } from '../utils/layoutAnalyzer';
 import { calculateQualityMetrics, getQualityBadgeColor, getQualityBadgeText, QualityMetrics } from '../utils/qualityMetrics';
 
-export type ModeType = 'standard' | 'infographic' | 'manga-panel';
+export type ModeType = 'standard' | 'infographic' | 'manga-panel' | 'meme';
 export type InfographicVariant = 'kawaii' | 'nekomimi' | 'y2k-sparkle';
 
 interface ModeSelectorProps {
@@ -138,7 +138,7 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
       )}
       
       {/* Mode Selection */}
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-2 gap-2">
         <button
           onClick={() => handleModeClick('standard')}
           className={`
@@ -177,6 +177,20 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
             <span className="absolute inset-0 bg-glitter opacity-25 pointer-events-none"></span>
           )}
           <span className="relative z-10">📖 {t.mangaPanelMode}</span>
+        </button>
+        <button
+          onClick={() => handleModeClick('meme')}
+          className={`
+            py-2 px-2 border-2 font-pixel text-xs font-bold transition-all relative overflow-hidden
+            ${mode === 'meme'
+              ? 'bg-gradient-to-r from-yellow-400 via-orange-400 to-yellow-400 border-t-white border-l-white border-b-gray-600 border-r-gray-600 shadow-out text-black'
+              : 'bg-win-gray border-gray-400 text-gray-700 hover:brightness-110 active:shadow-in active:translate-y-[1px]'}
+          `}
+        >
+          {mode === 'meme' && (
+            <span className="absolute inset-0 opacity-20 pointer-events-none" style={{ background: 'repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(0,0,0,0.1) 2px, rgba(0,0,0,0.1) 4px)' }}></span>
+          )}
+          <span className="relative z-10">😂 {t.memeMode}</span>
         </button>
       </div>
 

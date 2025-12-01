@@ -17,6 +17,7 @@ import {
   MANGA_PANEL_KAWAII_PROMPT,
   MANGA_PANEL_NEKOMIMI_PROMPT,
   MANGA_PANEL_Y2K_SPARKLE_PROMPT,
+  MEME_MODE_PROMPT,
 } from './promptTemplates';
 import { ModeType, InfographicVariant } from '../components/ModeSelector';
 import { analyzeLayout, getLayoutRecommendations, LayoutAnalysis } from './layoutAnalyzer';
@@ -352,6 +353,15 @@ export const enhancePrompt = (options: PromptEnhancementOptions): string => {
       return `${customPrompt.trim()}\n\n${enhancedPrompt}`;
     }
     return enhancedPrompt;
+  }
+  
+  // If meme mode is selected, use meme mode prompt
+  if (mode === 'meme') {
+    if (customPrompt && customPrompt.trim().length > 0) {
+      // Combine custom prompt with meme mode template
+      return `${customPrompt.trim()}\n\n${MEME_MODE_PROMPT}`;
+    }
+    return MEME_MODE_PROMPT;
   }
   
   // Determine if this is a social media post
