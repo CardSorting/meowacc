@@ -94,8 +94,7 @@ DEPLOY_CMD="gcloud run deploy $SERVICE_NAME \
   --cpu-throttling \
   --port 8080 \
   --set-env-vars VITE_ARCHIVE_API_URL=$ARCHIVE_API_URL \
-  --execution-environment gen2 \
-  --service-account default"
+  --execution-environment gen2"
 
 # Add health check configuration if supported
 if gcloud run services describe $SERVICE_NAME --region=$REGION --format='value(metadata.name)' &>/dev/null 2>&1; then
