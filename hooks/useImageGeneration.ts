@@ -4,6 +4,7 @@ import { playMagic, playProcess, playError } from '../services/audio';
 import { uploadToArchive } from '../services/archive';
 import { extractPromptFromResponse } from '../utils/promptExtractor';
 import { enhancePrompt } from '../utils/promptEnhancer';
+import { getModeKeywords } from '../utils/promptEnhancers/promptValidation';
 import { ModeType, InfographicVariant } from '../components/ModeSelector';
 import { analyzeLayout } from '../utils/layoutAnalyzer';
 import { MangaPanelConfig } from '../components/MangaPanelConfig';
@@ -62,9 +63,19 @@ export const useImageGeneration = () => {
     setError(null);
 
     try {
+      // Validate and normalize mode
+      const validModes: ModeType[] = ['standard', 'infographic', 'manga-panel', 'meme'];
+      const normalizedMode: ModeType = (mode && validModes.includes(mode)) ? mode : 'standard';
+      
+      // Log mode for debugging
+      if (mode !== normalizedMode) {
+        console.warn(`[generateImage] Invalid mode "${mode}", defaulting to "standard"`);
+      }
+      console.log(`[generateImage] Using mode: ${normalizedMode}, variant: ${variant || 'default'}`);
+
       // Perform layout analysis for infographic mode
       let layoutAnalysis;
-      if (mode === 'infographic') {
+      if (normalizedMode === 'infographic') {
         layoutAnalysis = analyzeLayout(logContent, customPrompt);
       }
 
@@ -72,11 +83,32 @@ export const useImageGeneration = () => {
       const finalPrompt = enhancePrompt({
         customPrompt,
         logContent,
-        mode,
+        mode: normalizedMode, // Use normalized mode
         variant,
         layoutAnalysis,
         mangaPanelConfig,
       });
+      
+      // Validate prompt contains mode indicators before sending
+      const keywords = getModeKeywords(normalizedMode);
+      const hasModeKeyword = keywords.some(kw => finalPrompt.toUpperCase().includes(kw.toUpperCase()));
+      
+      if (!hasModeKeyword) {
+        console.error(`[generateImage] ⚠️ CRITICAL: Prompt missing mode indicators for "${normalizedMode}"!`);
+        console.error(`[generateImage] Prompt preview (first 500 chars):`);
+        console.error(finalPrompt.substring(0, 500));
+        console.error(`[generateImage] Looking for keywords:`, keywords);
+      } else {
+        console.log(`[generateImage] ✓ Prompt validated - contains strong mode indicators for "${normalizedMode}"`);
+        // Log which keyword was found
+        const foundKeyword = keywords.find(kw => finalPrompt.toUpperCase().includes(kw.toUpperCase()));
+        if (foundKeyword) {
+          console.log(`[generateImage] Found mode indicator: "${foundKeyword}"`);
+        }
+      }
+      
+      console.log(`[generateImage] Generated prompt length: ${finalPrompt.length} characters`);
+      console.log(`[generateImage] Sending to API with mode: ${normalizedMode}, variant: ${variant || 'default'}`);
 
       const result = await transformImage(preview, finalPrompt);
       setGeneratedImage(result);

@@ -31,11 +31,28 @@ export const transformImage = async (imageBase64: string, prompt: string): Promi
   try {
     const cleanBase64 = cleanBase64Image(imageBase64);
 
-    // Enhance prompt based on detected image type
-    const isSocialMedia = detectSocialMediaFromPrompt(prompt);
-    const enhancedPrompt = isSocialMedia
-      ? enhanceSocialMediaPrompt(prompt)
-      : enhanceRegularImagePrompt(prompt);
+    // IMPORTANT: The prompt is already fully enhanced by enhancePrompt() with mode-specific instructions
+    // Do NOT re-enhance here as it would override mode-specific prompts (infographic, manga-panel, meme)
+    // The prompt already contains all necessary instructions based on the selected mode
+    
+    // Log prompt for debugging (first 200 chars to see mode indicators)
+    const promptPreview = prompt.substring(0, 200);
+    console.log('[transformImage] Using prompt (preview):', promptPreview);
+    
+    // Validate that prompt contains mode indicators (for debugging)
+    const hasModeIndicator = 
+      prompt.includes('INFOGRAPHIC TRANSFORMATION') ||
+      prompt.includes('MANGA PANEL TRANSFORMATION') ||
+      prompt.includes('MEME MODE TRANSFORMATION') ||
+      prompt.includes('MEME TRANSFORMATION') ||
+      prompt.includes('TRANSFORM THIS IMAGE');
+    
+    if (!hasModeIndicator) {
+      console.warn('[transformImage] Warning: Prompt may be missing mode-specific indicators');
+    }
+
+    // Use the prompt as-is - it's already fully enhanced with mode-specific instructions
+    const finalPrompt = prompt;
 
     // Gemini 2.5 Flash Image works best when asked to generate/edit specifically
     const response = await ai.models.generateContent({
@@ -49,7 +66,7 @@ export const transformImage = async (imageBase64: string, prompt: string): Promi
             },
           },
           {
-            text: enhancedPrompt,
+            text: finalPrompt,
           },
         ],
       },

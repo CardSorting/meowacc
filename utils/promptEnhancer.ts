@@ -24,6 +24,12 @@ import { analyzeLayout, getLayoutRecommendations, LayoutAnalysis } from './layou
 import { MangaPanelConfig } from '../components/MangaPanelConfig';
 import { PromptFactory } from './prompts/factory';
 import { MemeVariant } from './prompts/types';
+import {
+  generateInfographicPrompt,
+  generateMangaPanelPrompt,
+  generateMemePrompt,
+  generateStandardPrompt,
+} from './promptEnhancers';
 
 export interface PromptEnhancementOptions {
   customPrompt?: string;
@@ -316,85 +322,63 @@ export const getAdaptiveInfographicPrompt = (
   return basePrompt;
 };
 
+// Re-export validation utilities for backward compatibility
+export { validatePromptMode, getModeKeywords } from './promptEnhancers/promptValidation';
+
 /**
  * Main function to enhance prompts based on context
  */
 export const enhancePrompt = (options: PromptEnhancementOptions): string => {
   const { customPrompt, logContent, isSocialMediaPost: explicitIsSocialMedia, mode, variant, layoutAnalysis } = options;
   
-  // If infographic mode is selected, use infographic prompt with adaptive layout
-  if (mode === 'infographic') {
-    // Perform layout analysis if not provided
-    let analysis = layoutAnalysis;
-    if (!analysis && (logContent || customPrompt)) {
-      analysis = analyzeLayout(logContent, customPrompt);
-    }
-    
-    if (customPrompt && customPrompt.trim().length > 0) {
-      // Combine custom prompt with adaptive infographic template
-      const basePrompt = getAdaptiveInfographicPrompt(variant, analysis);
-      return `${customPrompt.trim()}\n\n${basePrompt}`;
-    }
-    return getAdaptiveInfographicPrompt(variant, analysis);
+  // Log mode for debugging
+  console.log('[enhancePrompt] Mode:', mode, 'Variant:', variant, 'Has customPrompt:', !!customPrompt, 'Has logContent:', !!logContent);
+  
+  // Validate mode - if undefined or invalid, default to standard
+  const validMode: ModeType = (mode && ['standard', 'infographic', 'manga-panel', 'meme'].includes(mode)) 
+    ? mode 
+    : 'standard';
+  
+  if (mode !== validMode) {
+    console.warn(`[enhancePrompt] Invalid mode "${mode}", using "${validMode}" instead`);
   }
   
-  // If manga panel mode is selected, use manga panel prompt with configuration
-  if (mode === 'manga-panel') {
-    const { mangaPanelConfig: config } = options;
-    const basePrompt = getMangaPanelPrompt(variant || config?.variant || 'kawaii');
-    
-    // Add configuration-specific instructions if config is provided
-    let enhancedPrompt = basePrompt;
-    if (config) {
-      const configInstructions = generateMangaPanelInstructions(config);
-      enhancedPrompt = basePrompt + configInstructions;
-    }
-    
-    if (customPrompt && customPrompt.trim().length > 0) {
-      // Combine custom prompt with manga panel template
-      return `${customPrompt.trim()}\n\n${enhancedPrompt}`;
-    }
-    return enhancedPrompt;
-  }
-  
-  // If meme mode is selected, use meme mode prompt with content-aware selection
-  if (mode === 'meme') {
-    // Use the factory to create meme prompt with content-aware variant selection
-    // This enables automatic intelligent variant selection based on content for complete automation
-    const memePrompt = PromptFactory.createMemePrompt(
-      MemeVariant.RANDOM, // Use random/automatic selection with content-aware intelligence
-      logContent,
+  // If infographic mode is selected, delegate to infographic handler
+  if (validMode === 'infographic') {
+    console.log('[enhancePrompt] Using infographic mode');
+    return generateInfographicPrompt({
+      variant: variant || 'kawaii',
       customPrompt,
-      true // Enable content-aware selection for automation
-    );
-    
-    if (customPrompt && customPrompt.trim().length > 0) {
-      // Combine custom prompt with generated meme mode template
-      return `${customPrompt.trim()}\n\n${memePrompt}`;
-    }
-    return memePrompt;
+      logContent,
+      layoutAnalysis,
+    });
   }
   
-  // Determine if this is a social media post
-  let isSocialMediaPost = explicitIsSocialMedia;
-  
-  if (isSocialMediaPost === undefined) {
-    if (logContent) {
-      const detection = detectSocialMediaFromLog(logContent);
-      isSocialMediaPost = detection.isSocialMedia;
-    } else if (customPrompt) {
-      isSocialMediaPost = detectSocialMediaFromPrompt(customPrompt);
-    } else {
-      isSocialMediaPost = false;
-    }
+  // If manga panel mode is selected, delegate to manga panel handler
+  if (validMode === 'manga-panel') {
+    console.log('[enhancePrompt] Using manga-panel mode');
+    return generateMangaPanelPrompt({
+      variant,
+      customPrompt,
+      mangaPanelConfig: options.mangaPanelConfig,
+    });
   }
   
-  // If no custom prompt, use default
-  if (!customPrompt || customPrompt.trim().length === 0) {
-    return getDefaultPrompt(isSocialMediaPost);
+  // If meme mode is selected, delegate to meme handler
+  if (validMode === 'meme') {
+    console.log('[enhancePrompt] Using meme mode');
+    return generateMemePrompt({
+      customPrompt,
+      logContent,
+    });
   }
   
-  // Enhance custom prompt
-  return enhanceCustomPrompt(customPrompt.trim(), isSocialMediaPost);
+  // Standard mode or fallback - delegate to standard handler
+  console.log('[enhancePrompt] Using standard mode (or fallback)');
+  return generateStandardPrompt({
+    customPrompt,
+    logContent,
+    isSocialMediaPost: explicitIsSocialMedia,
+  });
 };
 
