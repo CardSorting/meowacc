@@ -2,6 +2,24 @@
 # Optimized for Cloud Run with best practices
 
 steps:
+  # Validate required substitutions
+  # This ensures _GEMINI_API_KEY is provided and not empty
+  # Note: substitutionOption: MUST_MATCH ensures undefined substitutions fail fast
+  - name: 'bash'
+    id: 'validate-substitutions'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        # Check if _GEMINI_API_KEY is provided and not empty
+        if [ -z "$$_GEMINI_API_KEY" ] || [ "$$_GEMINI_API_KEY" = "" ]; then
+          echo "ERROR: _GEMINI_API_KEY substitution is required but is empty."
+          echo "Please provide it via command line: --substitutions=_GEMINI_API_KEY=\"your-key-here\""
+          exit 1
+        fi
+        echo "✅ Required substitutions validated"
+    timeout: '30s'
+  
   # Build the container image with build arguments
   - name: 'gcr.io/cloud-builders/docker'
     id: 'build-image'
@@ -10,7 +28,7 @@ steps:
       - '--build-arg'
       - 'BUILD_DATE=$$(date -u +"%Y-%m-%dT%H:%M:%SZ")'
       - '--build-arg'
-      - 'VCS_REF=$$SHORT_SHA'
+      - 'VCS_REF=$SHORT_SHA'
       - '--build-arg'
       - 'VERSION=$$_TAG_NAME'
       - '--build-arg'
@@ -18,7 +36,7 @@ steps:
       - '--build-arg'
       - 'GEMINI_API_KEY=$$_GEMINI_API_KEY'
       - '-t'
-      - 'gcr.io/$PROJECT_ID/meowacc-frontend:$$SHORT_SHA'
+      - 'gcr.io/$PROJECT_ID/meowacc-frontend:$SHORT_SHA'
       - '-t'
       - 'gcr.io/$PROJECT_ID/meowacc-frontend:latest'
       - '-f'
@@ -27,6 +45,7 @@ steps:
       - 'gcr.io/$PROJECT_ID/meowacc-frontend:latest'
       - '.'
     timeout: '1200s'
+    waitFor: ['validate-substitutions']
     
   # Push container images with caching
   - name: 'gcr.io/cloud-builders/docker'
@@ -34,7 +53,7 @@ steps:
     args:
       - 'push'
       - '--all-tags'
-      - 'gcr.io/$PROJECT_ID/meowacc-frontend:$$SHORT_SHA'
+      - 'gcr.io/$PROJECT_ID/meowacc-frontend:$SHORT_SHA'
     waitFor: ['build-image']
     
   - name: 'gcr.io/cloud-builders/docker'
@@ -53,7 +72,7 @@ steps:
       - 'deploy'
       - 'meowacc-frontend'
       - '--image'
-      - 'gcr.io/$PROJECT_ID/meowacc-frontend:$$SHORT_SHA'
+      - 'gcr.io/$PROJECT_ID/meowacc-frontend:$SHORT_SHA'
       - '--region'
       - 'us-central1'
       - '--platform'
@@ -82,11 +101,18 @@ steps:
     waitFor: ['push-image-latest']
     timeout: '600s'
 
-# Substitution variables (can be overridden via command line)
+# Substitution variables
+# These can be overridden via command line using --substitutions flag
+# Required substitutions (must be provided via command line):
+#   _GEMINI_API_KEY: Your Google Gemini API key (required for image generation)
+# Optional substitutions (have defaults):
+#   _ARCHIVE_API_URL: Backend API URL (default: https://api.meowacc.com/v1/archive)
+#   _TAG_NAME: Image tag name (default: latest)
 substitutions:
   _ARCHIVE_API_URL: 'https://api.meowacc.com/v1/archive'
-  _GEMINI_API_KEY: ''  # Must be set when triggering the build
   _TAG_NAME: 'latest'
+  # Note: _GEMINI_API_KEY is intentionally not set here to ensure it's always provided
+  # via command line: --substitutions=_GEMINI_API_KEY="your-key-here"
 
 # Images to be pushed to the registry
 images:
@@ -97,6 +123,8 @@ images:
 options:
   machineType: 'E2_HIGHCPU_8'
   logging: CLOUD_LOGGING_ONLY
+  # Require all substitutions to be defined (fail if undefined substitution is used)
+  substitutionOption: 'MUST_MATCH'
   pool:
     name: 'projects/$PROJECT_ID/locations/us-central1/workerPools/default'
   
