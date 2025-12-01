@@ -6,7 +6,16 @@
 import { MemeVariant } from '../types';
 import { MEME_VARIANT_CATEGORIES, getMemeVariantCategory } from './variantRegistry';
 import { MemeTemplateFactory } from '../styles/templates/factory';
-import { getVarietyManager } from './varietyManager';
+import { selectFromWeighted } from './weightedSelection';
+import { selectVariantWithVariety } from './baseVariantSelector';
+import {
+  calculateVarietyWeight,
+  recordVariantUsage,
+  getRecentVariants,
+  getRecentCategories,
+  getHistorySize,
+  getDistributionStats,
+} from './varietyWeights';
 
 /**
  * Content analysis result for meme variant selection
@@ -212,7 +221,6 @@ export function getWeightedVariants(
     v => v !== 'random' && v !== 'classic'
   ) as MemeVariant[];
   
-  const varietyManager = getVarietyManager();
   const weighted: Array<{ variant: MemeVariant; weight: number }> = [];
   
   for (const variant of allVariants) {
@@ -283,14 +291,10 @@ export function getWeightedVariants(
     
     // Apply variety management (penalties and boosts)
     if (applyVariety) {
-      const varietyPenalty = varietyManager.calculateVarietyPenalty(variant);
-      const varietyBoost = varietyManager.calculateVarietyBoost(variant);
-      
-      // Apply penalty (reduces weight)
-      weight = Math.max(0.1, weight * (1.0 - varietyPenalty * 0.3));
-      
-      // Apply boost (increases weight)
-      weight *= (1.0 + varietyBoost * 0.2);
+      const varietyWeight = calculateVarietyWeight(variant);
+      // Apply variety adjustments (more nuanced than simple multiplication)
+      // Penalty reduces weight, boost increases it
+      weight *= varietyWeight;
     }
     
     // Ensure minimum weight for all variants (maintains randomness)
@@ -312,39 +316,25 @@ export function selectContentAwareVariant(
   minConfidence: number = 0.2
 ): MemeVariant {
   const analysis = analyzeContentForMeme(logContent, customPrompt);
-  const varietyManager = getVarietyManager();
   
   // If confidence is too low, fall back to pure random with variety management
   if (analysis.confidence < minConfidence) {
-    return selectPureRandomVariantWithVariety();
+    return selectVariantWithVariety();
   }
   
   const weightedVariants = getWeightedVariants(analysis, true);
   
-  // Calculate total weight
-  const totalWeight = weightedVariants.reduce((sum, item) => sum + item.weight, 0);
+  // Convert to format expected by selectFromWeighted
+  const weightedItems = weightedVariants.map(({ variant, weight }) => ({
+    item: variant,
+    weight,
+  }));
   
-  // Select random value
-  let random = Math.random() * totalWeight;
-  
-  // Find variant based on weighted random
-  let selectedVariant: MemeVariant | null = null;
-  for (const { variant, weight } of weightedVariants) {
-    random -= weight;
-    if (random <= 0) {
-      selectedVariant = variant;
-      break;
-    }
-  }
-  
-  // Fallback to last variant (shouldn't happen)
-  if (!selectedVariant) {
-    selectedVariant = weightedVariants[weightedVariants.length - 1]?.variant || 
-                      MemeTemplateFactory.getRandomVariant();
-  }
+  // Select using weighted selection utility
+  const selectedVariant = selectFromWeighted(weightedItems);
   
   // Record usage for variety tracking
-  varietyManager.recordUsage(selectedVariant);
+  recordVariantUsage(selectedVariant);
   
   return selectedVariant;
 }
@@ -352,58 +342,10 @@ export function selectContentAwareVariant(
 /**
  * Selects a variant with pure randomness (for complete automation)
  * Enhanced with variety management to prevent repetition
- */
-export function selectPureRandomVariant(applyVariety: boolean = true): MemeVariant {
-  const varietyManager = getVarietyManager();
-  const allVariants = MemeTemplateFactory.getAvailableVariants().filter(
-    v => v !== 'random' && v !== 'classic'
-  ) as MemeVariant[];
-  
-  if (!applyVariety || varietyManager.getHistorySize() === 0) {
-    // First selection or variety disabled - pure random
-    const variant = MemeTemplateFactory.getRandomVariant();
-    varietyManager.recordUsage(variant);
-    return variant;
-  }
-  
-  // Apply variety management - avoid recent variants
-  const recentVariants = varietyManager.getRecentVariants();
-  const availableVariants = allVariants.filter(v => !recentVariants.has(v));
-  
-  // If we've used all variants recently, allow any variant but prefer less-used ones
-  const candidates = availableVariants.length > 0 ? availableVariants : allVariants;
-  
-  // Weight by variety boost (prefer less-used variants)
-  const weighted: Array<{ variant: MemeVariant; weight: number }> = [];
-  for (const variant of candidates) {
-    const boost = varietyManager.calculateVarietyBoost(variant);
-    const penalty = varietyManager.calculateVarietyPenalty(variant);
-    let weight = 1.0 + boost - (penalty * 0.5);
-    weight = Math.max(0.1, weight);
-    weighted.push({ variant, weight });
-  }
-  
-  const totalWeight = weighted.reduce((sum, item) => sum + item.weight, 0);
-  let random = Math.random() * totalWeight;
-  
-  let selectedVariant: MemeVariant = candidates[0]!;
-  for (const { variant, weight } of weighted) {
-    random -= weight;
-    if (random <= 0) {
-      selectedVariant = variant;
-      break;
-    }
-  }
-  
-  varietyManager.recordUsage(selectedVariant);
-  return selectedVariant;
-}
-
-/**
- * Selects a pure random variant with variety management
+ * Uses base selector to avoid circular dependencies
  */
 export function selectPureRandomVariantWithVariety(): MemeVariant {
-  return selectPureRandomVariant(true);
+  return selectVariantWithVariety();
 }
 
 /**
@@ -418,7 +360,7 @@ export function selectSmartRandomVariant(
 ): MemeVariant {
   // If no content or content-aware disabled, use pure random with variety
   if (!useContentAware || (!logContent && !customPrompt)) {
-    return selectPureRandomVariant(true);
+    return selectVariantWithVariety();
   }
   
   // Use content-aware selection with confidence threshold
@@ -437,7 +379,6 @@ export function selectMultipleRandomVariants(
 ): MemeVariant[] {
   const variants: MemeVariant[] = [];
   const used = new Set<MemeVariant>();
-  const varietyManager = getVarietyManager();
   
   for (let i = 0; i < count; i++) {
     let variant: MemeVariant;
@@ -446,8 +387,8 @@ export function selectMultipleRandomVariants(
     
     do {
       // For batch processing, prefer variants not in current batch
-      const recentInBatch = varietyManager.getRecentVariants(Math.min(count, 10));
-      const allRecent = varietyManager.getRecentVariants();
+      const recentInBatch = getRecentVariants(Math.min(count, 10));
+      const allRecent = getRecentVariants();
       
       variant = selectSmartRandomVariant(logContent, customPrompt, useContentAware);
       
@@ -468,7 +409,7 @@ export function selectMultipleRandomVariants(
     
     variants.push(variant);
     used.add(variant);
-    varietyManager.recordUsage(variant);
+    recordVariantUsage(variant);
   }
   
   return variants;
@@ -484,41 +425,26 @@ export function selectRandomVariantByCategory(
   logContent?: string,
   customPrompt?: string
 ): MemeVariant {
-  const varietyManager = getVarietyManager();
-  
   if (preferredCategory) {
     const categoryVariants = MEME_VARIANT_CATEGORIES[preferredCategory] as readonly MemeVariant[];
     if (categoryVariants && categoryVariants.length > 0) {
       // Apply variety management within category
-      const recentVariants = varietyManager.getRecentVariants();
+      const recentVariants = getRecentVariants();
       const availableInCategory = categoryVariants.filter(v => !recentVariants.has(v));
       
       // Prefer variants not recently used, but allow any if needed
       const candidates = availableInCategory.length > 0 ? availableInCategory : categoryVariants;
       
-      // Weight by variety
-      const weighted: Array<{ variant: MemeVariant; weight: number }> = [];
-      for (const variant of candidates) {
-        const boost = varietyManager.calculateVarietyBoost(variant);
-        const penalty = varietyManager.calculateVarietyPenalty(variant);
-        let weight = 1.0 + boost - (penalty * 0.5);
-        weight = Math.max(0.1, weight);
-        weighted.push({ variant, weight });
-      }
+      // Create weighted list using variety weights
+      const weighted = candidates.map(variant => ({
+        item: variant,
+        weight: Math.max(0.1, calculateVarietyWeight(variant)),
+      }));
       
-      const totalWeight = weighted.reduce((sum, item) => sum + item.weight, 0);
-      let random = Math.random() * totalWeight;
+      // Select using weighted selection utility
+      const selectedVariant = selectFromWeighted(weighted);
       
-      let selectedVariant: MemeVariant = candidates[0]!;
-      for (const { variant, weight } of weighted) {
-        random -= weight;
-        if (random <= 0) {
-          selectedVariant = variant;
-          break;
-        }
-      }
-      
-      varietyManager.recordUsage(selectedVariant);
+      recordVariantUsage(selectedVariant);
       return selectedVariant;
     }
   }
@@ -535,8 +461,7 @@ export function selectVariantWithCategoryRotation(
   logContent?: string,
   customPrompt?: string
 ): MemeVariant {
-  const varietyManager = getVarietyManager();
-  const recentCategories = varietyManager.getRecentCategories(5);
+  const recentCategories = getRecentCategories(5);
   const allCategories = Object.keys(MEME_VARIANT_CATEGORIES) as Array<keyof typeof MEME_VARIANT_CATEGORIES>;
   
   // Prefer categories not recently used
@@ -558,11 +483,9 @@ export function selectAdaptiveVariant(
   customPrompt?: string,
   varietyWeight: number = 0.3 // 0.0 = pure content-aware, 1.0 = pure variety
 ): MemeVariant {
-  const varietyManager = getVarietyManager();
-  
   // If no content, use pure variety-focused selection
   if (!logContent && !customPrompt) {
-    return selectPureRandomVariant(true);
+    return selectVariantWithVariety();
   }
   
   // Analyze content
@@ -570,8 +493,8 @@ export function selectAdaptiveVariant(
   
   // Calculate selection strategy based on confidence and variety needs
   const confidence = analysis.confidence;
-  const historySize = varietyManager.getHistorySize();
-  const stats = varietyManager.getDistributionStats();
+  const historySize = getHistorySize();
+  const stats = getDistributionStats();
   
   // If confidence is low or we need more variety, increase variety weight
   let effectiveVarietyWeight = varietyWeight;
@@ -589,7 +512,7 @@ export function selectAdaptiveVariant(
   // Blend content-aware and variety-focused selection
   if (effectiveVarietyWeight > 0.7) {
     // Mostly variety-focused
-    return selectPureRandomVariant(true);
+    return selectVariantWithVariety();
   } else if (effectiveVarietyWeight < 0.3) {
     // Mostly content-aware
     return selectContentAwareVariant(logContent, customPrompt, 0.15);
@@ -597,28 +520,17 @@ export function selectAdaptiveVariant(
     // Balanced approach - use content-aware but with strong variety management
     const weightedVariants = getWeightedVariants(analysis, true);
     
-    // Apply additional variety boost
+    // Apply additional variety boost using utility function
     const finalWeighted = weightedVariants.map(({ variant, weight }) => {
-      const varietyBoost = varietyManager.calculateVarietyBoost(variant);
-      const varietyPenalty = varietyManager.calculateVarietyPenalty(variant);
-      const adjustedWeight = weight * (1.0 + varietyBoost * effectiveVarietyWeight) * 
-                            (1.0 - varietyPenalty * effectiveVarietyWeight * 0.3);
-      return { variant, weight: Math.max(0.1, adjustedWeight) };
+      const varietyWeightValue = calculateVarietyWeight(variant);
+      const adjustedWeight = weight * (1.0 + (varietyWeightValue - 1.0) * effectiveVarietyWeight);
+      return { item: variant, weight: Math.max(0.1, adjustedWeight) };
     });
     
-    const totalWeight = finalWeighted.reduce((sum, item) => sum + item.weight, 0);
-    let random = Math.random() * totalWeight;
+    // Select using weighted selection utility
+    const selectedVariant = selectFromWeighted(finalWeighted);
     
-    let selectedVariant: MemeVariant = finalWeighted[0]!.variant;
-    for (const { variant, weight } of finalWeighted) {
-      random -= weight;
-      if (random <= 0) {
-        selectedVariant = variant;
-        break;
-      }
-    }
-    
-    varietyManager.recordUsage(selectedVariant);
+    recordVariantUsage(selectedVariant);
     return selectedVariant;
   }
 }

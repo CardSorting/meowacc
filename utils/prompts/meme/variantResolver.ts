@@ -1,12 +1,12 @@
 /**
  * Meme Variant Resolver
- * Handles variant resolution, random selection, and variant logic
- * Enhanced with content-aware selection for automation
+ * Handles variant resolution logic only
+ * Delegates selection to specialized modules for better separation of concerns
  */
 
 import { MemeVariant } from '../types';
-import { MemeTemplateFactory } from '../styles/templates/factory';
-import { selectSmartRandomVariant, selectPureRandomVariant } from './contentAwareSelector';
+import { selectRandomVariantWithVariety } from './randomVariantSelector';
+import { getContentAwareSelector } from './lazyContentAwareSelector';
 
 /**
  * Resolves meme variant to a specific format
@@ -14,9 +14,10 @@ import { selectSmartRandomVariant, selectPureRandomVariant } from './contentAwar
  * Enhanced with content-aware selection for better automation
  */
 export class MemeVariantResolver {
+
   /**
    * Resolves a meme variant to a specific format
-   * If variant is 'random' or undefined, returns a random variant
+   * If variant is 'random' or undefined, delegates to appropriate selection strategy
    * 
    * @param variant - The variant to resolve (or undefined/random for random selection)
    * @param logContent - Optional log content for content-aware selection
@@ -29,11 +30,20 @@ export class MemeVariantResolver {
     customPrompt?: string,
     useContentAware: boolean = true
   ): MemeVariant {
-    if (!variant || variant === MemeVariant.RANDOM) {
-      // Use smart random selection for automation
-      return selectSmartRandomVariant(logContent, customPrompt, useContentAware);
+    // If a specific variant is provided, return it
+    if (variant && variant !== MemeVariant.RANDOM) {
+      return variant;
     }
-    return variant;
+    
+    // For random selection, choose strategy based on available content
+    if (useContentAware && (logContent || customPrompt)) {
+      // Use content-aware selection when content is available
+      const { selectContentAwareVariant } = getContentAwareSelector();
+      return selectContentAwareVariant(logContent, customPrompt, 0.15);
+    }
+    
+    // Fall back to random selection with variety management
+    return selectRandomVariantWithVariety();
   }
 
   /**
@@ -87,7 +97,7 @@ export class MemeVariantResolver {
    * Useful for complete random automation when content analysis is not desired
    */
   static getPureRandom(): MemeVariant {
-    return selectPureRandomVariant();
+    return selectRandomVariantWithVariety();
   }
 }
 
