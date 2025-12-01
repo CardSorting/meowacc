@@ -2,6 +2,8 @@ import React from 'react';
 import { Y2KButton } from './Y2KButton';
 import { ImagePreview } from './ImagePreview';
 import { BrainLog } from './BrainLog';
+import { ModeSelector, ModeType, InfographicVariant } from './ModeSelector';
+import { MangaPanelConfig, MangaPanelConfig as MangaPanelConfigType } from './MangaPanelConfig';
 import { playClick } from '../services/audio';
 
 interface StudioViewProps {
@@ -14,6 +16,13 @@ interface StudioViewProps {
   loading: boolean;
   logContent: string;
   isLogActive: boolean;
+  prompt?: string;
+  mode: ModeType;
+  variant: InfographicVariant;
+  onModeChange: (mode: ModeType) => void;
+  onVariantChange: (variant: InfographicVariant) => void;
+  mangaPanelConfig?: MangaPanelConfigType;
+  onMangaPanelConfigChange?: (config: MangaPanelConfigType) => void;
   t: any;
 }
 
@@ -27,6 +36,13 @@ export const StudioView: React.FC<StudioViewProps> = ({
   loading,
   logContent,
   isLogActive,
+  prompt,
+  mode,
+  variant,
+  onModeChange,
+  onVariantChange,
+  mangaPanelConfig,
+  onMangaPanelConfigChange,
   t,
 }) => {
   return (
@@ -93,6 +109,31 @@ export const StudioView: React.FC<StudioViewProps> = ({
               <div className="bg-gradient-to-r from-purple-700 to-pink-600 px-2 py-1 text-white font-gal font-bold text-sm shadow-sm">
                 {t.systemProperties}
               </div>
+
+              {/* Mode Selector */}
+              <ModeSelector
+                mode={mode}
+                variant={variant}
+                onModeChange={onModeChange}
+                onVariantChange={onVariantChange}
+                logContent={logContent}
+                prompt={prompt}
+                t={t}
+              />
+
+              {/* Manga Panel Configuration (only shown in manga-panel mode) */}
+              {mode === 'manga-panel' && mangaPanelConfig && onMangaPanelConfigChange && (
+                <MangaPanelConfig
+                  config={mangaPanelConfig}
+                  onConfigChange={onMangaPanelConfigChange}
+                  preview={preview}
+                  logContent={logContent}
+                  prompt={prompt}
+                  variant={variant}
+                  onVariantChange={onVariantChange}
+                  t={t}
+                />
+              )}
 
               {/* Prompt Logic */}
               <div className="flex flex-col gap-2 p-2 border-2 border-inset border-gray-400 bg-[#fbfbfb]">

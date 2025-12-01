@@ -120,9 +120,110 @@
       .text-shine {
         background: linear-gradient(90deg, #ff00cc, #3333ff, #ff00cc);
         -webkit-background-clip: text;
+        background-clip: text;
         -webkit-text-fill-color: transparent;
         background-size: 200% auto;
         animation: shine 3s linear infinite;
+      }
+
+      /* Infographic Mode Styling - Anime Cat Girl Aesthetic */
+      .infographic-mode-active {
+        background: linear-gradient(135deg, #ff69b4 0%, #9370db 50%, #ff69b4 100%);
+        background-size: 200% 200%;
+        animation: gradient-shift 3s ease infinite;
+      }
+
+      @keyframes gradient-shift {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+      }
+
+      .variant-kawaii-active {
+        box-shadow: 0 0 10px rgba(255, 105, 180, 0.5), inset 0 0 20px rgba(255, 182, 193, 0.3);
+      }
+
+      .variant-nekomimi-active {
+        box-shadow: 0 0 10px rgba(135, 206, 250, 0.5), inset 0 0 20px rgba(255, 182, 193, 0.3);
+      }
+
+      .variant-y2k-sparkle-active {
+        box-shadow: 0 0 15px rgba(255, 215, 0, 0.6), 0 0 25px rgba(255, 105, 180, 0.4), inset 0 0 20px rgba(255, 182, 193, 0.3);
+        animation: sparkle-pulse 2s ease-in-out infinite;
+      }
+
+      @keyframes sparkle-pulse {
+        0%, 100% { box-shadow: 0 0 15px rgba(255, 215, 0, 0.6), 0 0 25px rgba(255, 105, 180, 0.4), inset 0 0 20px rgba(255, 182, 193, 0.3); }
+        50% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 0 35px rgba(255, 105, 180, 0.6), inset 0 0 25px rgba(255, 182, 193, 0.5); }
+      }
+
+      @keyframes fade-in {
+        from { opacity: 0; transform: translateY(-5px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .animate-fade-in {
+        animation: fade-in 0.3s ease-out;
+      }
+
+      /* Manga Panel Mode Styling */
+      .manga-panel-mode-active {
+        background: linear-gradient(135deg, #ff69b4 0%, #ff1493 50%, #ff69b4 100%);
+        background-size: 200% 200%;
+        animation: gradient-shift 3s ease infinite;
+      }
+
+      @keyframes manga-panel-glow {
+        0%, 100% { box-shadow: 0 0 10px rgba(255, 20, 147, 0.5), inset 0 0 15px rgba(255, 182, 193, 0.3); }
+        50% { box-shadow: 0 0 15px rgba(255, 20, 147, 0.7), inset 0 0 20px rgba(255, 182, 193, 0.5); }
+      }
+
+      .manga-panel-button-active {
+        animation: manga-panel-glow 2s ease-in-out infinite;
+      }
+
+      /* Tooltip Styling */
+      .tooltip-container {
+        position: relative;
+      }
+
+      .tooltip {
+        position: absolute;
+        z-index: 1000;
+        pointer-events: none;
+        animation: tooltip-fade-in 0.2s ease-out;
+      }
+
+      @keyframes tooltip-fade-in {
+        from { opacity: 0; transform: translateY(-5px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      /* Step Indicator Animation */
+      @keyframes step-pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+      }
+
+      .step-active {
+        animation: step-pulse 2s ease-in-out infinite;
+      }
+
+      /* Panel Preview Animation */
+      @keyframes panel-preview {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+      }
+
+      .panel-preview-item {
+        animation: panel-preview 3s ease-in-out infinite;
+      }
+
+      .panel-preview-item:nth-child(2) {
+        animation-delay: 0.3s;
+      }
+
+      .panel-preview-item:nth-child(3) {
+        animation-delay: 0.6s;
       }
     </style>
   <script type="importmap">

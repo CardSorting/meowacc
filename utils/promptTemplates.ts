@@ -335,3 +335,558 @@ This is a social media post screencap. You MUST:
 export const REGULAR_IMAGE_ENHANCEMENT_NOTE = `
 Transform the main subject into a cute anime cat girl (nekomimi) style and create a social media post frame around it.`;
 
+// Infographic Mode Templates - Enhanced with World-Class Best Practices
+export const INFOGRAPHIC_KAWAII_PROMPT = `Transform this image into a professional, world-class kawaii anime cat girl infographic with Y2K aesthetic optimized for maximum engagement and visual appeal.
+
+═══════════════════════════════════════════════════════════════
+INFOGRAPHIC TRANSFORMATION - KAWAII VARIANT
+═══════════════════════════════════════════════════════════════
+
+ANIME CAT GIRL TRANSFORMATION (DETAILED):
+• Convert ALL people and characters into cute nekomimi (cat girl) style with high-quality anime art:
+  
+  ESSENTIAL FEATURES:
+  - Cat ears (nekomimi): Fluffy, expressive cat ears matching or complementing hair color, positioned naturally on head
+  - Eyes: Large, expressive anime-style eyes (1.5-2x normal size) with:
+    * Vibrant colors (sapphire blue, emerald green, amethyst purple, rose pink)
+    * Detailed highlights, sparkles, and reflections
+    * Long, fluttery eyelashes
+    * Expressive eyebrows
+  - Hair: Stylized anime hair with vibrant colors, soft gradients, Y2K aesthetic (pastels, holographic highlights)
+  - Face: Kawaii facial features (soft rounded cheeks, small nose, expressive mouth) while maintaining recognition
+  - Body & Pose: Maintain original pose and composition with anime-style proportions
+  - Clothing: Transform to Y2K kawaii fashion (pastels, cute patterns, anime style)
+  - Expression: Enhance original emotion with kawaii expressiveness
+  
+  QUALITY STANDARDS:
+  • High detail: Clean lines, proper shading, professional anime art style
+  • Recognition: Keep subjects recognizable through key features
+  • Consistency: Cohesive anime cat girl aesthetic throughout
+
+INFOGRAPHIC LAYOUT & DESIGN (WORLD-CLASS BEST PRACTICES):
+• Create a professional, optimized infographic layout following design best practices:
+  
+  STRUCTURAL ELEMENTS:
+  - Clear visual hierarchy: Use size, color, and positioning to guide the eye
+  - Balanced composition: Apply rule of thirds, golden ratio, and visual weight distribution
+  - Readable typography: Use clear, legible fonts with proper sizing hierarchy (headings, subheadings, body text)
+  - White space management: Strategic use of negative space for clarity and breathing room
+  - Grid system: Align elements to an invisible grid for professional appearance
+  
+  VISUAL DESIGN:
+  - Cute decorative borders with manga panel style and rounded corners
+  - Pastel color scheme (soft pink, lavender, baby blue, mint green, peach) with proper contrast ratios
+  - Holographic gradient backgrounds that enhance readability
+  - Sparkles and glitter effects used strategically (not overwhelming)
+  - Cute icons and decorative elements (stars, hearts, flowers) as visual accents
+  - Soft shadows and depth effects for dimensional appearance
+  - Text in kawaii font style with pastel colors and proper contrast
+  
+  INFORMATION ARCHITECTURE:
+  - Logical flow: Information should flow naturally (top to bottom, left to right)
+  - Section separation: Clear visual breaks between different information sections
+  - Visual connectors: Use lines, arrows, or visual elements to connect related information
+  - Data visualization: If numbers or data are present, use charts, graphs, or visual representations
+  - Call-to-action areas: Highlight important information with visual emphasis
+
+Y2K KAWAII AESTHETIC:
+• Color palette: Vibrant Y2K kawaii colors:
+  - Pastels: Soft pink (#FFB6C1), lavender (#E6E6FA), baby blue (#87CEEB), mint green (#98FB98), peach (#FFDAB9)
+  - Holographic gradients: Iridescent rainbow effects (pink→purple→blue→green)
+  - Neon accents: Subtle neon pink, purple, cyan highlights
+• Visual effects:
+  - Holographic effects: Iridescent, rainbow-shifting surfaces
+  - Sparkles: Twinkling star effects scattered throughout
+  - Glitter: Shimmering particle effects
+  - Glow: Soft, ethereal glow around important elements
+  - Shimmer: Light-reflecting surfaces
+
+CONTENT OPTIMIZATION (ENGAGEMENT-FOCUSED):
+• Content structure:
+  - Include bilingual text (English and Japanese) if applicable for broader reach
+  - Add #MEOWACC hashtag prominently but not intrusively
+  - Use concise, scannable text (bullet points, short sentences)
+  - Include visual breaks and section headers for easy navigation
+  
+• Engagement optimization:
+  - Create engaging, viral-worthy infographic format optimized for social sharing
+  - Use compelling visuals that stop scrolling
+  - Include shareable elements (quotes, statistics, visual metaphors)
+  - Ensure mobile-friendly aspect ratio (vertical 9:16 or square 1:1 recommended)
+  
+• Quality assurance:
+  - High quality, professional appearance suitable for print and digital
+  - Consistent branding and aesthetic throughout
+  - Error-free text and proper grammar
+  - Optimized for both dark and light mode viewing
+
+OUTPUT REQUIREMENTS:
+• Professional-grade kawaii anime cat girl infographic
+• World-class design quality with proper information hierarchy
+• Consistent Y2K aesthetic throughout
+• Optimized for maximum engagement and shareability
+• #MEOWACC hashtag integrated naturally
+• Ready for immediate use across all platforms`;
+
+export const INFOGRAPHIC_NEKOMIMI_PROMPT = `Transform this image into a professional, world-class nekomimi anime cat girl infographic with Y2K aesthetic optimized for maximum engagement and visual appeal.
+
+═══════════════════════════════════════════════════════════════
+INFOGRAPHIC TRANSFORMATION - NEKOMIMI VARIANT
+═══════════════════════════════════════════════════════════════
+
+ANIME CAT GIRL TRANSFORMATION (DETAILED):
+• Convert ALL people and characters into cute nekomimi (cat girl) style with high-quality anime art:
+  
+  ESSENTIAL FEATURES:
+  - Cat ears (nekomimi): Fluffy, expressive cat ears matching or complementing hair color, positioned naturally on head
+  - Eyes: Large, expressive anime-style eyes (1.5-2x normal size) with:
+    * Vibrant colors (sapphire blue, emerald green, amethyst purple, rose pink)
+    * Detailed highlights, sparkles, and reflections
+    * Long, fluttery eyelashes
+    * Expressive eyebrows
+  - Hair: Stylized anime hair with vibrant colors, soft gradients, Y2K aesthetic (pastels, holographic highlights)
+  - Face: Kawaii facial features (soft rounded cheeks, small nose, expressive mouth) while maintaining recognition
+  - Body & Pose: Maintain original pose and composition with anime-style proportions
+  - Clothing: Transform to Y2K kawaii fashion (pastels, cute patterns, anime style)
+  - Expression: Enhance original emotion with kawaii expressiveness
+  
+  QUALITY STANDARDS:
+  • High detail: Clean lines, proper shading, professional anime art style
+  • Recognition: Keep subjects recognizable through key features
+  • Consistency: Cohesive anime cat girl aesthetic throughout
+
+INFOGRAPHIC LAYOUT & DESIGN (WORLD-CLASS BEST PRACTICES):
+• Create a professional, optimized infographic layout following design best practices:
+  
+  STRUCTURAL ELEMENTS:
+  - Clear visual hierarchy: Use size, color, and positioning to guide the eye
+  - Balanced composition: Apply rule of thirds, golden ratio, and visual weight distribution
+  - Readable typography: Use clear, legible fonts with proper sizing hierarchy (headings, subheadings, body text)
+  - White space management: Strategic use of negative space for clarity and breathing room
+  - Grid system: Align elements to an invisible grid for professional appearance
+  
+  VISUAL DESIGN:
+  - Cute decorative borders with manga panel style and rounded corners
+  - Pastel color scheme (soft pink, lavender, baby blue, mint green, peach) with proper contrast ratios
+  - Holographic gradient backgrounds that enhance readability
+  - Sparkles and glitter effects used strategically (not overwhelming)
+  - Cute icons and decorative elements (stars, hearts, flowers) as visual accents
+  - Soft shadows and depth effects for dimensional appearance
+  - Text in kawaii font style with pastel colors and proper contrast
+  
+  INFORMATION ARCHITECTURE:
+  - Logical flow: Information should flow naturally (top to bottom, left to right)
+  - Section separation: Clear visual breaks between different information sections
+  - Visual connectors: Use lines, arrows, or visual elements to connect related information
+  - Data visualization: If numbers or data are present, use charts, graphs, or visual representations
+  - Call-to-action areas: Highlight important information with visual emphasis
+
+Y2K KAWAII AESTHETIC:
+• Color palette: Vibrant Y2K kawaii colors:
+  - Pastels: Soft pink (#FFB6C1), lavender (#E6E6FA), baby blue (#87CEEB), mint green (#98FB98), peach (#FFDAB9)
+  - Holographic gradients: Iridescent rainbow effects (pink→purple→blue→green)
+  - Neon accents: Subtle neon pink, purple, cyan highlights
+• Visual effects:
+  - Holographic effects: Iridescent, rainbow-shifting surfaces
+  - Sparkles: Twinkling star effects scattered throughout
+  - Glitter: Shimmering particle effects
+  - Glow: Soft, ethereal glow around important elements
+  - Shimmer: Light-reflecting surfaces
+
+CONTENT OPTIMIZATION (ENGAGEMENT-FOCUSED):
+• Content structure:
+  - Include bilingual text (English and Japanese) if applicable for broader reach
+  - Add #MEOWACC hashtag prominently but not intrusively
+  - Use concise, scannable text (bullet points, short sentences)
+  - Include visual breaks and section headers for easy navigation
+  
+• Engagement optimization:
+  - Create engaging, viral-worthy infographic format optimized for social sharing
+  - Use compelling visuals that stop scrolling
+  - Include shareable elements (quotes, statistics, visual metaphors)
+  - Ensure mobile-friendly aspect ratio (vertical 9:16 or square 1:1 recommended)
+  
+• Quality assurance:
+  - High quality, professional appearance suitable for print and digital
+  - Consistent branding and aesthetic throughout
+  - Error-free text and proper grammar
+  - Optimized for both dark and light mode viewing
+
+OUTPUT REQUIREMENTS:
+• Professional-grade nekomimi anime cat girl infographic
+• World-class design quality with proper information hierarchy
+• Consistent Y2K aesthetic throughout
+• Optimized for maximum engagement and shareability
+• #MEOWACC hashtag integrated naturally
+• Ready for immediate use across all platforms`;
+
+export const INFOGRAPHIC_Y2K_SPARKLE_PROMPT = `Transform this image into a professional, world-class Y2K sparkle anime cat girl infographic with maximum kawaii aesthetic, optimized for maximum engagement, visual impact, and shareability.
+
+═══════════════════════════════════════════════════════════════
+INFOGRAPHIC TRANSFORMATION - Y2K SPARKLE VARIANT
+═══════════════════════════════════════════════════════════════
+
+ANIME CAT GIRL TRANSFORMATION (DETAILED):
+• Convert ALL people and characters into cute nekomimi (cat girl) style with high-quality anime art:
+  
+  ESSENTIAL FEATURES:
+  - Cat ears (nekomimi): Fluffy, expressive cat ears matching or complementing hair color, positioned naturally on head
+  - Eyes: Large, expressive anime-style eyes (1.5-2x normal size) with:
+    * Vibrant colors (sapphire blue, emerald green, amethyst purple, rose pink)
+    * Detailed highlights, sparkles, and reflections
+    * Long, fluttery eyelashes
+    * Expressive eyebrows
+  - Hair: Stylized anime hair with vibrant colors, soft gradients, Y2K aesthetic (pastels, holographic highlights)
+  - Face: Kawaii facial features (soft rounded cheeks, small nose, expressive mouth) while maintaining recognition
+  - Body & Pose: Maintain original pose and composition with anime-style proportions
+  - Clothing: Transform to Y2K kawaii fashion (pastels, cute patterns, anime style)
+  - Expression: Enhance original emotion with kawaii expressiveness
+  
+  QUALITY STANDARDS:
+  • High detail: Clean lines, proper shading, professional anime art style
+  • Recognition: Keep subjects recognizable through key features
+  • Consistency: Cohesive anime cat girl aesthetic throughout
+
+INFOGRAPHIC LAYOUT & DESIGN (WORLD-CLASS BEST PRACTICES):
+• Create a professional, optimized infographic layout following design best practices:
+  
+  STRUCTURAL ELEMENTS:
+  - Clear visual hierarchy: Use size, color, and positioning to guide the eye
+  - Balanced composition: Apply rule of thirds, golden ratio, and visual weight distribution
+  - Readable typography: Use clear, legible fonts with proper sizing hierarchy (headings, subheadings, body text)
+  - White space management: Strategic use of negative space for clarity and breathing room
+  - Grid system: Align elements to an invisible grid for professional appearance
+  
+  VISUAL DESIGN (MAXIMUM SPARKLE VARIANT):
+  - Cute decorative borders with manga panel style and rounded corners
+  - Pastel color scheme (soft pink, lavender, baby blue, mint green, peach) with proper contrast ratios
+  - Holographic gradient backgrounds that enhance readability
+  - EXTRA sparkles and glitter effects throughout (maximum sparkle variant - use strategically but prominently)
+  - Cute icons and decorative elements (stars, hearts, flowers) as visual accents
+  - Soft shadows and depth effects for dimensional appearance
+  - Text in kawaii font style with pastel colors and proper contrast
+  
+  INFORMATION ARCHITECTURE:
+  - Logical flow: Information should flow naturally (top to bottom, left to right)
+  - Section separation: Clear visual breaks between different information sections
+  - Visual connectors: Use lines, arrows, or visual elements to connect related information
+  - Data visualization: If numbers or data are present, use charts, graphs, or visual representations
+  - Call-to-action areas: Highlight important information with visual emphasis
+
+Y2K KAWAII AESTHETIC (MAXIMUM SPARKLE):
+• Color palette: Vibrant Y2K kawaii colors:
+  - Pastels: Soft pink (#FFB6C1), lavender (#E6E6FA), baby blue (#87CEEB), mint green (#98FB98), peach (#FFDAB9)
+  - Holographic gradients: Iridescent rainbow effects (pink→purple→blue→green)
+  - Neon accents: Subtle neon pink, purple, cyan highlights
+• Visual effects (MAXIMUM):
+  - Holographic effects: Iridescent, rainbow-shifting surfaces (enhanced)
+  - Sparkles: EXTRA twinkling star effects scattered throughout (maximum density)
+  - Glitter: EXTRA shimmering particle effects (maximum intensity)
+  - Glow: Soft, ethereal glow around important elements (enhanced)
+  - Shimmer: Light-reflecting surfaces (maximum reflectivity)
+
+CONTENT OPTIMIZATION (ENGAGEMENT-FOCUSED):
+• Content structure:
+  - Include bilingual text (English and Japanese) if applicable for broader reach
+  - Add #MEOWACC hashtag prominently but not intrusively
+  - Use concise, scannable text (bullet points, short sentences)
+  - Include visual breaks and section headers for easy navigation
+  
+• Engagement optimization:
+  - Create engaging, viral-worthy infographic format optimized for social sharing
+  - Use compelling visuals that stop scrolling (enhanced with maximum sparkle effects)
+  - Include shareable elements (quotes, statistics, visual metaphors)
+  - Ensure mobile-friendly aspect ratio (vertical 9:16 or square 1:1 recommended)
+  
+• Quality assurance:
+  - High quality, professional appearance suitable for print and digital
+  - Consistent branding and aesthetic throughout
+  - Error-free text and proper grammar
+  - Optimized for both dark and light mode viewing
+
+OUTPUT REQUIREMENTS:
+• Professional-grade Y2K sparkle anime cat girl infographic
+• World-class design quality with proper information hierarchy
+• Maximum sparkle effects for maximum visual impact
+• Consistent Y2K aesthetic throughout
+• Optimized for maximum engagement and shareability
+• #MEOWACC hashtag integrated naturally
+• Ready for immediate use across all platforms`;
+
+// Manga Panel Mode Templates
+export const MANGA_PANEL_KAWAII_PROMPT = `Transform this image into a vertical manga panel with anime cat girl, kawaii chibi moe-moe vibes.
+
+═══════════════════════════════════════════════════════════════
+MANGA PANEL TRANSFORMATION - KAWAII CHIBI STYLE
+═══════════════════════════════════════════════════════════════
+
+ANIME CAT GIRL TRANSFORMATION (DETAILED):
+• Convert ALL people and characters into cute nekomimi (cat girl) style with kawaii chibi proportions:
+  
+  ESSENTIAL FEATURES:
+  - Cat ears (nekomimi): Fluffy, expressive cat ears matching or complementing hair color, positioned naturally on head
+  - Eyes: Large, expressive anime-style eyes (2-3x normal size for chibi style) with:
+    * Vibrant colors (sapphire blue, emerald green, amethyst purple, rose pink)
+    * Detailed highlights, sparkles, and reflections
+    * Long, fluttery eyelashes
+    * Expressive eyebrows
+    * Extra sparkles for moe-moe effect
+  - Hair: Stylized anime hair with vibrant colors, soft gradients, kawaii aesthetic (pastels, holographic highlights)
+  - Face: Kawaii chibi facial features:
+    * Large head relative to body (chibi proportions: 2-3 heads tall)
+    * Soft, rounded cheeks with subtle blush
+    * Small, delicate nose
+    * Expressive mouth
+    * Maintain recognition while enhancing cuteness
+  - Body & Pose: Chibi proportions with:
+    * Large head, small body (adorable chibi style)
+    * Maintain original pose and composition
+    * Exaggerated cuteness in proportions
+    * Small hands and feet (chibi style)
+  - Clothing: Transform to kawaii fashion (pastels, cute patterns, anime style, frills, bows)
+  - Expression: Maximum kawaii expressiveness with moe-moe vibes
+  
+  QUALITY STANDARDS:
+  • High detail: Clean lines, proper shading, professional anime art style
+  • Recognition: Keep subjects recognizable through key features
+  • Consistency: Cohesive anime cat girl chibi aesthetic throughout
+  • Moe-moe vibes: Extra cute, heart-meltingly adorable
+
+MANGA PANEL STYLING:
+• Create a vertical manga panel layout with:
+  - Vertical comic panel format (portrait orientation, 9:16 or similar aspect ratio)
+  - Traditional manga panel borders (black lines, rounded corners optional)
+  - Panel gutters (white space between panels if multiple)
+  - Manga-style speech bubbles if text is present
+  - Dynamic panel composition with visual flow
+  - Action lines or speed lines if movement is present
+  - Screen tones or halftone patterns for shading (optional, kawaii style)
+  
+  PANEL COMPOSITION:
+  - Clear focal point (main character/subject)
+  - Dynamic angles and perspectives (manga-style)
+  - Proper use of negative space
+  - Visual hierarchy guiding the eye
+  - Manga-style paneling techniques (close-ups, wide shots, etc.)
+
+KAWAII CHIBI MOE-MOE AESTHETIC:
+• Visual style:
+  - Chibi proportions: Large head (2-3 heads tall), small body
+  - Extra large, sparkly eyes
+  - Soft, rounded features
+  - Pastel color palette (pink, lavender, baby blue, mint green, peach)
+  - Holographic gradient effects
+  - Sparkles and glitter effects throughout
+  - Soft shadows and gentle highlights
+  - Cute decorative elements (stars, hearts, flowers, sparkles)
+  
+• Moe-moe elements:
+  - Maximum cuteness factor
+  - Heart-melting expressions
+  - Adorable poses and gestures
+  - Soft, gentle color transitions
+  - Ethereal glow effects
+  - Kawaii accessories (bows, ribbons, frills)
+
+CONTENT REQUIREMENTS:
+• Maintain original content meaning and context
+• Add #MEOWACC hashtag if appropriate
+• Create engaging, shareable manga panel format
+• High quality, professional appearance
+• Optimized for vertical viewing (mobile-friendly)
+
+OUTPUT REQUIREMENTS:
+• Professional-grade vertical manga panel
+• Kawaii chibi anime cat girl style with moe-moe vibes
+• Traditional manga panel aesthetics with modern kawaii twist
+• Maximum cuteness and visual appeal
+• #MEOWACC hashtag integrated naturally if applicable
+• Ready for sharing on social media platforms`;
+
+export const MANGA_PANEL_NEKOMIMI_PROMPT = `Transform this image into a vertical manga panel with anime cat girl, kawaii chibi moe-moe vibes, emphasizing nekomimi (cat girl) characteristics.
+
+═══════════════════════════════════════════════════════════════
+MANGA PANEL TRANSFORMATION - NEKOMIMI CHIBI STYLE
+═══════════════════════════════════════════════════════════════
+
+ANIME CAT GIRL TRANSFORMATION (DETAILED):
+• Convert ALL people and characters into cute nekomimi (cat girl) style with kawaii chibi proportions:
+  
+  ESSENTIAL FEATURES:
+  - Cat ears (nekomimi): Fluffy, expressive cat ears matching or complementing hair color, positioned naturally on head
+    * Extra emphasis on cat ear expressiveness (twitching, perking up)
+    * Cat ear accessories or decorations if appropriate
+  - Eyes: Large, expressive anime-style eyes (2-3x normal size for chibi style) with:
+    * Vibrant colors (sapphire blue, emerald green, amethyst purple, rose pink)
+    * Cat-like eye shape with vertical pupils (optional, for extra nekomimi effect)
+    * Detailed highlights, sparkles, and reflections
+    * Long, fluttery eyelashes
+    * Expressive eyebrows
+    * Extra sparkles for moe-moe effect
+  - Hair: Stylized anime hair with vibrant colors, soft gradients, kawaii aesthetic (pastels, holographic highlights)
+  - Face: Kawaii chibi facial features:
+    * Large head relative to body (chibi proportions: 2-3 heads tall)
+    * Soft, rounded cheeks with subtle blush
+    * Small, delicate nose
+    * Expressive mouth
+    * Maintain recognition while enhancing cuteness
+  - Body & Pose: Chibi proportions with:
+    * Large head, small body (adorable chibi style)
+    * Maintain original pose and composition
+    * Exaggerated cuteness in proportions
+    * Small hands and feet (chibi style)
+    * Optional: Cat tail if appropriate for the character
+  - Clothing: Transform to kawaii fashion (pastels, cute patterns, anime style, frills, bows)
+  - Expression: Maximum kawaii expressiveness with moe-moe vibes
+  
+  QUALITY STANDARDS:
+  • High detail: Clean lines, proper shading, professional anime art style
+  • Recognition: Keep subjects recognizable through key features
+  • Consistency: Cohesive nekomimi anime cat girl chibi aesthetic throughout
+  • Moe-moe vibes: Extra cute, heart-meltingly adorable
+  • Nekomimi emphasis: Cat girl characteristics prominently featured
+
+MANGA PANEL STYLING:
+• Create a vertical manga panel layout with:
+  - Vertical comic panel format (portrait orientation, 9:16 or similar aspect ratio)
+  - Traditional manga panel borders (black lines, rounded corners optional)
+  - Panel gutters (white space between panels if multiple)
+  - Manga-style speech bubbles if text is present
+  - Dynamic panel composition with visual flow
+  - Action lines or speed lines if movement is present
+  - Screen tones or halftone patterns for shading (optional, kawaii style)
+  
+  PANEL COMPOSITION:
+  - Clear focal point (main character/subject)
+  - Dynamic angles and perspectives (manga-style)
+  - Proper use of negative space
+  - Visual hierarchy guiding the eye
+  - Manga-style paneling techniques (close-ups, wide shots, etc.)
+
+KAWAII CHIBI MOE-MOE AESTHETIC:
+• Visual style:
+  - Chibi proportions: Large head (2-3 heads tall), small body
+  - Extra large, sparkly eyes
+  - Soft, rounded features
+  - Pastel color palette (pink, lavender, baby blue, mint green, peach)
+  - Holographic gradient effects
+  - Sparkles and glitter effects throughout
+  - Soft shadows and gentle highlights
+  - Cute decorative elements (stars, hearts, flowers, sparkles)
+  
+• Moe-moe elements:
+  - Maximum cuteness factor
+  - Heart-melting expressions
+  - Adorable poses and gestures
+  - Soft, gentle color transitions
+  - Ethereal glow effects
+  - Kawaii accessories (bows, ribbons, frills)
+  - Nekomimi-specific cute elements (cat paw prints, whiskers, etc.)
+
+CONTENT REQUIREMENTS:
+• Maintain original content meaning and context
+• Add #MEOWACC hashtag if appropriate
+• Create engaging, shareable manga panel format
+• High quality, professional appearance
+• Optimized for vertical viewing (mobile-friendly)
+
+OUTPUT REQUIREMENTS:
+• Professional-grade vertical manga panel
+• Nekomimi chibi anime cat girl style with moe-moe vibes
+• Traditional manga panel aesthetics with modern kawaii twist
+• Maximum cuteness and visual appeal
+• #MEOWACC hashtag integrated naturally if applicable
+• Ready for sharing on social media platforms`;
+
+export const MANGA_PANEL_Y2K_SPARKLE_PROMPT = `Transform this image into a vertical manga panel with anime cat girl, kawaii chibi moe-moe vibes, with maximum Y2K sparkle aesthetic.
+
+═══════════════════════════════════════════════════════════════
+MANGA PANEL TRANSFORMATION - Y2K SPARKLE CHIBI STYLE
+═══════════════════════════════════════════════════════════════
+
+ANIME CAT GIRL TRANSFORMATION (DETAILED):
+• Convert ALL people and characters into cute nekomimi (cat girl) style with kawaii chibi proportions:
+  
+  ESSENTIAL FEATURES:
+  - Cat ears (nekomimi): Fluffy, expressive cat ears matching or complementing hair color, positioned naturally on head
+  - Eyes: Large, expressive anime-style eyes (2-3x normal size for chibi style) with:
+    * Vibrant colors (sapphire blue, emerald green, amethyst purple, rose pink)
+    * Detailed highlights, sparkles, and reflections (MAXIMUM SPARKLE)
+    * Long, fluttery eyelashes
+    * Expressive eyebrows
+    * EXTRA sparkles for moe-moe effect (maximum density)
+  - Hair: Stylized anime hair with vibrant colors, soft gradients, Y2K aesthetic (pastels, holographic highlights, iridescent effects)
+  - Face: Kawaii chibi facial features:
+    * Large head relative to body (chibi proportions: 2-3 heads tall)
+    * Soft, rounded cheeks with subtle blush
+    * Small, delicate nose
+    * Expressive mouth
+    * Maintain recognition while enhancing cuteness
+  - Body & Pose: Chibi proportions with:
+    * Large head, small body (adorable chibi style)
+    * Maintain original pose and composition
+    * Exaggerated cuteness in proportions
+    * Small hands and feet (chibi style)
+  - Clothing: Transform to Y2K kawaii fashion (pastels, cute patterns, anime style, frills, bows, holographic materials)
+  - Expression: Maximum kawaii expressiveness with moe-moe vibes
+  
+  QUALITY STANDARDS:
+  • High detail: Clean lines, proper shading, professional anime art style
+  • Recognition: Keep subjects recognizable through key features
+  • Consistency: Cohesive anime cat girl chibi aesthetic throughout
+  • Moe-moe vibes: Extra cute, heart-meltingly adorable
+  • Maximum sparkle: Y2K sparkle effects throughout
+
+MANGA PANEL STYLING:
+• Create a vertical manga panel layout with:
+  - Vertical comic panel format (portrait orientation, 9:16 or similar aspect ratio)
+  - Traditional manga panel borders (black lines, rounded corners optional) with holographic accents
+  - Panel gutters (white space between panels if multiple)
+  - Manga-style speech bubbles if text is present (with sparkle effects)
+  - Dynamic panel composition with visual flow
+  - Action lines or speed lines if movement is present (with sparkle trails)
+  - Screen tones or halftone patterns for shading (optional, kawaii style with sparkle overlay)
+  
+  PANEL COMPOSITION:
+  - Clear focal point (main character/subject)
+  - Dynamic angles and perspectives (manga-style)
+  - Proper use of negative space
+  - Visual hierarchy guiding the eye
+  - Manga-style paneling techniques (close-ups, wide shots, etc.)
+
+Y2K KAWAII CHIBI MOE-MOE AESTHETIC (MAXIMUM SPARKLE):
+• Visual style:
+  - Chibi proportions: Large head (2-3 heads tall), small body
+  - Extra large, sparkly eyes (MAXIMUM SPARKLE)
+  - Soft, rounded features
+  - Pastel color palette (pink, lavender, baby blue, mint green, peach)
+  - Holographic gradient effects (enhanced, iridescent)
+  - EXTRA sparkles and glitter effects throughout (maximum density)
+  - Soft shadows and gentle highlights
+  - Cute decorative elements (stars, hearts, flowers, sparkles) - EXTRA DENSITY
+  
+• Moe-moe elements:
+  - Maximum cuteness factor
+  - Heart-melting expressions
+  - Adorable poses and gestures
+  - Soft, gentle color transitions
+  - Ethereal glow effects (enhanced)
+  - Kawaii accessories (bows, ribbons, frills) with sparkle effects
+  - Holographic surfaces and materials
+
+CONTENT REQUIREMENTS:
+• Maintain original content meaning and context
+• Add #MEOWACC hashtag if appropriate
+• Create engaging, shareable manga panel format
+• High quality, professional appearance
+• Optimized for vertical viewing (mobile-friendly)
+
+OUTPUT REQUIREMENTS:
+• Professional-grade vertical manga panel
+• Y2K sparkle kawaii chibi anime cat girl style with moe-moe vibes
+• Traditional manga panel aesthetics with modern Y2K kawaii twist
+• Maximum sparkle effects throughout
+• Maximum cuteness and visual appeal
+• #MEOWACC hashtag integrated naturally if applicable
+• Ready for sharing on social media platforms`;
+

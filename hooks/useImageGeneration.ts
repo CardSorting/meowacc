@@ -4,6 +4,9 @@ import { playMagic, playProcess, playError } from '../services/audio';
 import { uploadToArchive } from '../services/archive';
 import { extractPromptFromResponse } from '../utils/promptExtractor';
 import { enhancePrompt } from '../utils/promptEnhancer';
+import { ModeType, InfographicVariant } from '../components/ModeSelector';
+import { analyzeLayout } from '../utils/layoutAnalyzer';
+import { MangaPanelConfig } from '../components/MangaPanelConfig';
 
 export const useImageGeneration = () => {
   const [generatedImage, setGeneratedImage] = useState<string | null>(null);
@@ -44,17 +47,35 @@ export const useImageGeneration = () => {
     }
   };
 
-  const generateImage = async (preview: string, customPrompt: string, logContent: string, t: any) => {
+  const generateImage = async (
+    preview: string,
+    customPrompt: string,
+    logContent: string,
+    t: any,
+    mode?: ModeType,
+    variant?: InfographicVariant,
+    mangaPanelConfig?: MangaPanelConfig
+  ) => {
     if (!preview) return;
     playProcess();
     setLoading(true);
     setError(null);
 
     try {
-      // Enhance prompt using the prompt enhancer utility
+      // Perform layout analysis for infographic mode
+      let layoutAnalysis;
+      if (mode === 'infographic') {
+        layoutAnalysis = analyzeLayout(logContent, customPrompt);
+      }
+
+      // Enhance prompt using the prompt enhancer utility with layout analysis
       const finalPrompt = enhancePrompt({
         customPrompt,
         logContent,
+        mode,
+        variant,
+        layoutAnalysis,
+        mangaPanelConfig,
       });
 
       const result = await transformImage(preview, finalPrompt);

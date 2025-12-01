@@ -11,12 +11,25 @@ import {
   REGULAR_IMAGE_DEFAULT_PROMPT,
   SOCIAL_MEDIA_ENHANCEMENT_NOTE,
   REGULAR_IMAGE_ENHANCEMENT_NOTE,
+  INFOGRAPHIC_KAWAII_PROMPT,
+  INFOGRAPHIC_NEKOMIMI_PROMPT,
+  INFOGRAPHIC_Y2K_SPARKLE_PROMPT,
+  MANGA_PANEL_KAWAII_PROMPT,
+  MANGA_PANEL_NEKOMIMI_PROMPT,
+  MANGA_PANEL_Y2K_SPARKLE_PROMPT,
 } from './promptTemplates';
+import { ModeType, InfographicVariant } from '../components/ModeSelector';
+import { analyzeLayout, getLayoutRecommendations, LayoutAnalysis } from './layoutAnalyzer';
+import { MangaPanelConfig } from '../components/MangaPanelConfig';
 
 export interface PromptEnhancementOptions {
   customPrompt?: string;
   logContent?: string;
   isSocialMediaPost?: boolean;
+  mode?: ModeType;
+  variant?: InfographicVariant;
+  layoutAnalysis?: LayoutAnalysis;
+  mangaPanelConfig?: MangaPanelConfig;
 }
 
 /**
@@ -74,10 +87,272 @@ export const enhanceCustomPrompt = (
 };
 
 /**
+ * Gets the appropriate infographic prompt based on variant
+ */
+export const getInfographicPrompt = (variant: InfographicVariant = 'kawaii'): string => {
+  switch (variant) {
+    case 'kawaii':
+      return INFOGRAPHIC_KAWAII_PROMPT;
+    case 'nekomimi':
+      return INFOGRAPHIC_NEKOMIMI_PROMPT;
+    case 'y2k-sparkle':
+      return INFOGRAPHIC_Y2K_SPARKLE_PROMPT;
+    default:
+      return INFOGRAPHIC_KAWAII_PROMPT;
+  }
+};
+
+/**
+ * Gets the appropriate manga panel prompt based on variant
+ */
+export const getMangaPanelPrompt = (variant: InfographicVariant = 'kawaii'): string => {
+  switch (variant) {
+    case 'kawaii':
+      return MANGA_PANEL_KAWAII_PROMPT;
+    case 'nekomimi':
+      return MANGA_PANEL_NEKOMIMI_PROMPT;
+    case 'y2k-sparkle':
+      return MANGA_PANEL_Y2K_SPARKLE_PROMPT;
+    default:
+      return MANGA_PANEL_KAWAII_PROMPT;
+  }
+};
+
+/**
+ * Generates manga panel-specific instructions based on configuration
+ */
+export const generateMangaPanelInstructions = (config: MangaPanelConfig): string => {
+  let instructions = `\n\n═══════════════════════════════════════════════════════════════
+MANGA PANEL CONFIGURATION (USER PREFERENCES)
+═══════════════════════════════════════════════════════════════
+
+PANEL STRUCTURE:
+• Panel Count: ${config.panelCount} panel${config.panelCount > 1 ? 's' : ''}
+• Layout Type: ${config.layout}
+• Composition Style: ${config.composition}
+• Mode: ${config.mode === 'automatic' ? 'Automatic (AI-optimized)' : 'Manual (User-customized)'}
+
+LAYOUT-SPECIFIC INSTRUCTIONS:
+`;
+
+  // Layout-specific instructions
+  if (config.layout === 'single') {
+    instructions += `• Create a single, impactful manga panel
+• Use the full vertical space effectively
+• Focus on one key moment or scene
+• Maximum visual impact in one panel\n`;
+  } else if (config.layout === 'vertical-strip') {
+    instructions += `• Create a vertical strip of ${config.panelCount} panels
+• Panels should flow top to bottom
+• Use clear visual connectors between panels
+• Maintain consistent panel width
+• Create narrative flow through the strip\n`;
+  } else if (config.layout === 'grid') {
+    instructions += `• Create a grid layout with ${config.panelCount} panels
+• Arrange panels in a balanced grid (e.g., 2x2, 3x2)
+• Ensure panels are evenly sized
+• Use clear spacing between panels
+• Create visual harmony across the grid\n`;
+  } else if (config.layout === 'dynamic') {
+    instructions += `• Create a dynamic layout with ${config.panelCount} panels
+• Vary panel sizes for visual interest
+• Use creative panel arrangements
+• Emphasize important moments with larger panels
+• Create visual rhythm and flow\n`;
+  }
+
+  // Composition instructions
+  if (config.composition === 'close-up') {
+    instructions += `\nCOMPOSITION STYLE: CLOSE-UP
+• Focus on faces, expressions, and emotions
+• Use tight framing for maximum impact
+• Emphasize character details
+• Create intimate, emotional moments\n`;
+  } else if (config.composition === 'medium') {
+    instructions += `\nCOMPOSITION STYLE: MEDIUM SHOT
+• Show character from waist up or full body
+• Include some background context
+• Balance character and environment
+• Good for action and interaction\n`;
+  } else if (config.composition === 'wide') {
+    instructions += `\nCOMPOSITION STYLE: WIDE SHOT
+• Show full scene and environment
+• Emphasize setting and context
+• Include multiple elements
+• Create atmosphere and world-building\n`;
+  } else if (config.composition === 'mixed') {
+    instructions += `\nCOMPOSITION STYLE: MIXED
+• Vary shot types across panels
+• Use close-ups for emotion, wide shots for context
+• Create visual variety and interest
+• Guide the eye through different perspectives\n`;
+  }
+
+  // Visual effects instructions
+  if (config.speechBubbles) {
+    instructions += `\nSPEECH BUBBLES: ENABLED
+• Add manga-style speech bubbles for dialogue
+• Use appropriate bubble shapes (round, cloud, jagged)
+• Position bubbles to guide reading flow
+• Make text readable and appropriately sized\n`;
+  }
+
+  if (config.actionLines) {
+    instructions += `\nACTION LINES: ENABLED
+• Add speed lines and action lines for movement
+• Use dynamic line work to show motion
+• Emphasize action and energy
+• Create sense of movement and speed\n`;
+  }
+
+  if (config.screenTones) {
+    instructions += `\nSCREEN TONES: ENABLED
+• Add halftone patterns for shading and texture
+• Use screen tones to create mood
+• Apply tones strategically for depth
+• Maintain kawaii aesthetic with tones\n`;
+  }
+
+  return instructions;
+};
+
+/**
+ * Generates adaptive layout-specific instructions based on analysis
+ */
+export const generateAdaptiveLayoutInstructions = (layoutAnalysis: LayoutAnalysis): string => {
+  const recommendations = getLayoutRecommendations(layoutAnalysis);
+  
+  let instructions = `\n\n═══════════════════════════════════════════════════════════════
+ADAPTIVE LAYOUT OPTIMIZATION (AUTO-DETECTED)
+═══════════════════════════════════════════════════════════════
+
+DETECTED LAYOUT TYPE: ${layoutAnalysis.layoutType.toUpperCase()}
+COMPLEXITY LEVEL: ${layoutAnalysis.complexity.toUpperCase()}
+CONFIDENCE: ${Math.round(layoutAnalysis.confidence * 100)}%
+
+RECOMMENDED STRUCTURE:
+• Layout Flow: ${layoutAnalysis.recommendedStructure.flow}
+• Number of Sections: ${layoutAnalysis.recommendedStructure.sections}
+• Emphasis: ${layoutAnalysis.recommendedStructure.emphasis}
+• Detected Elements: ${Object.entries(layoutAnalysis.detectedElements)
+    .filter(([_, val]) => typeof val === 'boolean' ? val : val > 0)
+    .map(([key, val]) => `${key}${typeof val === 'number' ? ` (${val})` : ''}`)
+    .join(', ') || 'none'}
+
+LAYOUT-SPECIFIC INSTRUCTIONS:
+`;
+
+  recommendations.forEach((rec, index) => {
+    instructions += `${index + 1}. ${rec}\n`;
+  });
+
+  // Add layout-specific enhancements
+  if (layoutAnalysis.layoutType === 'comparison') {
+    instructions += `\nCOMPARISON LAYOUT REQUIREMENTS:
+• Create clear visual separation between compared elements
+• Use contrasting colors or backgrounds for each side
+• Align similar elements for easy comparison
+• Highlight key differences with visual emphasis (color, size, icons)
+• Maintain visual balance between both sides`;
+  } else if (layoutAnalysis.layoutType === 'timeline') {
+    instructions += `\nTIMELINE LAYOUT REQUIREMENTS:
+• Create clear chronological progression (left-to-right or top-to-bottom)
+• Use visual connectors (lines, arrows) between timeline points
+• Add clear markers for each time point (numbers, dates, icons)
+• Ensure consistent spacing between timeline elements
+• Use progressive visual weight (earlier = lighter, later = bolder)`;
+  } else if (layoutAnalysis.layoutType === 'process') {
+    instructions += `\nPROCESS LAYOUT REQUIREMENTS:
+• Number each step clearly (1, 2, 3... or use icons)
+• Use directional flow indicators (arrows, lines, paths)
+• Create clear visual progression from start to finish
+• Group related steps visually
+• Highlight decision points or branching paths if present`;
+  } else if (layoutAnalysis.layoutType === 'hierarchical') {
+    instructions += `\nHIERARCHICAL LAYOUT REQUIREMENTS:
+• Use clear visual hierarchy (size, color, position)
+• Top level should be most prominent
+• Use visual connectors to show relationships
+• Group related items at same level
+• Use consistent styling for each hierarchy level`;
+  } else if (layoutAnalysis.layoutType === 'statistical') {
+    instructions += `\nSTATISTICAL LAYOUT REQUIREMENTS:
+• Prioritize data visualization clarity
+• Use appropriate chart types for data (bar, pie, line, etc.)
+• Ensure numbers are clearly readable
+• Use color coding consistently for categories
+• Add clear labels and legends`;
+  }
+
+  if (layoutAnalysis.complexity === 'complex') {
+    instructions += `\n\nCOMPLEXITY MANAGEMENT:
+• Use clear section breaks with visual separators
+• Consider multi-column layout for better organization
+• Implement strong visual hierarchy to guide the eye
+• Use white space strategically to prevent overwhelm
+• Group related information visually`;
+  }
+
+  return instructions;
+};
+
+/**
+ * Gets the appropriate infographic prompt with adaptive layout instructions
+ */
+export const getAdaptiveInfographicPrompt = (
+  variant: InfographicVariant = 'kawaii',
+  layoutAnalysis?: LayoutAnalysis
+): string => {
+  const basePrompt = getInfographicPrompt(variant);
+  
+  if (layoutAnalysis && layoutAnalysis.confidence > 0.3) {
+    const adaptiveInstructions = generateAdaptiveLayoutInstructions(layoutAnalysis);
+    return basePrompt + adaptiveInstructions;
+  }
+  
+  return basePrompt;
+};
+
+/**
  * Main function to enhance prompts based on context
  */
 export const enhancePrompt = (options: PromptEnhancementOptions): string => {
-  const { customPrompt, logContent, isSocialMediaPost: explicitIsSocialMedia } = options;
+  const { customPrompt, logContent, isSocialMediaPost: explicitIsSocialMedia, mode, variant, layoutAnalysis } = options;
+  
+  // If infographic mode is selected, use infographic prompt with adaptive layout
+  if (mode === 'infographic') {
+    // Perform layout analysis if not provided
+    let analysis = layoutAnalysis;
+    if (!analysis && (logContent || customPrompt)) {
+      analysis = analyzeLayout(logContent, customPrompt);
+    }
+    
+    if (customPrompt && customPrompt.trim().length > 0) {
+      // Combine custom prompt with adaptive infographic template
+      const basePrompt = getAdaptiveInfographicPrompt(variant, analysis);
+      return `${customPrompt.trim()}\n\n${basePrompt}`;
+    }
+    return getAdaptiveInfographicPrompt(variant, analysis);
+  }
+  
+  // If manga panel mode is selected, use manga panel prompt with configuration
+  if (mode === 'manga-panel') {
+    const { mangaPanelConfig: config } = options;
+    const basePrompt = getMangaPanelPrompt(variant || config?.variant || 'kawaii');
+    
+    // Add configuration-specific instructions if config is provided
+    let enhancedPrompt = basePrompt;
+    if (config) {
+      const configInstructions = generateMangaPanelInstructions(config);
+      enhancedPrompt = basePrompt + configInstructions;
+    }
+    
+    if (customPrompt && customPrompt.trim().length > 0) {
+      // Combine custom prompt with manga panel template
+      return `${customPrompt.trim()}\n\n${enhancedPrompt}`;
+    }
+    return enhancedPrompt;
+  }
   
   // Determine if this is a social media post
   let isSocialMediaPost = explicitIsSocialMedia;
