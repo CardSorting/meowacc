@@ -37,9 +37,19 @@ export class MemeVariantResolver {
     
     // For random selection, choose strategy based on available content
     if (useContentAware && (logContent || customPrompt)) {
-      // Use content-aware selection when content is available
-      const { selectContentAwareVariant } = getContentAwareSelector();
-      return selectContentAwareVariant(logContent, customPrompt, 0.15);
+      try {
+        // Use content-aware selection when content is available
+        const contentAwareSelector = getContentAwareSelector();
+        if (!contentAwareSelector || !contentAwareSelector.selectContentAwareVariant) {
+          console.warn('Content-aware selector not available, falling back to random selection');
+          return selectRandomVariantWithVariety();
+        }
+        return contentAwareSelector.selectContentAwareVariant(logContent, customPrompt, 0.15);
+      } catch (error) {
+        // Defensive guard: if content-aware selector fails to initialize, fall back to random
+        console.warn('Error accessing content-aware selector, falling back to random selection:', error);
+        return selectRandomVariantWithVariety();
+      }
     }
     
     // Fall back to random selection with variety management
@@ -81,8 +91,18 @@ export class MemeVariantResolver {
     wasContentAware: boolean;
   } {
     const wasRandom = this.isRandom(variant);
-    const resolved = this.resolve(variant, logContent, customPrompt, useContentAware);
-    const wasContentAware = wasRandom && useContentAware && (!!logContent || !!customPrompt);
+    let resolved: MemeVariant;
+    let wasContentAware = false;
+    
+    try {
+      resolved = this.resolve(variant, logContent, customPrompt, useContentAware);
+      wasContentAware = wasRandom && useContentAware && (!!logContent || !!customPrompt);
+    } catch (error) {
+      // Defensive guard: if resolution fails, use fallback
+      console.warn('Error resolving variant, using fallback:', error);
+      resolved = selectRandomVariantWithVariety();
+      wasContentAware = false;
+    }
     
     return {
       resolved,
