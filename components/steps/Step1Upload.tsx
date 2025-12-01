@@ -1,0 +1,207 @@
+import React from 'react';
+import { ImagePreview } from '../ImagePreview';
+import { ModeType, InfographicVariant } from '../ModeSelector';
+import { MangaPanelConfig, MangaPanelConfig as MangaPanelConfigType } from '../MangaPanelConfig';
+import { playClick } from '../../services/audio';
+import { analyzeForInfographic, InfographicRecommendation } from '../../utils/infographicDetector';
+import { analyzeLayout, LayoutAnalysis } from '../../utils/layoutAnalyzer';
+import { calculateQualityMetrics, getQualityBadgeColor, QualityMetrics } from '../../utils/qualityMetrics';
+
+interface Step1UploadProps {
+  preview: string | null;
+  fileInputRef: React.RefObject<HTMLInputElement | null>;
+  onFileChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  mode: ModeType;
+  variant: InfographicVariant;
+  onModeChange: (mode: ModeType) => void;
+  onVariantChange: (variant: InfographicVariant) => void;
+  mangaPanelConfig?: MangaPanelConfigType;
+  onMangaPanelConfigChange?: (config: MangaPanelConfigType) => void;
+  logContent?: string;
+  prompt?: string;
+  totalSteps: number;
+  t: any;
+}
+
+export const Step1Upload: React.FC<Step1UploadProps> = ({
+  preview,
+  fileInputRef,
+  onFileChange,
+  mode,
+  variant,
+  onVariantChange,
+  mangaPanelConfig,
+  onMangaPanelConfigChange,
+  logContent,
+  prompt,
+  totalSteps,
+  t,
+}) => {
+  const [recommendation, setRecommendation] = React.useState<InfographicRecommendation | null>(null);
+  const [layoutAnalysis, setLayoutAnalysis] = React.useState<LayoutAnalysis | null>(null);
+  const [qualityMetrics, setQualityMetrics] = React.useState<QualityMetrics | null>(null);
+
+  // Analyze content for intelligent recommendations
+  React.useEffect(() => {
+    if (logContent || prompt) {
+      const analysis = analyzeForInfographic(logContent, prompt);
+      setRecommendation(analysis);
+      
+      if (mode === 'infographic') {
+        const layout = analyzeLayout(logContent, prompt);
+        setLayoutAnalysis(layout);
+        const metrics = calculateQualityMetrics(mode, variant, layout, !!preview, logContent);
+        setQualityMetrics(metrics);
+      } else if (mode === 'manga-panel') {
+        const layout = analyzeLayout(logContent, prompt);
+        setLayoutAnalysis(layout);
+        const metrics = calculateQualityMetrics('infographic', variant, layout, !!preview, logContent);
+        setQualityMetrics(metrics);
+      }
+    }
+  }, [logContent, prompt, mode, variant, preview]);
+
+  const handleVariantClick = (newVariant: InfographicVariant) => {
+    playClick();
+    onVariantChange?.(newVariant);
+  };
+
+  return (
+    <div className="flex flex-col gap-4 max-w-5xl mx-auto w-full">
+      <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-4">
+        {/* Image Upload */}
+        <div className="bg-white border border-gray-400 shadow-sm">
+          <div className="bg-[#c0c0c0] border-b border-gray-500 px-3 py-1.5 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <span className="text-sm">📸</span>
+              <span className="font-pixel font-bold text-sm text-gray-800">{t.step1Title}</span>
+            </div>
+            <span className="text-xs font-pixel text-gray-600">Step 1 of {totalSteps}</span>
+          </div>
+          
+          <div className="p-4 min-h-[400px] flex items-center justify-center">
+            <ImagePreview
+              preview={preview}
+              fileInputRef={fileInputRef}
+              onFileChange={onFileChange}
+              t={t}
+            />
+          </div>
+        </div>
+
+        {/* System Properties */}
+        <div className="flex flex-col gap-3 bg-white border border-gray-400 shadow-sm h-fit">
+          <div className="bg-[#c0c0c0] border-b border-gray-500 px-3 py-1.5 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <span className="text-sm">⚙️</span>
+              <span className="font-pixel font-bold text-sm text-gray-800">{t.systemProperties}</span>
+            </div>
+            <span className="text-xs font-pixel text-gray-600">
+              {mode === 'standard' && '🐈'}
+              {mode === 'infographic' && '📊'}
+              {mode === 'manga-panel' && '📖'}
+              {mode === 'meme' && '😂'}
+            </span>
+          </div>
+
+          <div className="p-4 flex flex-col gap-4">
+            {/* Mode Selection Info */}
+            <div className="p-3 bg-gray-50 border border-gray-300">
+              <p className="text-xs font-pixel text-gray-700 mb-2">
+                Current mode: <span className="font-bold">
+                  {mode === 'standard' && '🐈 ' + t.standardMode}
+                  {mode === 'infographic' && '📊 ' + t.infographicMode}
+                  {mode === 'manga-panel' && '📖 ' + t.mangaPanelMode}
+                  {mode === 'meme' && '😂 ' + t.memeMode}
+                </span>
+              </p>
+              <p className="text-[10px] font-pixel text-gray-600">
+                Change mode using the sidebar on the left
+              </p>
+            </div>
+
+            {/* Mode-Specific Settings */}
+            {(mode === 'infographic' || mode === 'manga-panel') && (
+              <div className="flex flex-col gap-2.5">
+                <div className="flex items-center justify-between mb-1">
+                  <label className="font-pixel font-bold text-xs text-gray-700">
+                    {t.variantSelector}
+                  </label>
+                  {recommendation && recommendation.recommendedVariant === variant && (
+                    <span className="text-[9px] text-green-600 font-pixel">✓</span>
+                  )}
+                </div>
+
+                {/* Variant Selection */}
+                <div className="grid grid-cols-3 gap-1.5">
+                  <button
+                    onClick={() => handleVariantClick('kawaii')}
+                    className={`
+                      py-1.5 px-1 border border-gray-400 font-pixel text-[10px] font-bold transition-all
+                      ${variant === 'kawaii'
+                        ? 'bg-blue-600 text-white border-blue-700'
+                        : 'bg-[#e0e0e0] text-gray-700 hover:bg-gray-300 active:bg-gray-400'}
+                    `}
+                  >
+                    ✨ {t.kawaiiVariant}
+                  </button>
+                  <button
+                    onClick={() => handleVariantClick('nekomimi')}
+                    className={`
+                      py-1.5 px-1 border border-gray-400 font-pixel text-[10px] font-bold transition-all
+                      ${variant === 'nekomimi'
+                        ? 'bg-blue-600 text-white border-blue-700'
+                        : 'bg-[#e0e0e0] text-gray-700 hover:bg-gray-300 active:bg-gray-400'}
+                    `}
+                  >
+                    🐈 {t.nekomimiVariant}
+                  </button>
+                  <button
+                    onClick={() => handleVariantClick('y2k-sparkle')}
+                    className={`
+                      py-1.5 px-1 border border-gray-400 font-pixel text-[10px] font-bold transition-all
+                      ${variant === 'y2k-sparkle'
+                        ? 'bg-blue-600 text-white border-blue-700'
+                        : 'bg-[#e0e0e0] text-gray-700 hover:bg-gray-300 active:bg-gray-400'}
+                    `}
+                  >
+                    💫 {t.y2kSparkleVariant}
+                  </button>
+                </div>
+
+                {/* Quality Metrics */}
+                {qualityMetrics && (
+                  <div className="mt-2 p-2 bg-gray-50 border border-gray-300">
+                    <div className="flex items-center justify-between mb-1">
+                      <div className="text-[9px] font-pixel text-gray-700">Quality</div>
+                      <div className={`text-[10px] font-pixel font-bold ${getQualityBadgeColor(qualityMetrics.overallScore)}`}>
+                        {qualityMetrics.overallScore}/100
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Manga Panel Configuration */}
+            {mode === 'manga-panel' && mangaPanelConfig && onMangaPanelConfigChange && (
+              <div className="border-t border-gray-300 pt-4">
+                <MangaPanelConfig
+                  config={mangaPanelConfig}
+                  onConfigChange={onMangaPanelConfigChange}
+                  preview={preview}
+                  logContent={logContent}
+                  prompt={prompt}
+                  variant={variant}
+                  onVariantChange={onVariantChange}
+                  t={t}
+                />
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
