@@ -332,18 +332,18 @@ export const StudioView: React.FC<StudioViewProps> = ({
 
         {/* Right Content Area - Step Wizard */}
         <div className="flex-1 bg-[#f0f0f0] p-4 md:p-6 overflow-y-auto flex flex-col gap-4 relative">
-          {/* Operation Blocker Overlay */}
-          {isOperationInProgress && (
+          {/* Operation Blocker Overlay - No blur on step 2 to focus on Brain Log */}
+          {isOperationInProgress && currentStep !== 2 && (
             <div className="absolute inset-0 bg-black/30 backdrop-blur-sm z-30 flex items-center justify-center pointer-events-auto">
               <div className="bg-white border-2 border-gray-400 px-6 py-4 shadow-2xl max-w-sm mx-4">
                 <div className="flex items-center gap-3 mb-2">
                   <span className="animate-spin text-2xl">⚙️</span>
                   <div>
                     <div className="font-pixel font-bold text-base text-gray-800">
-                      {analyzing ? 'Analyzing Image...' : loading ? 'Generating Image...' : 'Processing...'}
+                      {loading ? 'Generating Image...' : 'Processing...'}
                     </div>
                     <div className="text-[10px] font-pixel text-gray-600 mt-0.5">
-                      {analyzing ? 'AI is analyzing your image' : loading ? 'Creating your transformed image' : 'Please wait'}
+                      {loading ? 'Creating your transformed image' : 'Please wait'}
                     </div>
                   </div>
                 </div>
