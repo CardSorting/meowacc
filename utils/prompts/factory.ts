@@ -6,6 +6,7 @@
 
 import type { ModeType, InfographicVariant } from '../../components/ModeSelector';
 import type { PromptOptions } from './types';
+import { MemeVariant } from './types';
 import {
   SocialMediaPromptBuilder,
   RegularImagePromptBuilder,
@@ -49,23 +50,27 @@ export class PromptFactory {
 
   /**
    * Creates a prompt for meme mode
+   * If no variant is specified, defaults to random selection
    */
-  static createMemePrompt(): string {
-    return new MemeModePromptBuilder().build();
+  static createMemePrompt(memeVariant?: MemeVariant): string {
+    // Default to random if no variant specified
+    const variant = memeVariant ?? MemeVariant.RANDOM;
+    return new MemeModePromptBuilder(variant).build();
   }
 
   /**
    * Creates a prompt based on mode and variant
    * Modernized with better type safety
    */
-  static createPrompt(mode: ModeType, variant?: InfographicVariant): string {
+  static createPrompt(mode: ModeType, variant?: InfographicVariant, memeVariant?: MemeVariant): string {
     switch (mode) {
       case 'infographic':
         return this.createInfographicPrompt(variant ?? 'kawaii');
       case 'manga-panel':
         return this.createMangaPanelPrompt(variant ?? 'kawaii');
       case 'meme':
-        return this.createMemePrompt();
+        // Default to random if no variant specified
+        return this.createMemePrompt(memeVariant ?? MemeVariant.RANDOM);
       case 'standard':
       default:
         // Standard mode uses regular image or social media prompts
@@ -79,7 +84,7 @@ export class PromptFactory {
    * Modernized with options pattern
    */
   static createPromptFromOptions(options: PromptOptions): string {
-    const { mode, variant, isPreservation } = options;
+    const { mode, variant, memeVariant, isPreservation } = options;
 
     switch (mode) {
       case 'infographic':
@@ -87,7 +92,8 @@ export class PromptFactory {
       case 'manga-panel':
         return this.createMangaPanelPrompt(variant ?? 'kawaii');
       case 'meme':
-        return this.createMemePrompt();
+        // Default to random if no variant specified
+        return this.createMemePrompt(memeVariant ?? MemeVariant.RANDOM);
       case 'standard':
       default:
         return isPreservation

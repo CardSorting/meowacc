@@ -1,11 +1,12 @@
 /**
  * Meme Style
  * Classic golden age meme aesthetic (2000s-2010s)
+ * Enhanced with multiple meme variant support
  */
 
 import { ANIME_CAT_GIRL_TRANSFORMATION } from '../sections/transformation';
 import type { MemeStyleConfig } from '../types';
-import { SparkleIntensity } from '../types';
+import { SparkleIntensity, MemeVariant } from '../types';
 
 export const MEME_TRANSFORMATION = ANIME_CAT_GIRL_TRANSFORMATION;
 
@@ -25,6 +26,10 @@ export const MEME_ARTSTYLE = `CLASSIC GOLDEN AGE MEME ARTSTYLE (2000s-2010s ERA)
     * Two buttons format (choice between two options)
     * Change my mind format (person at table)
     * This is fine format (character in situation)
+    * Expanding brain format (multi-panel progression)
+    * Drake Hotline Bling format (phone call choice)
+    * Wonka format (condescending character)
+    * Ancient Aliens format (excited pointing character)
     * And other classic meme templates
   
   TEXT STYLING (CRITICAL):
@@ -69,5 +74,47 @@ export const MEME_STYLE_CONFIG = {
     effects: ['High contrast', 'Bold colors'] as const,
   },
   aspectRatio: ['Square (1:1)', '4:3'] as const,
-  specialFeatures: ['Impact font text', 'High contrast', 'Classic meme templates'] as const,
+  specialFeatures: ['Impact font text', 'High contrast', 'Classic meme templates', 'Multiple meme variants'] as const,
+  memeVariants: [
+    // Original 12
+    MemeVariant.DRAKE,
+    MemeVariant.DISTRACTED_BOYFRIEND,
+    MemeVariant.SUCCESS_KID,
+    MemeVariant.BAD_LUCK_BRIAN,
+    MemeVariant.TWO_BUTTONS,
+    MemeVariant.CHANGE_MY_MIND,
+    MemeVariant.THIS_IS_FINE,
+    MemeVariant.EXPANDING_BRAIN,
+    MemeVariant.DRAKE_HOTLINE,
+    MemeVariant.WONKA,
+    MemeVariant.ANCIENT_ALIENS,
+    MemeVariant.CLASSIC,
+    // Additional 25
+    MemeVariant.FIRST_WORLD_PROBLEMS,
+    MemeVariant.SOCIALLY_AWKWARD_PENGUIN,
+    MemeVariant.GOOD_GUY_GREG,
+    MemeVariant.SCUMBAG_STEVE,
+    MemeVariant.OVERLY_ATTACHED_GIRLFRIEND,
+    MemeVariant.Y_U_NO,
+    MemeVariant.PHILOSORAPTOR,
+    MemeVariant.FOREVER_ALONE,
+    MemeVariant.TROLLFACE,
+    MemeVariant.ME_GUSTA,
+    MemeVariant.POKER_FACE,
+    MemeVariant.CEREAL_GUY,
+    MemeVariant.HIDE_THE_PAIN_HAROLD,
+    MemeVariant.ERMAHGERD,
+    MemeVariant.CONFESSION_BEAR,
+    MemeVariant.ACTUAL_ADVICE_MALLARD,
+    MemeVariant.PARANOID_PARROT,
+    MemeVariant.INSANITY_WOLF,
+    MemeVariant.SCUMBAG_BRAIN,
+    MemeVariant.SOCIAL_AWKWARD_AWESOME,
+    MemeVariant.FRIENDZONE_FROG,
+    MemeVariant.COLLEGE_FRESHMAN,
+    MemeVariant.LADY_CRYING,
+    MemeVariant.DISASTER_GIRL,
+    MemeVariant.EVIL_KERMIT,
+    MemeVariant.RANDOM,
+  ] as const,
 } as const satisfies MemeStyleConfig;

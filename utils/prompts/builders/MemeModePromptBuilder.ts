@@ -1,17 +1,46 @@
 /**
  * Meme Mode Prompt Builder
  * Builds prompts for classic golden age meme transformations
+ * Refactored with separation of concerns for scalability
  */
 
 import { BasePromptBuilder } from './BasePromptBuilder';
 import { StyleFactory } from '../styles/factory';
 import { MEME_ARTSTYLE } from '../styles/meme';
+import { getMemeTemplate } from '../styles/memeTemplates';
+import { MemeVariant } from '../types';
+import {
+  MemeVariantResolver,
+  getMemeVariantDisplayName,
+  getMemeTextGuidance,
+  createMemeHeader,
+  createMemeContentSection,
+  createMemeTextSection,
+  createMemeOutputSection,
+  createMemeTemplateSection,
+} from '../meme';
 
+/**
+ * Meme Mode Prompt Builder
+ * Focused solely on building prompts using extracted concerns
+ */
 export class MemeModePromptBuilder extends BasePromptBuilder {
+  private readonly variantMetadata: {
+    resolved: MemeVariant;
+    wasRandom: boolean;
+    original: MemeVariant | undefined;
+  };
+
+  constructor(memeVariant?: MemeVariant) {
+    super();
+    this.variantMetadata = MemeVariantResolver.resolveWithMetadata(memeVariant);
+  }
+
   build(): string {
     this.addHeader();
     this.addTransformationSection();
     this.addMemeArtstyleSection();
+    this.addMemeVariantSection();
     this.addContentSection();
     this.addMemeTextSection();
     this.addOutputSection();
@@ -19,11 +48,12 @@ export class MemeModePromptBuilder extends BasePromptBuilder {
   }
 
   private addHeader(): void {
-    this.addSection(`Transform this image into a classic golden age era meme (2000s-2010s) with anime cat girl transformation, using iconic meme templates and artstyle.
-
-═══════════════════════════════════════════════════════════════
-MEME MODE TRANSFORMATION - CLASSIC GOLDEN AGE MEME STYLE
-═══════════════════════════════════════════════════════════════`);
+    const variantName = this.getVariantDisplayName();
+    const header = createMemeHeader(
+      variantName,
+      this.variantMetadata.wasRandom
+    );
+    this.addSection(header);
   }
 
   private addTransformationSection(): void {
@@ -35,36 +65,46 @@ MEME MODE TRANSFORMATION - CLASSIC GOLDEN AGE MEME STYLE
     this.addSection(MEME_ARTSTYLE);
   }
 
+  private addMemeVariantSection(): void {
+    if (!MemeVariantResolver.shouldUseTemplate(this.variantMetadata.resolved)) {
+      return;
+    }
+
+    const template = getMemeTemplate(this.variantMetadata.resolved);
+    const variantName = this.getVariantDisplayName();
+    const templateSection = createMemeTemplateSection(template, variantName);
+    this.addSection(templateSection);
+  }
+
   private addContentSection(): void {
-    this.addSection(`CONTENT REQUIREMENTS:
-• Maintain original content meaning and context
-• Add #MEOWACC hashtag if appropriate (subtle, not interfering with meme text)
-• Create engaging, shareable meme format
-• High quality, professional appearance
-• Optimized for social media sharing (square or 4:3 aspect ratio)`);
+    const variantName = this.getVariantDisplayName();
+    const contentSection = createMemeContentSection(variantName);
+    this.addSection(contentSection);
   }
 
   private addMemeTextSection(): void {
-    this.addSection(`MEME TEXT GENERATION (IF APPLICABLE):
-• Generate appropriate meme text based on image content:
-  - Top text: Setup or context (if needed)
-  - Bottom text: Punchline or main message (if needed)
-  - Keep text short, punchy, and meme-worthy
-  - Use classic meme language and humor style
-  - Text should enhance the image, not distract from it`);
+    const textGuidance = getMemeTextGuidance(this.variantMetadata.resolved);
+    const textSection = createMemeTextSection(textGuidance);
+    this.addSection(textSection);
   }
 
   private addOutputSection(): void {
-    this.addSection(`OUTPUT REQUIREMENTS:
-• Professional-grade classic golden age meme
-• Anime cat girl transformation with kawaii aesthetic
-• Classic meme artstyle (2000s-2010s era)
-• Bold, readable Impact font text with proper styling
-• High contrast, vibrant colors
-• Simple, clear composition
-• #MEOWACC hashtag integrated naturally if applicable
-• Ready for viral sharing on social media platforms
-• Authentic classic meme aesthetic with modern anime cat girl twist`);
+    const variantName = this.getVariantDisplayName();
+    const outputSection = createMemeOutputSection(
+      variantName,
+      this.variantMetadata.wasRandom
+    );
+    this.addSection(outputSection);
+  }
+
+  /**
+   * Gets display name for the resolved variant
+   */
+  private getVariantDisplayName(): string {
+    const { resolved } = this.variantMetadata;
+    if (resolved === MemeVariant.CLASSIC) {
+      return '';
+    }
+    return getMemeVariantDisplayName(resolved);
   }
 }
-
