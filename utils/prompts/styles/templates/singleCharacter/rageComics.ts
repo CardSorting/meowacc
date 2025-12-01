@@ -51,6 +51,22 @@ class RageComicsBuilder extends BaseTemplateBuilder {
       composition: 'Character prominent, text below',
       style: 'Rage comic aesthetic, muscle version',
     },
+    'derpina-v2': {
+      character: 'Female character with derp expression variant',
+      expression: 'Derp, silly, or goofy (female version)',
+      background: 'Simple, often plain or minimal',
+      text: 'Text: "Derpina" or silly statement',
+      composition: 'Character centered, text below',
+      style: 'Silly, goofy humor, female version variant',
+    },
+    'butthurt-dweeb': {
+      character: 'Rage comic character with butthurt expression',
+      expression: 'Butthurt, offended, or upset',
+      background: 'Simple, often plain or minimal',
+      text: 'Text: Butthurt or offended statement',
+      composition: 'Character prominent, text below',
+      style: 'Butthurt humor, rage comic',
+    },
   } as const;
 
   getTemplates(): Readonly<Partial<Record<MemeVariant, string>>> {
