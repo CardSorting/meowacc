@@ -16,12 +16,7 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({
   t,
 }) => {
   return (
-    <div className="flex-1 flex flex-col gap-2 min-h-[300px]">
-      <div className="font-gal font-bold text-gal-pink flex items-center gap-2">
-        <span className="text-xl">📸</span>
-        <span>{t.step1Title}</span>
-      </div>
-
+    <div className="flex-1 flex flex-col min-h-[300px]">
       <div className="flex-1 relative p-[4px] bg-gradient-to-r from-gal-pink via-purple-300 to-gal-mint shadow-in rounded-sm">
         <div className="absolute inset-0 bg-glitter opacity-50 pointer-events-none"></div>
 

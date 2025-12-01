@@ -24,7 +24,7 @@ export const BrainLog: React.FC<BrainLogProps> = ({
   return (
     <div
       className={`
-        flex flex-col border-2 border-inset border-gray-600 bg-black p-1 h-32 relative group overflow-hidden
+        flex flex-col border-2 border-inset border-gray-600 bg-black p-1 h-40 md:h-48 relative group overflow-hidden
         ${isLogActive ? 'opacity-100' : 'opacity-70 grayscale'}
       `}
     >

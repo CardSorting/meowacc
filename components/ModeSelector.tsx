@@ -93,9 +93,8 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
   };
 
   return (
-    <div className="flex flex-col gap-2 p-2 border-2 border-inset border-gray-400 bg-[#fbfbfb]">
-      <div className="flex items-center justify-between">
-        <label className="font-pixel font-bold text-sm">{t.modeSelector}</label>
+    <div className="flex flex-col gap-2.5">
+      <div className="flex items-center justify-end">
         {recommendation && recommendation.shouldUseInfographic && (mode === 'infographic' || mode === 'manga-panel') && (
           <div className="flex items-center gap-1">
             {layoutAnalysis && layoutAnalysis.confidence > 0.5 && (
@@ -138,7 +137,7 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
       )}
       
       {/* Mode Selection */}
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-2 gap-2.5 p-2 bg-gradient-to-br from-white to-gray-50 border border-gray-300 rounded-sm shadow-in">
         <button
           onClick={() => handleModeClick('standard')}
           className={`
