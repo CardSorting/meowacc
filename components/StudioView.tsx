@@ -78,17 +78,64 @@ export const StudioView: React.FC<StudioViewProps> = ({
       <div className="flex-1 flex flex-col md:flex-row overflow-hidden">
         {/* Left Sidebar */}
         <div className="md:w-48 bg-white border-r border-gray-400 flex md:flex-col overflow-x-auto md:overflow-y-auto shrink-0 p-1 md:p-2 gap-1 md:gap-2">
-          <div className="flex items-center gap-2 p-1 hover:bg-blue-600 hover:text-white cursor-pointer group rounded-sm min-w-[100px] md:min-w-0">
+          {/* Upload Image */}
+          <div 
+            onClick={() => {
+              playClick();
+              fileInputRef.current?.click();
+            }}
+            className="flex items-center gap-2 p-1 hover:bg-blue-600 hover:text-white cursor-pointer group rounded-sm min-w-[100px] md:min-w-0 transition-colors"
+          >
             <span className="text-xl">📂</span>
             <span className="font-pixel text-sm truncate">{t.myPictures}</span>
           </div>
-          <div className="flex items-center gap-2 p-1 hover:bg-blue-600 hover:text-white cursor-pointer group rounded-sm min-w-[100px] md:min-w-0">
-            <span className="text-xl">✨</span>
-            <span className="font-pixel text-sm truncate">{t.memeTemplates}</span>
-          </div>
-          <div className="flex items-center gap-2 p-1 bg-blue-600 text-white cursor-pointer group rounded-sm min-w-[100px] md:min-w-0">
+          
+          {/* Viral Influencer Mode (Default General-Purpose Transformation) */}
+          <div 
+            onClick={() => {
+              playClick();
+              onModeChange('standard');
+            }}
+            className={`flex items-center gap-2 p-1 cursor-pointer group rounded-sm min-w-[100px] md:min-w-0 transition-colors ${
+              mode === 'standard' 
+                ? 'bg-blue-600 text-white' 
+                : 'hover:bg-blue-600 hover:text-white'
+            }`}
+          >
             <span className="text-xl">🐈</span>
             <span className="font-pixel text-sm truncate">{t.nekomimiGen}</span>
+          </div>
+          
+          {/* Infographic Mode */}
+          <div 
+            onClick={() => {
+              playClick();
+              onModeChange('infographic');
+            }}
+            className={`flex items-center gap-2 p-1 cursor-pointer group rounded-sm min-w-[100px] md:min-w-0 transition-colors ${
+              mode === 'infographic' 
+                ? 'bg-blue-600 text-white' 
+                : 'hover:bg-blue-600 hover:text-white'
+            }`}
+          >
+            <span className="text-xl">📊</span>
+            <span className="font-pixel text-sm truncate">{t.infographicMode}</span>
+          </div>
+          
+          {/* Manga Panel Mode */}
+          <div 
+            onClick={() => {
+              playClick();
+              onModeChange('manga-panel');
+            }}
+            className={`flex items-center gap-2 p-1 cursor-pointer group rounded-sm min-w-[100px] md:min-w-0 transition-colors ${
+              mode === 'manga-panel' 
+                ? 'bg-blue-600 text-white' 
+                : 'hover:bg-blue-600 hover:text-white'
+            }`}
+          >
+            <span className="text-xl">📖</span>
+            <span className="font-pixel text-sm truncate">{t.mangaPanelMode}</span>
           </div>
         </div>
 

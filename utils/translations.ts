@@ -17,7 +17,7 @@ export const translations = {
     // Sidebar
     myPictures: "My Pictures",
     memeTemplates: "Meme Templates",
-    nekomimiGen: "Nekomimi Gen",
+    nekomimiGen: "Viral Influencer Mode",
     
     // Step 1
     step1Title: "Step 1: Source Image",
@@ -33,7 +33,7 @@ export const translations = {
     autoWritePrompt: "✨ Auto-Write Prompt",
     thinkingDesc: "Uses Gemini 3 Thinking to create the perfect prompt",
     modeSelector: "Transformation Mode",
-    standardMode: "Standard",
+    standardMode: "Viral Influencer",
     infographicMode: "Infographic",
     mangaPanelMode: "Manga Panel",
     variantSelector: "Style Variant",
@@ -163,7 +163,7 @@ export const translations = {
     // Sidebar
     myPictures: "マイ ピクチャ",
     memeTemplates: "テンプレート",
-    nekomimiGen: "猫耳生成機",
+    nekomimiGen: "バイラルインフルエンサーモード",
     
     // Step 1
     step1Title: "ステップ 1: 画像を選択",
@@ -179,7 +179,7 @@ export const translations = {
     autoWritePrompt: "✨ プロンプト自動作成",
     thinkingDesc: "Gemini 3 Thinking で最適なプロンプトを作成します",
     modeSelector: "変換モード",
-    standardMode: "標準",
+    standardMode: "バイラルインフルエンサー",
     infographicMode: "インフォグラフィック",
     mangaPanelMode: "漫画パネル",
     variantSelector: "スタイルバリアント",

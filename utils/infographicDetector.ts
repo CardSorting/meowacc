@@ -173,7 +173,7 @@ export const analyzeForInfographic = (
     shouldUseInfographic,
     confidence,
     recommendedVariant,
-    reasons: reasons.length > 0 ? reasons : ['Standard mode recommended'],
+    reasons: reasons.length > 0 ? reasons : ['Viral Influencer mode recommended'],
   };
 };
 
