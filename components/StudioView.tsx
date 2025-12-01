@@ -47,43 +47,97 @@ export const StudioView: React.FC<StudioViewProps> = ({
 }) => {
   // Step wizard state
   const [currentStep, setCurrentStep] = useState<number>(1);
+  const [userNavigated, setUserNavigated] = useState<boolean>(false); // Track if user manually navigated
+  const [isTransitioning, setIsTransitioning] = useState<boolean>(false);
   const totalSteps = 3;
 
   // Step validation
-  const canProceedToStep2 = !!preview;
-  const canProceedToStep3 = !!preview && !!logContent && !analyzing;
+  const canProceedToStep2 = !!preview && !analyzing && !loading;
+  const canProceedToStep3 = !!preview && !!logContent && !analyzing && !loading;
+  const canGoBack = !analyzing && !loading; // Prevent navigation during operations
 
-  // Auto-advance to step 2 when image is uploaded
+  // Auto-advance to step 2 when image is uploaded (only if user hasn't manually navigated)
   useEffect(() => {
-    if (preview && currentStep === 1) {
-      setCurrentStep(2);
+    if (preview && currentStep === 1 && !userNavigated) {
+      const timer = setTimeout(() => {
+        setIsTransitioning(true);
+        setTimeout(() => {
+          setCurrentStep(2);
+          setIsTransitioning(false);
+        }, 200);
+      }, 800); // Delay to show completion state
+      return () => clearTimeout(timer);
     }
-  }, [preview, currentStep]);
+  }, [preview, currentStep, userNavigated]);
 
-  // Auto-advance to step 3 when analysis completes
+  // Auto-advance to step 3 when analysis completes (only if user hasn't manually navigated)
   useEffect(() => {
-    if (logContent && !analyzing && currentStep === 2) {
-      setCurrentStep(3);
+    if (logContent && !analyzing && currentStep === 2 && !userNavigated) {
+      const timer = setTimeout(() => {
+        setIsTransitioning(true);
+        setTimeout(() => {
+          setCurrentStep(3);
+          setIsTransitioning(false);
+        }, 200);
+      }, 1200); // Delay to let user see completion
+      return () => clearTimeout(timer);
     }
-  }, [logContent, analyzing, currentStep]);
+  }, [logContent, analyzing, currentStep, userNavigated]);
 
-  const handleNext = () => {
-    playClick();
-    if (currentStep < totalSteps) {
-      if (currentStep === 1 && canProceedToStep2) {
-        setCurrentStep(2);
-      } else if (currentStep === 2 && canProceedToStep3) {
-        setCurrentStep(3);
+  // Reset user navigated flag when operations complete
+  useEffect(() => {
+    if (!analyzing && !loading) {
+      // Allow auto-advance again after operations complete
+      if (currentStep === 1 && preview) {
+        setUserNavigated(false);
+      } else if (currentStep === 2 && logContent) {
+        setUserNavigated(false);
       }
     }
+  }, [analyzing, loading, currentStep, preview, logContent]);
+
+  const handleNext = () => {
+    if (!canProceedToStep2 && currentStep === 1) return;
+    if (!canProceedToStep3 && currentStep === 2) return;
+    if (analyzing || loading) return; // Prevent navigation during operations
+
+    playClick();
+    setUserNavigated(true); // Mark as user-initiated navigation
+    
+    setIsTransitioning(true);
+    setTimeout(() => {
+      if (currentStep < totalSteps) {
+        if (currentStep === 1 && canProceedToStep2) {
+          setCurrentStep(2);
+        } else if (currentStep === 2 && canProceedToStep3) {
+          setCurrentStep(3);
+        }
+      }
+      setIsTransitioning(false);
+    }, 200);
   };
 
   const handleBack = () => {
-    playClick();
-    if (currentStep > 1) {
-      setCurrentStep(currentStep - 1);
+    if (!canGoBack) {
+      // Show warning if trying to navigate during operation
+      playClick();
+      return;
     }
+
+    playClick();
+    setUserNavigated(true); // Mark as user-initiated navigation
+    
+    setIsTransitioning(true);
+    setTimeout(() => {
+      if (currentStep > 1) {
+        setCurrentStep(currentStep - 1);
+      }
+      setIsTransitioning(false);
+    }, 200);
   };
+
+  // Prevent navigation during critical operations
+  const isOperationInProgress = analyzing || loading;
 
   return (
     <div className="flex flex-col h-full bg-[#f0f0f0] overflow-hidden">
@@ -111,20 +165,86 @@ export const StudioView: React.FC<StudioViewProps> = ({
         <div className="flex-1 bg-white border border-gray-500 inset-shadow px-1 h-6 flex items-center overflow-hidden whitespace-nowrap">
           {t.addressPath}
         </div>
-        {/* Step Progress Indicator */}
-        <div className="flex items-center gap-2 px-2">
-          {[1, 2, 3].map((step) => (
-            <div
-              key={step}
-              className={`
-                w-2 h-2 rounded-full transition-all
-                ${currentStep >= step
-                  ? 'bg-blue-600'
-                  : 'bg-gray-300'}
-              `}
-              title={`Step ${step}`}
-            />
-          ))}
+        {/* Step Progress Indicator - Enhanced with Click Navigation */}
+        <div className="flex items-center gap-1.5 px-2">
+          {[1, 2, 3].map((step) => {
+            const isActive = currentStep === step;
+            const isComplete = currentStep > step;
+            const stepLabels = ['Upload', 'Analyze', 'Generate'];
+            const canNavigateToStep = 
+              (step === 1) || 
+              (step === 2 && preview) || 
+              (step === 3 && preview && logContent);
+            const isLocked = !canNavigateToStep && !isActive && !isComplete;
+            
+            return (
+              <div
+                key={step}
+                className="flex items-center gap-1"
+              >
+                <button
+                  onClick={() => {
+                    if (canNavigateToStep && !isOperationInProgress && step !== currentStep) {
+                      playClick();
+                      setUserNavigated(true);
+                      setIsTransitioning(true);
+                      setTimeout(() => {
+                        setCurrentStep(step);
+                        setIsTransitioning(false);
+                      }, 200);
+                    }
+                  }}
+                  disabled={isLocked || isOperationInProgress || step === currentStep}
+                  className={`
+                    flex items-center gap-1 transition-all
+                    ${canNavigateToStep && !isOperationInProgress && step !== currentStep
+                      ? 'cursor-pointer hover:opacity-80'
+                      : 'cursor-default'}
+                  `}
+                  title={
+                    isLocked 
+                      ? `Step ${step}: ${stepLabels[step - 1]} (Locked - Complete previous steps)`
+                      : isActive
+                      ? `Step ${step}: ${stepLabels[step - 1]} (Current)`
+                      : isComplete
+                      ? `Step ${step}: ${stepLabels[step - 1]} (Complete - Click to return)`
+                      : `Step ${step}: ${stepLabels[step - 1]} (Click to navigate)`
+                  }
+                >
+                  <div
+                    className={`
+                      w-3 h-3 rounded-full transition-all border-2 relative
+                      ${isActive
+                        ? 'bg-blue-600 border-blue-700 scale-110'
+                        : isComplete
+                        ? 'bg-green-600 border-green-700'
+                        : isLocked
+                        ? 'bg-gray-200 border-gray-300'
+                        : 'bg-gray-300 border-gray-400'}
+                      ${isActive && (analyzing || loading) ? 'animate-pulse' : ''}
+                    `}
+                  >
+                    {isComplete && (
+                      <span className="absolute inset-0 flex items-center justify-center text-[8px] text-white">
+                        ✓
+                      </span>
+                    )}
+                    {isLocked && (
+                      <span className="absolute inset-0 flex items-center justify-center text-[8px] text-gray-400">
+                        🔒
+                      </span>
+                    )}
+                  </div>
+                  {isActive && (
+                    <span className="text-[10px] font-pixel text-blue-700 font-bold hidden sm:inline">
+                      {stepLabels[step - 1]}
+                      {(step === 2 && analyzing) || (step === 3 && loading) ? '...' : ''}
+                    </span>
+                  )}
+                </button>
+              </div>
+            );
+          })}
         </div>
         <span className="text-green-600 cursor-pointer">{t.go}</span>
       </div>
@@ -212,7 +332,32 @@ export const StudioView: React.FC<StudioViewProps> = ({
 
         {/* Right Content Area - Step Wizard */}
         <div className="flex-1 bg-[#f0f0f0] p-4 md:p-6 overflow-y-auto flex flex-col gap-4 relative">
-          <div className="z-10 flex flex-col gap-4 h-full">
+          {/* Operation Blocker Overlay */}
+          {isOperationInProgress && (
+            <div className="absolute inset-0 bg-black/30 backdrop-blur-sm z-30 flex items-center justify-center pointer-events-auto">
+              <div className="bg-white border-2 border-gray-400 px-6 py-4 shadow-2xl max-w-sm mx-4">
+                <div className="flex items-center gap-3 mb-2">
+                  <span className="animate-spin text-2xl">⚙️</span>
+                  <div>
+                    <div className="font-pixel font-bold text-base text-gray-800">
+                      {analyzing ? 'Analyzing Image...' : loading ? 'Generating Image...' : 'Processing...'}
+                    </div>
+                    <div className="text-[10px] font-pixel text-gray-600 mt-0.5">
+                      {analyzing ? 'AI is analyzing your image' : loading ? 'Creating your transformed image' : 'Please wait'}
+                    </div>
+                  </div>
+                </div>
+                <div className="w-full h-2 bg-gray-200 border border-gray-300 overflow-hidden">
+                  <div className="h-full bg-gradient-to-r from-blue-500 to-blue-600 animate-pulse" style={{ width: '60%' }}></div>
+                </div>
+                <p className="text-[10px] font-pixel text-gray-500 mt-2 text-center">
+                  Navigation is disabled during this operation
+                </p>
+              </div>
+            </div>
+          )}
+
+          <div className={`z-10 flex flex-col gap-4 h-full transition-all duration-300 ${isTransitioning ? 'opacity-40 scale-[0.98]' : 'opacity-100 scale-100'}`}>
             {/* Step 1: Upload Image + System Properties */}
             {currentStep === 1 && (
               <>
@@ -235,15 +380,19 @@ export const StudioView: React.FC<StudioViewProps> = ({
                 <div className="flex justify-end gap-2 max-w-5xl mx-auto w-full">
                   <button
                     onClick={handleNext}
-                    disabled={!canProceedToStep2}
+                    disabled={!canProceedToStep2 || isOperationInProgress}
                     className={`
-                      px-4 py-2 border border-gray-400 font-pixel font-bold text-sm transition-all
-                      ${canProceedToStep2
-                        ? 'bg-blue-600 text-white border-blue-700 hover:bg-blue-700 active:bg-blue-800'
+                      px-6 py-2.5 border border-gray-400 font-pixel font-bold text-sm transition-all shadow-sm
+                      ${canProceedToStep2 && !isOperationInProgress
+                        ? 'bg-blue-600 text-white border-blue-700 hover:bg-blue-700 active:bg-blue-800 hover:shadow-md'
                         : 'bg-gray-300 text-gray-500 cursor-not-allowed'}
                     `}
                   >
-                    Next →
+                    {isOperationInProgress 
+                      ? 'Processing...' 
+                      : canProceedToStep2 
+                        ? 'Continue to Analysis →' 
+                        : 'Upload Image First'}
                   </button>
                 </div>
               </>
@@ -265,21 +414,33 @@ export const StudioView: React.FC<StudioViewProps> = ({
                 <div className="flex justify-between gap-2 max-w-5xl mx-auto w-full">
                   <button
                     onClick={handleBack}
-                    className="px-4 py-2 border border-gray-400 font-pixel font-bold text-sm bg-[#e0e0e0] text-gray-700 hover:bg-gray-300 active:bg-gray-400"
+                    disabled={!canGoBack}
+                    className={`
+                      px-6 py-2.5 border border-gray-400 font-pixel font-bold text-sm shadow-sm transition-all
+                      ${canGoBack
+                        ? 'bg-[#e0e0e0] text-gray-700 hover:bg-gray-300 active:bg-gray-400'
+                        : 'bg-gray-200 text-gray-400 cursor-not-allowed'}
+                    `}
                   >
-                    ← Back
+                    {analyzing ? '⏳ Analyzing...' : '← Back to Upload'}
                   </button>
                   <button
                     onClick={handleNext}
-                    disabled={!canProceedToStep3}
+                    disabled={!canProceedToStep3 || isOperationInProgress}
                     className={`
-                      px-4 py-2 border border-gray-400 font-pixel font-bold text-sm transition-all
-                      ${canProceedToStep3
-                        ? 'bg-blue-600 text-white border-blue-700 hover:bg-blue-700 active:bg-blue-800'
+                      px-6 py-2.5 border border-gray-400 font-pixel font-bold text-sm transition-all shadow-sm
+                      ${canProceedToStep3 && !isOperationInProgress
+                        ? 'bg-blue-600 text-white border-blue-700 hover:bg-blue-700 active:bg-blue-800 hover:shadow-md'
                         : 'bg-gray-300 text-gray-500 cursor-not-allowed'}
                     `}
                   >
-                    Next →
+                    {isOperationInProgress
+                      ? 'Processing...'
+                      : canProceedToStep3
+                        ? 'Continue to Generate →'
+                        : analyzing
+                          ? 'Analysis in Progress...'
+                          : 'Complete Analysis First'}
                   </button>
                 </div>
               </>
@@ -302,10 +463,24 @@ export const StudioView: React.FC<StudioViewProps> = ({
                 <div className="flex justify-between gap-2 max-w-5xl mx-auto w-full">
                   <button
                     onClick={handleBack}
-                    className="px-4 py-2 border border-gray-400 font-pixel font-bold text-sm bg-[#e0e0e0] text-gray-700 hover:bg-gray-300 active:bg-gray-400"
+                    disabled={!canGoBack}
+                    className={`
+                      px-6 py-2.5 border border-gray-400 font-pixel font-bold text-sm shadow-sm transition-all
+                      ${canGoBack
+                        ? 'bg-[#e0e0e0] text-gray-700 hover:bg-gray-300 active:bg-gray-400'
+                        : 'bg-gray-200 text-gray-400 cursor-not-allowed'}
+                    `}
                   >
-                    ← Back
+                    {loading ? '⏳ Generating...' : '← Back to Analysis'}
                   </button>
+                  {loading && (
+                    <div className="flex items-center gap-2 px-4 py-2.5 bg-blue-50 border border-blue-200">
+                      <span className="animate-spin text-sm">⚙️</span>
+                      <span className="text-xs font-pixel text-blue-800 font-bold">
+                        Generation in progress...
+                      </span>
+                    </div>
+                  )}
                 </div>
               </>
             )}
