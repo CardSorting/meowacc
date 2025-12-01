@@ -57,7 +57,7 @@ export function createMemeOutputSection(variantName?: string, isRandom?: boolean
     : '';
   
   const randomNote = isRandom
-    ? `\n• Randomly selected from 37 golden era meme formats`
+    ? `\n• Randomly selected from 87 golden era meme formats`
     : '';
   
   return `OUTPUT REQUIREMENTS:

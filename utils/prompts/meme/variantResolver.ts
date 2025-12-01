@@ -4,7 +4,7 @@
  */
 
 import { MemeVariant } from '../types';
-import { getRandomMemeVariant } from '../styles/memeTemplates';
+import { MemeTemplateFactory } from '../styles/templates/factory';
 
 /**
  * Resolves meme variant to a specific format
@@ -17,7 +17,7 @@ export class MemeVariantResolver {
    */
   static resolve(variant?: MemeVariant): MemeVariant {
     if (!variant || variant === MemeVariant.RANDOM) {
-      return getRandomMemeVariant();
+      return MemeTemplateFactory.getRandomVariant();
     }
     return variant;
   }

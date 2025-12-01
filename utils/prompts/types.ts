@@ -12,7 +12,7 @@ export type StyleVariant = InfographicVariant | 'meme';
 
 /**
  * Meme variant types - Golden Era meme formats
- * 37 total meme formats from the golden age of memes (2000s-2010s)
+ * 87 total meme formats from the golden age of memes (2000s-2010s)
  */
 export const MemeVariant = {
   // Original 12
@@ -55,6 +55,58 @@ export const MemeVariant = {
   LADY_CRYING: 'lady-crying',
   DISASTER_GIRL: 'disaster-girl',
   EVIL_KERMIT: 'evil-kermit',
+  
+  // Additional 50 golden era memes
+  RAGE_COMIC: 'rage-comic',
+  OKAY_GUY: 'okay-guy',
+  CHALLENGE_ACCEPTED: 'challenge-accepted',
+  NOT_SURE_IF: 'not-sure-if',
+  FRY_SQUINTING: 'fry-squinting',
+  ONE_DOES_NOT_SIMPLY: 'one-does-not-simply',
+  TEN_GUY: '10-guy',
+  SCUMBAG_STACY: 'scumbag-stacy',
+  GOOD_GIRL_GINA: 'good-girl-gina',
+  SUCCESSFUL_BLACK_MAN: 'successful-black-man',
+  FIRST_DAY_ON_INTERNET: 'first-day-on-internet',
+  MUSCLE_RAGE: 'muscle-rage',
+  DERP: 'derp',
+  DERPINA: 'derpina',
+  FUUUU: 'fuuuu',
+  YAO_MING: 'yao-ming',
+  CHUCK_NORRIS: 'chuck-norris',
+  EPIC_WIN: 'epic-win',
+  EPIC_FAIL: 'epic-fail',
+  LIKE_A_BOSS: 'like-a-boss',
+  COOL_STORY_BRO: 'cool-story-bro',
+  DEAL_WITH_IT: 'deal-with-it',
+  NOT_BAD: 'not-bad',
+  I_KNOW_THAT_FEEL_BRO: 'i-know-that-feel-bro',
+  SAD_KEANU: 'sad-keanu',
+  COURAGE_WOLF: 'courage-wolf',
+  ADVICE_DOG: 'advice-dog',
+  BUSINESS_CAT: 'business-cat',
+  LOL_CATS: 'lol-cats',
+  NYAN_CAT: 'nyan-cat',
+  DOGE: 'doge',
+  GRUMPY_CAT: 'grumpy-cat',
+  SUCCESSFUL_AFRICAN: 'successful-african',
+  UNHELPFUL_HIGH_SCHOOL_TEACHER: 'unhelpful-high-school-teacher',
+  OVERLY_MANLY_MAN: 'overly-manly-man',
+  SOCIALLY_AWESOME_PENGUIN: 'socially-awesome-penguin',
+  AWKWARD_MOMENT_SEAL: 'awkward-moment-seal',
+  BAD_JOKE_EEL: 'bad-joke-eel',
+  BRACE_YOURSELVES: 'brace-yourselves',
+  MATRIX_MORPHEUS: 'matrix-morpheus',
+  PICARD_FACEPALM: 'picard-facepalm',
+  SPARTA_LEONIDAS: 'sparta-leonidas',
+  DISAPPOINTED_BLACK_GUY: 'disappointed-black-guy',
+  EXCITED_MINIONS: 'excited-minions',
+  MOCKING_SPONGEBOB: 'mocking-spongebob',
+  DRAKE_NO: 'drake-no',
+  DRAKE_YES: 'drake-yes',
+  IS_THIS_A_PIGEON: 'is-this-a-pigeon',
+  SURPRISED_PIKACHU: 'surprised-pikachu',
+  DISTRACTED_BOYFRIEND_GIRL: 'distracted-boyfriend-girl',
   RANDOM: 'random', // Special variant for random selection
 } as const;
 
