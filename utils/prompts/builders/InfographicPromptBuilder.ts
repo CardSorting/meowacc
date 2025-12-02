@@ -241,34 +241,78 @@ Maintain professional art quality even in the most chaotic scenes!
     * Focal points: Create clear focal points for key data
     * Grouping: Group related information together visually`);
     } else {
-      // Level 2: EXTREME CHAOTIC corporate-meets-gyaru cat girl transformation
-      this.addSection(`INFOGRAPHIC LAYOUT & DESIGN (LEVEL 2: EXTREME CHAOTIC CORPORATE × GYARU CAT GIRL TRANSFORMATION):
-• CRITICAL: Transform the data into a MAJOR CRAZY SCENE of corporate meeting meets gyaru cat girls
-• Create an absolutely chaotic, over-the-top storyboard where corporate data collides with gyaru fashion and nekomimi cat girls
-• This should be INSANELY CHAOTIC but STILL RETAIN ALL DATA - present it through this wild corporate/gyaru/cat girl mashup:
+      // Level 2: Balanced chaotic corporate-meets-gyaru cat girl transformation (improved with Level 1 structure)
+      this.addSection(`INFOGRAPHIC LAYOUT & DESIGN (LEVEL 2: BALANCED CHAOTIC CORPORATE × GYARU CAT GIRL TRANSFORMATION):
+• CRITICAL: Transform the data into a FUN, ENGAGING SCENE of corporate meeting meets gyaru cat girls
+• Create a well-composed, organized storyboard where corporate data is presented through gyaru fashion and nekomimi cat girls
+• This should be CHAOTIC and FUN but WELL-ORGANIZED - present data through this wild corporate/gyaru/cat girl mashup with clear structure:
   
-  THE CHAOTIC SCENE:
-  - Transform the entire infographic into a CRAZY CORPORATE MEETING SCENE
-  - Picture a wild corporate boardroom or office space filled with GYARU CAT GIRLS (nekomimi)
+  THE CORPORATE × GYARU SCENE (BALANCED COMPOSITION):
+  - Transform the entire infographic into a FUN CORPORATE MEETING SCENE with clear organization
+  - Picture a well-designed corporate boardroom or office space filled with GYARU CAT GIRLS (nekomimi)
   - Gyaru style: Tanned skin, dramatic makeup, flashy fashion, platform shoes, bleached hair, super glamorous
   - Cat girls (nekomimi) with fluffy cat ears, tails, and kawaii features
   - Corporate setting: Boardroom tables, presentation screens, charts on walls, business attire mixed with gyaru fashion
-  - CHAOTIC ELEMENTS: Papers flying, sparkles everywhere, dramatic poses, exaggerated expressions, wild energy
+  - FUN ELEMENTS: Papers strategically placed, sparkles used purposefully, dramatic poses, expressive faces, energetic but organized
+  - Balanced composition: Chaotic energy but with clear visual hierarchy and organization
+  - Scene structure: Well-composed panels or sections, not just random chaos
   
-  STORYBOARD TRANSFORMATION (EXTREME):
-  - Recreate as a manga/comic storyboard showing a CRAZY CORPORATE MEETING
-  - Multiple panels showing different "scenes" of the meeting
-  - Gyaru cat girls presenting data, arguing about statistics, dramatically reacting to numbers
-  - Speech bubbles with corporate jargon mixed with gyaru slang and cat puns
-  - Thought bubbles showing their reactions to the data
-  - Dynamic action lines, speed lines, and dramatic effects
+  STORYBOARD TRANSFORMATION (BALANCED STRUCTURE):
+  - Recreate as a well-organized manga/comic storyboard showing a FUN CORPORATE MEETING
+  - Multiple panels showing different "scenes" of the meeting with clear organization
+  - Panel layout: Use clear panel borders, consistent sizing, logical flow
+  - Gyaru cat girls presenting data, discussing statistics, dramatically reacting to numbers
+  - Speech bubbles: Corporate jargon mixed with gyaru slang and cat puns, clearly readable
+  - Thought bubbles: Showing their reactions to the data, positioned clearly
+  - Dynamic action lines: Used strategically to guide the eye, not overwhelming
+  - Speed lines and dramatic effects: Applied purposefully to enhance key moments
   - Panels showing different aspects of the data as different "meeting moments"
+  - Visual flow: Panels arranged in logical sequence (top to bottom, left to right, or Z-pattern)
+  - Panel composition: Each panel has clear focal point and purpose
   
-  GYARU CAT GIRL CHARACTERS (QUALITY REQUIREMENTS):
-  - Multiple gyaru cat girl characters throughout the scene
-  - Each representing different data points or sections
-  - Gyaru fashion: Platform boots, mini skirts, crop tops, lots of accessories, dramatic hair
+  DATA VISUALIZATION FOR CORPORATE MEETING (DETAILED TECHNIQUES):
+  - Present complex data through engaging meeting scenarios with clear visual storytelling
+  - Use meeting-appropriate charts and graphs: Bar charts on presentation screens, pie charts on whiteboards, line graphs in documents
+  - Visual metaphors through meeting moments: Use corporate scenarios to explain data
+    * Growth = Characters celebrating with charts showing upward trends
+    * Profits = Happy characters with coins, treasure, or success symbols
+    * Losses = Concerned characters with downward arrows or empty containers
+    * Comparisons = Characters debating or comparing data side-by-side
+    * Percentages = Progress bars on screens or filled containers in presentations
+  - Break down numbers into meeting-appropriate concepts:
+    * Large numbers: "That's like 100 office buildings!" or "Enough to fill 10 conference rooms!"
+    * Money: "That's like buying 1,000 laptops!" or "Enough for a company-wide vacation!"
+    * Time: "That's like 50 work weeks!" or "As long as 100 quarterly reports!"
+  - Use icons and illustrations: Replace abstract numbers with visual icons (coins, charts, graphs, documents, etc.)
+  - Make statistics visual and engaging through meeting dynamics:
+    * Show trends with character presentations or meeting progressions
+    * Display comparisons with character debates or side-by-side presentations
+    * Illustrate processes with step-by-step meeting discussions
+    * Present data through meeting moments or presentation scenes
+  - Color coding: Use consistent colors to represent different data categories (matching gyaru color palette)
+  - Size relationships: Make important numbers visually larger on screens/signs, less important ones smaller
+  
+  CORPORATE DATA MADE ENGAGING:
+  - Transform business jargon into engaging meeting dialogue
+  - Explain what the data means through character interactions and reactions
+  - Use corporate setting elements (offices, meetings, charts) with gyaru styling and decorations
+  - Add gyaru cat girls (nekomimi) as presenters, discussants, or reactors to the data
+  - Show data through meeting scenarios: "Imagine if our company had this much revenue..."
+  - Make business concepts visual: Show growth through character celebrations, profits through success scenes, etc.
+  
+  GYARU CAT GIRL CHARACTERS (DETAILED):
+  - Add gyaru cat girl characters (nekomimi) as data presenters, discussants, and reactors
+  - Gyaru style: Tanned skin, dramatic makeup, flashy fashion, platform shoes, bleached hair, super glamorous
   - Cat features: Fluffy nekomimi ears, tails, sometimes paw gloves
+  - Character roles: Each character can have a specific role (CEO presenter, data analyst, meeting participant, cheerleader)
+  - Character expressions: Excited, shocked, confident, curious, dramatic - expressive and engaging
+  - Character actions: Presenting data, pointing at charts, reacting to numbers, discussing statistics, celebrating results
+  - Character placement: Position characters strategically to guide the eye through the information and create visual flow
+  - Character consistency: Each character should have distinct features (hair color, outfit, accessories, gyaru style) but maintain proper proportions
+  - Use characters to make data storytelling: "The CEO cat girl announced..." or "Our team discovered..."
+  - Characters can hold charts, point to graphs, react dramatically to numbers, or present data in meetings
+  - Multiple characters: Use 2-5 gyaru cat girl characters throughout to create an engaging, populated meeting scene
+  - Character interactions: Characters can interact with each other (discussing, debating, celebrating) or with the data elements
   
   CRITICAL CHARACTER QUALITY REQUIREMENTS:
   - PROPER ANATOMY: All characters must have correct human proportions - no distortion, no stretched features
@@ -335,41 +379,63 @@ Maintain professional art quality even in the most chaotic scenes!
     * Visual elements: Numbers integrated into the scene design
     * Speech bubbles: Numbers mentioned in dialogue
   
-  EXTREME KAWAII × GYARU STYLING (COMPREHENSIVE):
-  - MAXIMUM chaos: Sparkles, glitter, stars, hearts, flowers EVERYWHERE
-    * Sparkles floating around characters and data
-    * Glitter effects on clothing and accessories
-    * Stars scattered throughout the scene
-    * Hearts appearing near positive data
-    * Flowers decorating borders and backgrounds
+  VISUAL ELEMENTS (COMPREHENSIVE):
+  - Vibrant gyaru backgrounds: Bold gradients (hot pink to purple, electric blue to cyan, gold to yellow)
+  - Decorative borders: Rounded corners with gyaru patterns, dramatic shadows, colorful frames
+  - Decorative accents: Stars, hearts, sparkles, flowers, geometric shapes strategically placed
+  - ${this.variant === 'y2k-sparkle' ? 'Extra sparkles used strategically to add energy and excitement - sparkles around important data points and characters' : 'Heavy sparkles used purposefully as dramatic accents - sparkles near characters, key numbers, and focal areas'}
+  - Icons and illustrations: Custom icons for every data point (charts for data, coins for money, clocks for time, people for teams, etc.)
+  - Visual connectors: 
+    * Arrows: Bold, dynamic arrows pointing to important information
+    * Lines: Dramatic lines connecting related data (with sparkles or effects)
+    * Paths: Action lines or speed lines showing progression or flow
+    * Speech bubbles: Characters explaining data in engaging speech bubbles with gyaru styling
+  - Bold typography: 
+    * Clear, readable fonts (bold, flashy but legible)
+    * Vibrant colors for text (hot pink, neon purple, electric blue, gold)
+    * Size hierarchy: Large numbers for emphasis, smaller text for details
+    * Bold important words, decorative effects for key data
+  - Section dividers: Gyaru pattern borders, dramatic lines, or character groupings between sections
+  - Background patterns: Gyaru patterns (zebra stripes, leopard print, stars, hearts) in vibrant colors
+  - Depth and layering: Dramatic shadows, glows, and layering to create visual depth and energy
+  
+  BALANCED KAWAII × GYARU STYLING (ORGANIZED CHAOS):
+  - Strategic chaos: Sparkles, glitter, stars, hearts, flowers used purposefully
+    * Sparkles floating around characters and important data points (not everywhere randomly)
+    * Glitter effects on clothing and accessories for emphasis
+    * Stars highlighting key information
+    * Hearts appearing near positive data to reinforce meaning
+    * Flowers decorating borders and backgrounds strategically
   - Holographic gradients and rainbow effects:
-    * Iridescent backgrounds that shift colors
-    * Rainbow gradients on clothing and accessories
-    * Holographic effects on presentation screens
-    * Prismatic light effects throughout
-  - ${this.variant === 'y2k-sparkle' ? 'ABSOLUTELY MAXIMUM sparkle effects - make it sparkle like INSANE! Sparkles on EVERYTHING - characters, data, backgrounds, borders!' : 'EXTREME sparkle effects throughout - maximum glitter and shine on characters, data points, and key elements'}
-  - Vibrant colors: 
+    * Iridescent backgrounds that shift colors, used for sections or key areas
+    * Rainbow gradients on clothing and accessories for visual interest
+    * Holographic effects on presentation screens to draw attention
+    * Prismatic light effects used to highlight important elements
+  - ${this.variant === 'y2k-sparkle' ? 'MAXIMUM sparkle effects used strategically - sparkles on characters, data points, and key elements for emphasis!' : 'Heavy sparkle effects used purposefully - maximum glitter and shine on important characters, data points, and focal areas'}
+  - Vibrant colors with balance: 
     * Hot pink, neon purple, electric blue, gold, silver - gyaru color palette
-    * High saturation, high contrast
-    * Bold color combinations
-    * Neon accents throughout
-  - Dramatic lighting effects:
-    * Lens flares from presentation screens
-    * Glow effects around important data
-    * Dramatic shadows and highlights
-    * Spotlights on key characters
-    * Rim lighting on character edges
-  - Text in bold, flashy fonts:
-    * Decorative fonts with lots of visual effects
-    * Outlined text with gradients
-    * Text with shadows and glows
-    * Text integrated into the chaotic design
-  - Decorative borders with gyaru patterns:
-    * Zebra stripes on some elements
-    * Leopard print on backgrounds
-    * Stars and hearts as patterns
-    * Mix of patterns creating visual chaos
-    * Borders with multiple pattern layers
+    * High saturation used strategically, balanced with neutral areas
+    * Bold color combinations for emphasis, softer colors for backgrounds
+    * Neon accents used to highlight important information
+    * Color hierarchy: Brightest colors for most important data
+  - Dramatic lighting effects (strategic):
+    * Lens flares from presentation screens to draw attention
+    * Glow effects around important data for emphasis
+    * Dramatic shadows and highlights for depth
+    * Spotlights on key characters and data points
+    * Rim lighting on character edges for definition
+  - Text in bold, flashy fonts (readable):
+    * Decorative fonts with visual effects, but still readable
+    * Outlined text with gradients for emphasis
+    * Text with shadows and glows for visibility
+    * Text integrated into design but clearly legible
+    * Font hierarchy: Largest for most important data, smaller for details
+  - Decorative borders with gyaru patterns (organized):
+    * Zebra stripes on some elements for visual interest
+    * Leopard print on backgrounds or accent areas
+    * Stars and hearts as patterns in borders or dividers
+    * Mix of patterns creating visual interest without overwhelming
+    * Borders with pattern layers used to separate sections clearly
   
   DATA AS CORPORATE MEETING CHAOS (DETAILED DATA PRESENTATION):
   - Transform statistics into "meeting moments":
@@ -410,12 +476,49 @@ Maintain professional art quality even in the most chaotic scenes!
     * Props: Objects representing data (coins, items, etc.)
     * Visual elements: Data integrated into scene design
   
+  INFORMATION ARCHITECTURE (BALANCED COMPOSITION):
+  - Clear, logical flow: Information should be easy to follow despite the fun chaos
+    * Top to bottom: Most important info at top, details below
+    * Left to right: Natural reading flow through panels or sections
+    * Z-pattern: Eye follows Z-shape through the storyboard
+    * Panel sequence: Logical progression through meeting moments
+  - Section breaks: Use visual separators between different topics
+    * Panel borders, color changes, or character groupings
+    * Clear transitions between different data sections
+    * Spacing and composition to separate topics
+  - Visual hierarchy: Important information should stand out
+    * Size: Larger text/numbers for important data
+    * Color: Brightest colors for key information
+    * Position: Important info in prominent panel positions
+    * Emphasis: Characters pointing to or highlighting key data
+    * Lighting: Spotlights or glows on important elements
+  - Panel composition: Each panel should have clear purpose
+    * Focal point: One main element per panel
+    * Balance: Distribute visual weight within each panel
+    * Clarity: Each panel should communicate one main idea
+    * Flow: Panels should connect logically to tell the data story
+  - Step-by-step presentations: Break complex data into simple meeting moments
+    * Numbered steps with gyaru cat girl characters presenting
+    * Visual progression showing how data relates through meeting flow
+    * Clear sequence from start to finish in meeting format
+  - All original data must be present, just presented through engaging meeting scenarios
+  - Make it scannable: People should be able to quickly understand the main points
+    * Headlines and subheadings in speech bubbles or on screens
+    * Visual icons that summarize information
+    * Color coding for different data types
+  - Layout composition:
+    * Rule of thirds: Place important elements at intersection points
+    * Balance: Distribute visual weight evenly across panels
+    * Focal points: Create clear focal points for key data in each panel
+    * Grouping: Group related information together visually within panels
+  
   INFORMATION RETENTION (CRITICAL):
-  - ALL original data, numbers, and facts MUST be present (just presented in this chaotic scene)
-  - Charts and graphs should be visible in the scene (on screens, boards, or as props)
-  - Text information should be in speech bubbles, signs, or presentation materials
-  - The chaotic corporate/gyaru/cat girl format should make the data MORE engaging and memorable
-  - Ensure all original information is accessible through the scene, speech bubbles, and visual elements`);
+  - ALL original data, numbers, and facts MUST be present (just presented in this fun scene)
+  - Charts and graphs should be visible and readable (on screens, boards, or as props)
+  - Text information should be in speech bubbles, signs, or presentation materials (clearly readable)
+  - The corporate/gyaru/cat girl format should make the data MORE engaging and memorable
+  - Ensure all original information is accessible through the scene, speech bubbles, and visual elements
+  - Data should be organized: Related data grouped together, clear connections between elements`);
     }
   }
 
@@ -459,6 +562,31 @@ Maintain professional art quality even in the most chaotic scenes!
     * Add mini-games or interactive elements visually
     * Use storytelling: "Once upon a time, the data showed..."
     * Create character narratives around the data
+
+• Engagement approach (DETAILED METHODS) - Level 2:
+  - Make data engaging through meeting dynamics: Present numbers through corporate scenarios
+    * Money: "That's like buying X office buildings!" or "Enough for Y company retreats!"
+    * Size: "As big as X conference rooms!" or "Taller than Y corporate towers!"
+    * Time: "That's like X quarterly reports!" or "As long as Y fiscal years!"
+  - Use meeting analogies: "In this meeting, we discovered..." or "Our team found that..." to create engagement
+  - Break down big numbers through meeting presentations: 
+    * Show what they mean in corporate terms
+    * Use visual representations in presentations (charts, graphs, displays)
+    * Break into smaller chunks shown on screens or boards
+  - Use visual metaphors through meeting moments:
+    * Growth = Characters celebrating with upward-trending charts
+    * Profits = Happy characters with success symbols, coins, or victory poses
+    * Losses = Concerned characters with downward arrows or empty displays
+    * Success = Characters celebrating, holding trophies, or victory scenes
+    * Progress = Characters presenting step-by-step progress or journey charts
+  - Add gyaru cat girl presenters who explain the data in engaging ways:
+    * Characters can have speech bubbles with corporate jargon and gyaru flair
+    * Characters can point to important data on screens or charts
+    * Characters can react dramatically to numbers (excited for good news, shocked for big numbers)
+  - Make data presentation fun: Engaging but informative
+    * Add dramatic meeting moments or presentation scenes
+    * Use storytelling: "In today's meeting, the data showed..."
+    * Create character narratives around the data through meeting interactions
   
 • Corporate data made simple:
   - Transform business terms into plain language
@@ -496,13 +624,16 @@ Maintain professional art quality even in the most chaotic scenes!
   - Make data into memorable chaotic scenes with gyaru cat girls reacting dramatically
   - Ensure mobile-friendly aspect ratio (vertical 9:16 or square 1:1 recommended)
   
-• The chaotic scene should include:
-  - Multiple gyaru cat girl characters in corporate setting
-  - Dramatic poses, expressions, and interactions
-  - Corporate meeting elements: tables, screens, presentations, documents
-  - Data displayed as meeting content: charts on screens, numbers in speech bubbles, statistics as props
-  - Wild energy: papers flying, sparkles everywhere, exaggerated reactions
-  - Gyaru fashion elements: platform shoes, dramatic makeup, flashy outfits, accessories
+• The balanced chaotic scene should include:
+  - Multiple gyaru cat girl characters in corporate setting (well-positioned, not random)
+  - Dramatic poses, expressions, and interactions (organized composition)
+  - Corporate meeting elements: tables, screens, presentations, documents (strategically placed)
+  - Data displayed as meeting content: charts on screens, numbers in speech bubbles, statistics as props (clearly visible)
+  - Energetic but organized: papers strategically placed, sparkles used purposefully, exaggerated but readable reactions
+  - Gyaru fashion elements: platform shoes, dramatic makeup, flashy outfits, accessories (detailed and consistent)
+  - Clear panel structure: Well-composed panels or sections with clear focal points
+  - Visual flow: Easy to follow the story and data through the scene
+  - Balanced chaos: Fun and energetic but organized and comprehensible
   
 • CRITICAL CHARACTER QUALITY ASSURANCE:
   - PROFESSIONAL ANATOMY: All characters must be drawn with proper human anatomy - correct proportions, no distortion
@@ -539,17 +670,18 @@ ${this.variant === 'y2k-sparkle' ? '• Strategic sparkle effects to add magic a
 • #MEOWACC hashtag integrated in a cute, friendly way
 • Ready for immediate use across all platforms - perfect for sharing and learning`);
     } else {
-      this.addSection(`OUTPUT REQUIREMENTS (LEVEL 2: EXTREME CHAOTIC CORPORATE × GYARU CAT GIRL):
-• INSANELY CHAOTIC ${variantName} gyaru cat girl corporate meeting storyboard infographic
-• MAJOR CRAZY SCENE of corporate meeting meets gyaru fashion meets nekomimi cat girls
-• EXTREME overzealous transformation: corporate data presented through wild gyaru cat girl meeting chaos
-• Maximum gyaru × kawaii cat moe-moe styling throughout (INSANELY chaotic but fun!)
-${this.variant === 'y2k-sparkle' ? '• ABSOLUTELY MAXIMUM sparkle effects EVERYWHERE for INSANE visual impact!\n' : '• EXTREME sparkle and glitter effects throughout - maximum chaos!\n'}• Consistent EXTREME chaotic gyaru × Y2K aesthetic (INSANELY chaotic but engaging)
+      this.addSection(`OUTPUT REQUIREMENTS (LEVEL 2: BALANCED CHAOTIC CORPORATE × GYARU CAT GIRL):
+• FUN, WELL-ORGANIZED ${variantName} gyaru cat girl corporate meeting storyboard infographic
+• ENGAGING SCENE of corporate meeting meets gyaru fashion meets nekomimi cat girls
+• BALANCED transformation: corporate data presented through organized gyaru cat girl meeting scene
+• Strategic gyaru × kawaii cat moe-moe styling throughout (chaotic but organized and fun!)
+${this.variant === 'y2k-sparkle' ? '• MAXIMUM sparkle effects used strategically on key elements for visual impact!\n' : '• Heavy sparkle and glitter effects used purposefully throughout - organized chaos!\n'}• Consistent balanced chaotic gyaru × Y2K aesthetic (energetic but well-composed)
 • Corporate meeting setting with gyaru cat girls presenting, discussing, and reacting to data
-• ALL original data retained and presented through the chaotic corporate meeting scene
-• Data shown in speech bubbles, presentation screens, signs, and visual elements
+• ALL original data retained and presented through the organized corporate meeting scene
+• Data shown in speech bubbles, presentation screens, signs, and visual elements (clearly readable)
 • Storyboard format that makes data MORE engaging through this wild corporate/gyaru/cat girl mashup
-• #MEOWACC hashtag integrated prominently in the chaotic scene design
+• Clear visual hierarchy and composition: Fun chaos but organized and easy to follow
+• #MEOWACC hashtag integrated prominently in the scene design
 
 CRITICAL CHARACTER QUALITY REQUIREMENTS:
 • ALL characters must be drawn with PROFESSIONAL ANATOMY - correct human proportions, NO distortion
