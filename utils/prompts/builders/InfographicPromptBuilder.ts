@@ -38,7 +38,7 @@ export class InfographicPromptBuilder extends BasePromptBuilder {
       : '';
     
     const levelNote = this.intensity === 1
-      ? '\n\n📚 LEVEL 1: Transform into a CHILDREN\'S EDUCATIONAL POSTER - Pastel colors, chibi characters, kawaii vibes. Make corporate data easy to understand for average people with friendly, approachable visuals!'
+      ? '\n\n📚 LEVEL 1: Transform into a CHILDREN\'S SCHOOLROOM EDUCATIONAL POSTER - Pastel colors, chibi characters, kawaii vibes. Make corporate data easy to understand for average people with friendly, approachable visuals!\n\n🎓 CLASSROOM POSTER FORMAT REQUIRED: Must include Learning Objectives, Vocabulary Section, Main Content with Visual Aids, Examples, and Summary/Review sections - exactly like educational posters found in elementary school classrooms!'
       : '';
     
     this.addSection(`Transform this image into a professional, world-class ${variantName} anime cat girl infographic with Y2K aesthetic optimized for maximum engagement and visual appeal.${levelNote}${qualityNote}
@@ -136,12 +136,19 @@ Maintain professional art quality even in the most chaotic scenes!
   private addLayoutSection(): void {
     if (this.intensity === 1) {
       // Level 1: Children's Educational Poster - Easy to understand, corporate meets data
-      this.addSection(`INFOGRAPHIC LAYOUT & DESIGN (LEVEL 1: CHILDREN'S SCHOOLROOM EDUCATIONAL POSTER):
+      this.addSection(`  INFOGRAPHIC LAYOUT & DESIGN (LEVEL 1: CHILDREN'S SCHOOLROOM EDUCATIONAL POSTER):
 • CRITICAL: Transform this into a CHILDREN'S SCHOOLROOM EDUCATIONAL POSTER that makes data easy to understand for average people
 • Create a friendly, educational infographic that explains corporate/business data like a poster you'd hang on a classroom wall
 • Style: Pastel colors, chibi characters, kawaii vibes - exactly like educational posters found in elementary school classrooms
 • Educational poster format: Large, clear, colorful, with learning-focused design elements
 • Corporate meets data theme: Business information presented in a way that makes sense for everyday people, like teaching kids about the world
+• MUST INCLUDE traditional classroom poster elements:
+  - Learning Objectives section: "What You'll Learn Today" or "Learning Goals" at the top
+  - Vocabulary/Key Terms section: Important words defined in simple language
+  - Main Content sections: Organized, numbered, with clear headings
+  - Visual Examples: Every concept illustrated with characters or icons
+  - Review/Summary section: "Remember These Key Points" or "What We Learned" at the bottom
+  - Quiz/Check Your Understanding: Optional questions or "Can you find?" activities
   
   CHILDREN'S SCHOOLROOM EDUCATIONAL POSTER AESTHETIC:
   - Pastel color palette: Soft pink, baby blue, lavender, mint green, peach, butter yellow (like classroom posters)
@@ -166,10 +173,13 @@ Maintain professional art quality even in the most chaotic scenes!
   - Simplify complex data into easy-to-understand visuals with clear labels (like educational charts)
   - Use simple charts and graphs: Bar charts with cute icons, pie charts with faces, line graphs with characters
   - Educational chart style:
-    * Large, clear labels on all charts
-    * Color-coded sections with legends
-    * Simple, bold numbers that are easy to read
-    * Visual aids that help understanding
+    * Large, clear labels on all charts (with friendly fonts)
+    * Color-coded sections with legends (with simple explanations)
+    * Simple, bold numbers that are easy to read (with context)
+    * Visual aids that help understanding (arrows, labels, examples)
+    * Chart titles that explain what the chart shows (like "This chart shows...")
+    * Units clearly labeled (dollars, people, time, etc.)
+    * Comparison helpers (like "This is bigger than..." or "This equals...")
   - Visual metaphors: Use familiar objects to explain data (like teaching aids)
     * Growth = Growing plants or trees (with labels like "Growing Up!")
     * Profits = Piles of coins or happy characters (with labels like "Success!")
@@ -272,11 +282,16 @@ Maintain professional art quality even in the most chaotic scenes!
     * Character borders between sections
     * Color-coded sections for different topics
   - Background patterns: Subtle polka dots, stripes, or geometric patterns in pastel colors (like educational materials)
-  - Educational callout boxes:
-    * "Fun Fact!" boxes with interesting information
-    * "Remember!" boxes with key points
-    * "Key Term" boxes with definitions
-    * "Example" boxes with visual examples
+  - Educational callout boxes (CLASSROOM POSTER STYLE):
+    * "Fun Fact!" boxes with interesting information and cute icons
+    * "Remember!" boxes with key points and visual reminders
+    * "Key Term" boxes with simple definitions and illustrations
+    * "Example" boxes with visual examples and character demonstrations
+    * "Did You Know?" boxes with fascinating information
+    * "Important!" boxes highlighting critical information
+    * "Let's Practice!" boxes with interactive learning elements
+    * "Quick Check!" boxes with simple questions or activities
+    * All callout boxes should have pastel borders, rounded corners, and friendly fonts
   - Depth and layering: Soft shadows and layering to create visual depth without overwhelming (like layered learning materials)
   
   INFORMATION ARCHITECTURE (EDUCATIONAL POSTER COMPOSITION):
@@ -284,11 +299,20 @@ Maintain professional art quality even in the most chaotic scenes!
     * Top to bottom: Most important info at top (like poster title), details below
     * Left to right: Natural reading flow for Western audiences (like reading a book)
     * Z-pattern: Eye follows Z-shape through the poster (like scanning educational content)
-  - Educational structure:
+  - Educational structure (CLASSROOM POSTER FORMAT):
     * Title section: Large, clear title at the top (like "Understanding Business Data" or "Let's Learn About...")
-    * Introduction: Brief overview or "What you'll learn" section
-    * Main content: Organized sections with clear headings
-    * Summary: Key points or "Remember" section at the bottom
+    * Learning Objectives: "What You'll Learn Today" or "Learning Goals" box with 3-5 clear learning objectives
+    * Introduction: Brief overview explaining why this topic matters (like "Why is this important?")
+    * Vocabulary/Key Terms: "Important Words to Know" section with simple definitions and illustrations
+    * Main content: Organized sections with clear headings and subheadings (like textbook chapters)
+      - Each section should have a clear heading
+      - Numbered steps or bullet points for easy following
+      - Visual examples for every concept
+      - Chibi character guides explaining each section
+    * Visual Learning Aids: Charts, graphs, illustrations, and diagrams throughout
+    * Examples and Practice: "Let's See an Example" or "Try This" sections with visual demonstrations
+    * Review/Summary: "Remember These Key Points" or "What We Learned" section at the bottom with main takeaways
+    * Optional Quiz/Check: "Can you find?" or "Quick Check" questions to reinforce learning
   - Section breaks: Use visual separators between different topics (like textbook chapters)
     * Cloud shapes with section titles
     * Wavy lines with educational icons
@@ -612,8 +636,8 @@ Maintain professional art quality even in the most chaotic scenes!
 
   private addContentSection(): void {
     if (this.intensity === 1) {
-      this.addSection(`CONTENT OPTIMIZATION (LEVEL 1: CHILDREN'S EDUCATIONAL POSTER):
-• Content structure:
+      this.addSection(`  CONTENT OPTIMIZATION (LEVEL 1: CHILDREN'S EDUCATIONAL POSTER):
+• Content structure (CLASSROOM POSTER FORMAT):
   - Transform all content into easy-to-understand language for average people
   - Explain complex concepts in simple terms (like explaining to a child or friend)
   - Use visual storytelling: Show data through scenes, characters, and illustrations
@@ -621,30 +645,91 @@ Maintain professional art quality even in the most chaotic scenes!
   - Include bilingual text (English and Japanese) if space allows
   - Use friendly, approachable language - no intimidating jargon
   
-• Educational approach (DETAILED METHODS):
+• MANDATORY CLASSROOM POSTER SECTIONS:
+  - Learning Objectives Box: "What You'll Learn Today" with 3-5 clear, simple learning goals
+    * Format: "You will learn about..." or "By the end, you'll understand..."
+    * Each objective should be specific and achievable
+    * Use simple language children can understand
+  - Vocabulary/Key Terms Section: "Important Words to Know" with definitions
+    * Define all technical terms in simple language
+    * Include visual examples or illustrations for each term
+    * Use chibi characters demonstrating or explaining each term
+    * Format: "Word: Simple definition with example"
+  - Main Content Sections: Organized information with clear structure
+    * Numbered sections or steps where appropriate
+    * Clear headings and subheadings
+    * Visual examples for every concept
+    * Character guides explaining each section
+  - Visual Learning Aids: Charts, graphs, diagrams throughout
+    * Every chart should have a title explaining what it shows
+    * Labels and legends that are easy to understand
+    * Color coding with explanations
+  - Examples Section: "Let's See an Example" boxes
+    * Real-world examples that relate to everyday life
+    * Visual demonstrations with characters
+    * Step-by-step examples showing how concepts work
+  - Summary/Review Section: "Remember These Key Points" at the bottom
+    * 3-5 main takeaways in simple language
+    * Visual reminders (icons, characters, symbols)
+    * Reinforcement of the most important information
+  - Optional Check Your Understanding: "Can You Find?" or "Quick Quiz" elements
+    * Simple questions that reinforce learning
+    * Visual "find the answer" activities
+    * Fun interactive elements that test comprehension
+  
+• Educational approach (DETAILED METHODS - CLASSROOM POSTER STYLE):
+  - Learning Objectives First: Always start with clear learning goals
+    * "What You'll Learn Today:" followed by 3-5 simple objectives
+    * Format: "You will understand..." or "You will learn about..."
+    * Each objective should be specific, measurable, and achievable
+    * Use simple language: "You'll learn why this matters" not "You'll comprehend the significance"
+  - Vocabulary Building: Define key terms before using them
+    * "Important Words to Know" section with simple definitions
+    * Visual examples for each term (characters demonstrating concepts)
+    * Use the word in context: "Revenue (money a company makes)"
+    * Repeat key terms consistently throughout the poster
   - Make data relatable: Compare numbers to everyday things people know
     * Money: "This is like buying X pizzas" or "Enough for Y movie tickets"
     * Size: "As big as X football fields" or "Taller than Y buildings"
     * Time: "That's like X seasons of your favorite show" or "As long as Y school years"
-  - Use analogies: "This is like..." or "Imagine if..." to create mental connections
-  - Break down big numbers: 
+    * Always include visual comparisons with characters or illustrations
+  - Use analogies and metaphors: "This is like..." or "Imagine if..." to create mental connections
+    * Growth = Growing plants, trees, or flowers (with labels "See how it grows!")
+    * Profits = Happy characters with coins, treasure chests, or gifts (with labels "Success!")
+    * Losses = Sad characters, empty containers, or wilting plants (with labels "Needs Improvement")
+    * Success = Characters celebrating, trophies, or victory poses (with labels "We Did It!")
+    * Progress = Characters climbing stairs, walking paths, or completing journeys (with labels "Keep Going!")
+  - Break down big numbers into understandable chunks: 
     * Show what they mean in practical terms
-    * Use visual representations (1000 dots = 1000 items)
-    * Break into smaller chunks ("That's 10 groups of 100!")
-  - Use visual metaphors:
-    * Growth = Growing plants, trees, or flowers
-    * Profits = Happy characters with coins, treasure chests, or gifts
-    * Losses = Sad characters, empty containers, or wilting plants
-    * Success = Characters celebrating, trophies, or victory poses
-    * Progress = Characters climbing stairs, walking paths, or completing journeys
+    * Use visual representations (1000 dots = 1000 items with label "Count them!")
+    * Break into smaller chunks ("That's 10 groups of 100!" with visual grouping)
+    * Show comparisons: "This number is bigger than..." with side-by-side visuals
+  - Step-by-step explanations: Break complex concepts into simple steps
+    * Numbered steps: "Step 1: First...", "Step 2: Then...", "Step 3: Finally..."
+    * Visual progression showing how each step connects
+    * Character guides leading through each step
+    * Summary after steps: "Now you understand how it works!"
   - Add chibi cat girl guides who explain the data in friendly ways:
-    * Characters can have speech bubbles explaining concepts
-    * Characters can point to important data
+    * Characters can have speech bubbles explaining concepts ("Let me explain...")
+    * Characters can point to important data with labels ("Look here!")
     * Characters can react to numbers (happy for good news, curious for interesting data)
-  - Make learning fun: Educational but entertaining
-    * Add mini-games or interactive elements visually
-    * Use storytelling: "Once upon a time, the data showed..."
-    * Create character narratives around the data
+    * Teacher character: "Hi! I'm here to help you learn!"
+    * Student character: "Wow, that's interesting!" or "I understand now!"
+  - Visual learning throughout: Every concept should have a visual component
+    * Charts with character guides explaining them
+    * Diagrams with labeled parts
+    * Illustrations showing concepts in action
+    * Icons representing key ideas
+  - Make learning fun and memorable: Educational but entertaining
+    * Use storytelling: "Once upon a time, the data showed..." with visual story progression
+    * Create character narratives around the data (characters going on a learning journey)
+    * Add fun facts: "Did you know?" boxes with interesting information
+    * Include celebrations: "Great job learning!" moments throughout
+  - Check for understanding: Reinforce learning with review elements
+    * "Remember:" boxes highlighting key points
+    * "Can you find?" activities: "Can you find the biggest number?"
+    * Quick checks: "What did we learn?" questions with visual answers
+    * Summary section: "What We Learned Today" with main takeaways
 
 • Engagement approach (DETAILED METHODS) - Level 2:
   - Make data engaging through meeting dynamics: Present numbers through corporate scenarios
@@ -691,12 +776,21 @@ Maintain professional art quality even in the most chaotic scenes!
   - Error-free text and proper grammar (like educational content)
   - All original information remains fully accessible, just explained better (like simplified learning materials)
   - Professional art quality with proper character anatomy (chibi style but well-drawn, like children's book illustrations)
-  - Educational poster format:
-    * Large, clear title at the top
-    * Organized sections with clear headings
-    * Visual aids for every concept
-    * Summary or key points section
-    * Suitable for classroom display or learning`);
+  - Educational poster format (MUST include all elements):
+    * Large, clear title at the top with friendly, inviting design
+    * Learning Objectives section clearly visible at the beginning
+    * Vocabulary/Key Terms section with simple definitions
+    * Organized sections with clear headings and subheadings
+    * Visual aids for every concept (charts, graphs, illustrations, diagrams)
+    * Examples section with real-world applications
+    * Summary or "Remember" section at the bottom with key takeaways
+    * Educational callout boxes throughout ("Fun Fact!", "Did You Know?", etc.)
+    * Character guides present in every section explaining concepts
+    * Suitable for classroom display, learning, and educational sharing
+  - Text readability: All text must be clear and readable from classroom viewing distance
+  - Color accessibility: Pastel colors that are easy on the eyes and visually appealing
+  - Information hierarchy: Most important information stands out clearly
+  - Learning flow: Information should flow logically from learning objectives through content to summary`);
     } else {
       this.addSection(`CONTENT OPTIMIZATION (LEVEL 2: EXTREME CHAOTIC CORPORATE × GYARU CAT GIRL):
 • Content structure:
@@ -746,7 +840,7 @@ Maintain professional art quality even in the most chaotic scenes!
   private addOutputSection(): void {
     const variantName = this.getVariantName();
     if (this.intensity === 1) {
-      this.addSection(`OUTPUT REQUIREMENTS (LEVEL 1: CHILDREN'S SCHOOLROOM EDUCATIONAL POSTER):
+      this.addSection(`  OUTPUT REQUIREMENTS (LEVEL 1: CHILDREN'S SCHOOLROOM EDUCATIONAL POSTER):
 • Friendly, educational ${variantName} poster that makes data easy to understand - like a classroom poster
 • Children's schoolroom educational poster style: Pastel colors, chibi characters, kawaii vibes
 • Educational poster format: Large title, organized sections, clear headings, visual aids, summary sections
@@ -755,18 +849,42 @@ Maintain professional art quality even in the most chaotic scenes!
 ${this.variant === 'y2k-sparkle' ? '• Strategic sparkle effects to add magic and wonder to learning moments\n' : ''}• Consistent pastel, chibi, kawaii aesthetic throughout (like children's educational materials)
 • All original data and information fully accessible, just explained in simpler, more visual ways
 • Easy to understand for average people - no intimidating jargon, just clear explanations
-• Educational elements:
-  - Large, clear title at the top (like "Understanding..." or "Let's Learn About...")
-  - Organized sections with clear headings
-  - Visual aids for every concept
-  - "Fun Fact!" and "Did You Know?" callout boxes
-  - Key terms highlighted
-  - Summary or "Remember" section
-• Chibi cat girl characters (nekomimi) as friendly teachers and guides explaining the data
+
+• MANDATORY CLASSROOM POSTER STRUCTURE (must include all sections):
+  - Title Section: Large, clear title at the top (like "Understanding..." or "Let's Learn About...")
+  - Learning Objectives Box: "What You'll Learn Today" with 3-5 clear, simple learning goals
+  - Vocabulary/Key Terms Section: "Important Words to Know" with simple definitions and illustrations
+  - Main Content Sections: Organized sections with clear headings and subheadings
+    * Numbered steps or bullet points where appropriate
+    * Visual examples for every concept
+    * Character guides explaining each section
+  - Visual Learning Aids: Charts, graphs, diagrams, and illustrations throughout
+    * Every chart with title and explanation
+    * Labels and legends that are easy to understand
+    * Color coding with clear explanations
+  - Examples Section: "Let's See an Example" boxes with real-world examples
+  - Summary/Review Section: "Remember These Key Points" at the bottom with main takeaways
+  - Optional Check: "Can You Find?" or "Quick Quiz" elements to reinforce learning
+
+• Educational elements (must be present):
+  - "Fun Fact!" and "Did You Know?" callout boxes scattered throughout
+  - Key terms highlighted in boxes or with special formatting
+  - Visual metaphors and analogies explained clearly
+  - Character speech bubbles with educational explanations
+  - Step-by-step guides for complex concepts
+  - Comparison visuals showing "this vs that"
+  
+• Chibi cat girl characters (nekomimi) as friendly teachers and guides:
+  - Teacher character: Explains concepts and guides learning
+  - Student character: Asks questions and learns alongside viewer
+  - Guide character: Points to important information
+  - Characters must be present throughout, not just decorative
+
 • Visual storytelling: Data shown through scenes, characters, and illustrations (like picture books)
-• Educational framing: Questions, examples, analogies, and learning-focused explanations
-• #MEOWACC hashtag integrated in a cute, friendly way
-• Ready for immediate use across all platforms - perfect for sharing, learning, and classroom display`);
+• Educational framing: Questions, examples, analogies, and learning-focused explanations throughout
+• #MEOWACC hashtag integrated in a cute, friendly way (subtle, not distracting from learning)
+• Ready for immediate use across all platforms - perfect for sharing, learning, and classroom display
+• Should look like it belongs on an elementary school classroom wall - professional, clear, educational, and inviting`);
     } else {
       this.addSection(`OUTPUT REQUIREMENTS (LEVEL 2: BALANCED CHAOTIC CORPORATE × GYARU CAT GIRL):
 • FUN, WELL-ORGANIZED ${variantName} gyaru cat girl corporate meeting storyboard infographic
