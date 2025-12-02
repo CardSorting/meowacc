@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { transformImage, analyzeImageStream } from '../services/gemini';
+import { useState, useRef } from 'react';
 import { playMagic, playProcess, playError } from '../services/audio';
 import { uploadToArchive } from '../services/archive';
 import { extractPromptFromResponse } from '../utils/promptExtractor';
@@ -9,6 +8,8 @@ import { ModeType, InfographicVariant, InfographicIntensity } from '../component
 import { analyzeLayout } from '../utils/layoutAnalyzer';
 import { MangaPanelConfig } from '../components/MangaPanelConfig';
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://api.meowacc.com';
+
 export const useImageGeneration = () => {
   const [generatedImage, setGeneratedImage] = useState<string | null>(null);
   const [prompt, setPrompt] = useState<string>('');
@@ -17,27 +18,118 @@ export const useImageGeneration = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const [analyzing, setAnalyzing] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  const [queuePosition, setQueuePosition] = useState<number | null>(null);
+  const abortControllerRef = useRef<AbortController | null>(null);
+
+  // Poll job status
+  const pollJobStatus = async (
+    jobId: string,
+    onUpdate?: (status: any) => void
+  ): Promise<any> => {
+    const pollInterval = 2000; // 2 seconds
+    const maxAttempts = 300; // 10 minutes max
+
+    for (let i = 0; i < maxAttempts; i++) {
+      // Check if cancelled
+      if (abortControllerRef.current?.signal.aborted) {
+        throw new Error('Job cancelled');
+      }
+
+      try {
+        const response = await fetch(`${API_BASE_URL}/v1/ai/jobs/${jobId}`);
+        if (!response.ok) {
+          throw new Error(`Failed to get job status: ${response.statusText}`);
+        }
+
+        const status = await response.json();
+
+        if (onUpdate) {
+          onUpdate(status);
+        }
+
+        if (status.status === 'completed') {
+          return status;
+        } else if (status.status === 'failed') {
+          throw new Error(status.error || 'Job failed');
+        } else if (status.status === 'cancelled') {
+          throw new Error('Job cancelled');
+        }
+
+        // Wait before next poll
+        await new Promise((resolve) => setTimeout(resolve, pollInterval));
+      } catch (err) {
+        if (err instanceof Error && err.message === 'Job cancelled') {
+          throw err;
+        }
+        // Retry on network errors
+        await new Promise((resolve) => setTimeout(resolve, pollInterval));
+      }
+    }
+
+    throw new Error('Job timeout');
+  };
 
   const analyzeImage = async (preview: string) => {
     if (!preview) return;
+
+    // Cancel previous request
+    abortControllerRef.current?.abort();
+    abortControllerRef.current = new AbortController();
+
     playMagic();
     setAnalyzing(true);
     setError(null);
     setLogContent('');
     setIsLogActive(true);
     setPrompt('');
+    setQueuePosition(null);
 
     try {
-      let fullResponse = '';
-      await analyzeImageStream(preview, (chunk) => {
-        setLogContent((prev: string) => prev + chunk);
-        fullResponse += chunk;
+      // Submit job
+      const response = await fetch(`${API_BASE_URL}/v1/ai/analyze`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ image: preview }),
+        signal: abortControllerRef.current.signal,
       });
 
-      // Extract the final prompt from the structured response
-      const extractedPrompt = extractPromptFromResponse(fullResponse);
-      setPrompt(extractedPrompt);
+      if (!response.ok) {
+        throw new Error(`Failed to submit job: ${response.statusText}`);
+      }
+
+      const { jobId, estimatedWait, queuePosition: initialQueuePosition } = await response.json();
+      setQueuePosition(initialQueuePosition);
+
+      if (initialQueuePosition > 0) {
+        setLogContent(`Queue position: ${initialQueuePosition}\nEstimated wait: ~${Math.ceil(estimatedWait / 1000)}s\nWaiting...`);
+      } else {
+        setLogContent('Processing...');
+      }
+
+      // Poll for result
+      const result = await pollJobStatus(jobId, (status) => {
+        if (status.queuePosition !== undefined) {
+          setQueuePosition(status.queuePosition);
+          if (status.queuePosition > 0) {
+            setLogContent(`Queue position: ${status.queuePosition}\nWaiting...`);
+          } else if (status.status === 'processing') {
+            setLogContent('Analyzing image...');
+          }
+        }
+      });
+
+      if (result.status === 'completed' && result.result?.analysis) {
+        setLogContent(result.result.analysis);
+        const extractedPrompt = extractPromptFromResponse(result.result.analysis);
+        setPrompt(extractedPrompt);
+        setQueuePosition(null);
+      } else {
+        throw new Error(result.error || 'Analysis failed');
+      }
     } catch (err) {
+      if (err instanceof Error && err.name === 'AbortError') {
+        return; // Cancelled, don't show error
+      }
       playError();
       const errorMessage = err instanceof Error ? err.message : 'Unknown error occurred';
       setError(errorMessage);
@@ -45,6 +137,7 @@ export const useImageGeneration = () => {
       console.error('Analysis error:', errorMessage);
     } finally {
       setAnalyzing(false);
+      setQueuePosition(null);
     }
   };
 
@@ -59,9 +152,15 @@ export const useImageGeneration = () => {
     intensity?: InfographicIntensity
   ) => {
     if (!preview) return;
+
+    // Cancel previous request
+    abortControllerRef.current?.abort();
+    abortControllerRef.current = new AbortController();
+
     playProcess();
     setLoading(true);
     setError(null);
+    setQueuePosition(null);
 
     try {
       // Validate and normalize mode
@@ -84,7 +183,7 @@ export const useImageGeneration = () => {
       const finalPrompt = enhancePrompt({
         customPrompt,
         logContent,
-        mode: normalizedMode, // Use normalized mode
+        mode: normalizedMode,
         variant,
         layoutAnalysis,
         mangaPanelConfig,
@@ -97,44 +196,74 @@ export const useImageGeneration = () => {
       
       if (!hasModeKeyword) {
         console.error(`[generateImage] ⚠️ CRITICAL: Prompt missing mode indicators for "${normalizedMode}"!`);
-        console.error(`[generateImage] Prompt preview (first 500 chars):`);
-        console.error(finalPrompt.substring(0, 500));
-        console.error(`[generateImage] Looking for keywords:`, keywords);
       } else {
         console.log(`[generateImage] ✓ Prompt validated - contains strong mode indicators for "${normalizedMode}"`);
-        // Log which keyword was found
-        const foundKeyword = keywords.find(kw => finalPrompt.toUpperCase().includes(kw.toUpperCase()));
-        if (foundKeyword) {
-          console.log(`[generateImage] Found mode indicator: "${foundKeyword}"`);
-        }
       }
       
       console.log(`[generateImage] Generated prompt length: ${finalPrompt.length} characters`);
-      console.log(`[generateImage] Sending to API with mode: ${normalizedMode}, variant: ${variant || 'default'}`);
 
-      const result = await transformImage(preview, finalPrompt);
-      setGeneratedImage(result);
-
-      // Upload to archive in the background
-      uploadToArchive(result).catch((err) => {
-        const errorMessage = err instanceof Error ? err.message : 'Unknown archive error';
-        console.warn('Archive upload failed (non-blocking):', errorMessage);
+      // Submit job
+      const response = await fetch(`${API_BASE_URL}/v1/ai/generate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          image: preview,
+          prompt: finalPrompt,
+          mode: normalizedMode,
+          variant,
+          intensity,
+          mangaPanelConfig,
+        }),
+        signal: abortControllerRef.current.signal,
       });
+
+      if (!response.ok) {
+        throw new Error(`Failed to submit job: ${response.statusText}`);
+      }
+
+      const { jobId, estimatedWait, queuePosition: initialQueuePosition } = await response.json();
+      setQueuePosition(initialQueuePosition);
+
+      // Poll for result
+      const result = await pollJobStatus(jobId, (status) => {
+        if (status.queuePosition !== undefined) {
+          setQueuePosition(status.queuePosition);
+        }
+      });
+
+      if (result.status === 'completed' && result.result?.image) {
+        setGeneratedImage(result.result.image);
+
+        // Upload to archive in the background
+        uploadToArchive(result.result.image).catch((err) => {
+          const errorMessage = err instanceof Error ? err.message : 'Unknown archive error';
+          console.warn('Archive upload failed (non-blocking):', errorMessage);
+        });
+      } else {
+        throw new Error(result.error || 'Generation failed');
+      }
     } catch (err) {
+      if (err instanceof Error && err.name === 'AbortError') {
+        return; // Cancelled, don't show error
+      }
       playError();
       const errorMessage = err instanceof Error ? err.message : t.unknownError;
       setError(errorMessage);
     } finally {
       setLoading(false);
+      setQueuePosition(null);
     }
   };
 
   const reset = () => {
+    abortControllerRef.current?.abort();
+    abortControllerRef.current = null;
     setGeneratedImage(null);
     setPrompt('');
     setLogContent('');
     setIsLogActive(false);
     setError(null);
+    setQueuePosition(null);
   };
 
   return {
@@ -145,6 +274,7 @@ export const useImageGeneration = () => {
     loading,
     analyzing,
     error,
+    queuePosition,
     analyzeImage,
     generateImage,
     reset,
