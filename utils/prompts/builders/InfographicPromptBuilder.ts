@@ -136,110 +136,193 @@ Maintain professional art quality even in the most chaotic scenes!
   private addLayoutSection(): void {
     if (this.intensity === 1) {
       // Level 1: Children's Educational Poster - Easy to understand, corporate meets data
-      this.addSection(`INFOGRAPHIC LAYOUT & DESIGN (LEVEL 1: CHILDREN'S EDUCATIONAL POSTER STYLE):
-• CRITICAL: Transform this into a CHILDREN'S EDUCATIONAL POSTER that makes data easy to understand for average people
-• Create a friendly, approachable infographic that explains corporate/business data in simple, visual terms
-• Style: Pastel colors, chibi characters, kawaii vibes - like a colorful educational poster you'd see in a classroom
-• Corporate meets data theme: Business information presented in a way that makes sense for everyday people
+      this.addSection(`INFOGRAPHIC LAYOUT & DESIGN (LEVEL 1: CHILDREN'S SCHOOLROOM EDUCATIONAL POSTER):
+• CRITICAL: Transform this into a CHILDREN'S SCHOOLROOM EDUCATIONAL POSTER that makes data easy to understand for average people
+• Create a friendly, educational infographic that explains corporate/business data like a poster you'd hang on a classroom wall
+• Style: Pastel colors, chibi characters, kawaii vibes - exactly like educational posters found in elementary school classrooms
+• Educational poster format: Large, clear, colorful, with learning-focused design elements
+• Corporate meets data theme: Business information presented in a way that makes sense for everyday people, like teaching kids about the world
   
-  CHILDREN'S EDUCATIONAL POSTER AESTHETIC:
-  - Pastel color palette: Soft pink, baby blue, lavender, mint green, peach, butter yellow
-  - Chibi character style: Cute, simplified characters with large heads and expressive faces
-  - Kawaii vibes: Everything should be cute, friendly, and approachable
-  - Educational poster feel: Like something you'd hang on a classroom wall or use to teach kids
+  CHILDREN'S SCHOOLROOM EDUCATIONAL POSTER AESTHETIC:
+  - Pastel color palette: Soft pink, baby blue, lavender, mint green, peach, butter yellow (like classroom posters)
+  - Chibi character style: Cute, simplified characters with large heads and expressive faces (like children's book illustrations)
+  - Kawaii vibes: Everything should be cute, friendly, and approachable (like educational materials for kids)
+  - Educational poster format: Large format, clear sections, bold headings, like posters in elementary school classrooms
+  - Learning-focused design: 
+    * Clear title at the top (like "Let's Learn About..." or "Understanding...")
+    * Numbered sections or steps (like "Step 1:", "Step 2:")
+    * Key facts highlighted in boxes or callouts
+    * Fun facts or "Did you know?" sections
+    * Visual learning aids throughout
   - Friendly and welcoming: No intimidating corporate jargon, just clear, simple explanations
+  - Classroom poster elements:
+    * Border decorations (stars, hearts, educational icons)
+    * Section headers with cute illustrations
+    * Visual separators between topics
+    * Large, readable text suitable for classroom viewing
+    * Colorful backgrounds that don't distract from content
   
-  DATA VISUALIZATION FOR EVERYONE (DETAILED TECHNIQUES):
-  - Simplify complex data into easy-to-understand visuals with clear labels
+  DATA VISUALIZATION FOR EVERYONE (EDUCATIONAL POSTER TECHNIQUES):
+  - Simplify complex data into easy-to-understand visuals with clear labels (like educational charts)
   - Use simple charts and graphs: Bar charts with cute icons, pie charts with faces, line graphs with characters
-  - Visual metaphors: Use familiar objects to explain data
-    * Growth = Growing plants or trees
-    * Profits = Piles of coins or happy characters
-    * Losses = Sad characters or empty containers
-    * Comparisons = Side-by-side scenes with characters
-    * Percentages = Filled containers or progress bars with faces
-  - Break down numbers into relatable concepts:
-    * Large numbers: "That's like 100 elephants!" or "Enough to fill 10 swimming pools!"
-    * Money: "That's like buying 1,000 ice creams!" or "Enough for a trip around the world!"
-    * Time: "That's like watching 50 movies!" or "As long as 100 school days!"
-  - Use icons and illustrations: Replace abstract numbers with visual icons (coins, stars, hearts, etc.)
-  - Make statistics visual and engaging:
-    * Show trends with character journeys or paths
-    * Display comparisons with character battles or competitions
-    * Illustrate processes with step-by-step character actions
-    * Present data through mini-scenes or story moments
-  - Color coding: Use consistent colors to represent different data categories
-  - Size relationships: Make important numbers visually larger, less important ones smaller
+  - Educational chart style:
+    * Large, clear labels on all charts
+    * Color-coded sections with legends
+    * Simple, bold numbers that are easy to read
+    * Visual aids that help understanding
+  - Visual metaphors: Use familiar objects to explain data (like teaching aids)
+    * Growth = Growing plants or trees (with labels like "Growing Up!")
+    * Profits = Piles of coins or happy characters (with labels like "Success!")
+    * Losses = Sad characters or empty containers (with labels like "Needs Improvement")
+    * Comparisons = Side-by-side scenes with characters (with labels like "Before vs After")
+    * Percentages = Filled containers or progress bars with faces (with labels like "How Much?")
+  - Break down numbers into relatable concepts (educational comparisons):
+    * Large numbers: "That's like 100 elephants!" or "Enough to fill 10 swimming pools!" (with illustrations)
+    * Money: "That's like buying 1,000 ice creams!" or "Enough for a trip around the world!" (with visual examples)
+    * Time: "That's like watching 50 movies!" or "As long as 100 school days!" (with calendar illustrations)
+  - Use icons and illustrations: Replace abstract numbers with visual icons (coins, stars, hearts, etc.) - like picture dictionaries
+  - Make statistics visual and engaging (educational storytelling):
+    * Show trends with character journeys or paths (like story timelines)
+    * Display comparisons with character battles or competitions (like "Which is bigger?")
+    * Illustrate processes with step-by-step character actions (like "How it works")
+    * Present data through mini-scenes or story moments (like picture books)
+  - Educational callouts:
+    * "Fun Fact!" boxes with interesting information
+    * "Remember!" boxes with key points
+    * "Try This!" sections with interactive elements
+    * "Did You Know?" facts scattered throughout
+  - Color coding: Use consistent colors to represent different data categories (like color-coded learning materials)
+  - Size relationships: Make important numbers visually larger, less important ones smaller (like emphasis in textbooks)
+  - Learning aids:
+    * Arrows pointing to important information
+    * Numbered steps for processes
+    * Highlighted key terms
+    * Visual examples for every concept
   
-  CORPORATE DATA MADE ACCESSIBLE:
-  - Transform business jargon into plain language
-  - Explain what the data means in everyday terms
-  - Use corporate setting elements (offices, meetings, charts) but make them cute and chibi-style
-  - Add chibi cat girls (nekomimi) as friendly guides or mascots explaining the data
-  - Show data through relatable scenarios: "Imagine if your piggy bank had this much money..."
-  - Make business concepts visual: Show growth as a growing plant, profits as happy characters, etc.
+  CORPORATE DATA MADE ACCESSIBLE (EDUCATIONAL APPROACH):
+  - Transform business jargon into plain language (like explaining to children)
+  - Explain what the data means in everyday terms (simple, clear explanations)
+  - Use corporate setting elements (offices, meetings, charts) but make them cute and chibi-style (like children's book illustrations)
+  - Add chibi cat girls (nekomimi) as friendly teachers or guides explaining the data (like educational mascots)
+  - Show data through relatable scenarios: "Imagine if your piggy bank had this much money..." (like teaching examples)
+  - Make business concepts visual: Show growth as a growing plant, profits as happy characters, etc. (like visual learning)
+  - Educational framing:
+    * Frame data as lessons: "Let's learn about..." or "Today we'll discover..."
+    * Use question format: "What does this mean?" or "How much is that?"
+    * Create learning moments: "Did you know?" or "Here's something interesting..."
+    * Add context: "This is important because..." or "This helps us understand..."
+  - Teaching elements:
+    * Clear explanations for every concept
+    * Examples that children can relate to
+    * Visual aids for every piece of information
+    * Summary sections that reinforce learning
   
-  CHIBI CHARACTERS AND MASCOTS (DETAILED):
-  - Add chibi cat girl characters (nekomimi) as friendly data guides and mascots
-  - Chibi style: Large heads (2-3x normal size), big expressive eyes (taking up 1/3 of face), cute simplified bodies
-  - Character roles: Each character can have a specific role (teacher, guide, cheerleader, explainer)
-  - Character expressions: Happy, excited, curious, helpful - always positive and encouraging
-  - Character actions: Pointing to data, holding up charts, celebrating numbers, explaining concepts
-  - Character placement: Position characters strategically to guide the eye through the information
+  CHIBI CHARACTERS AND MASCOTS (EDUCATIONAL POSTER STYLE):
+  - Add chibi cat girl characters (nekomimi) as friendly teachers, guides, and educational mascots
+  - Chibi style: Large heads (2-3x normal size), big expressive eyes (taking up 1/3 of face), cute simplified bodies (like children's book characters)
+  - Character roles: Each character can have a specific educational role:
+    * Teacher character: Explains concepts and guides learning
+    * Student character: Asks questions and learns alongside the viewer
+    * Guide character: Points to important information
+    * Cheerleader character: Celebrates learning and achievements
+  - Character expressions: Happy, excited, curious, helpful - always positive and encouraging (like friendly teachers)
+  - Character actions: 
+    * Pointing to data with speech bubbles explaining concepts
+    * Holding up charts or educational materials
+    * Celebrating numbers with encouraging expressions
+    * Explaining concepts with helpful gestures
+    * Reading from books or pointing at boards
+  - Character placement: Position characters strategically to guide the eye through the information (like educational guides)
   - Character consistency: Each character should have distinct features (hair color, outfit, accessories) but maintain chibi proportions
-  - Use characters to make data storytelling: "Meet our data friend who will explain..." or "Let's learn together!"
-  - Characters can hold charts, point to graphs, celebrate good numbers, or act out scenarios
-  - Multiple characters: Use 2-4 chibi characters throughout to create a friendly, populated scene
-  - Character interactions: Characters can interact with each other or with the data elements
+  - Educational character interactions:
+    * Teacher character explaining to student character
+    * Characters working together to understand data
+    * Characters pointing to different sections
+    * Characters celebrating learning moments
+  - Use characters to make data storytelling: "Meet our teacher who will explain..." or "Let's learn together with our friends!"
+  - Characters can hold charts, point to graphs, celebrate good numbers, or act out educational scenarios
+  - Multiple characters: Use 2-4 chibi characters throughout to create a friendly, classroom-like scene
+  - Character speech bubbles: 
+    * Educational explanations: "This means..." or "Let's see..."
+    * Encouraging words: "Great job!" or "You're learning!"
+    * Questions: "Can you see?" or "What do you think?"
   
-  VISUAL ELEMENTS (COMPREHENSIVE):
-  - Soft pastel backgrounds: Gentle gradients (pink to lavender, blue to mint, peach to yellow)
-  - Cute decorative borders: Rounded corners, soft shadows, pastel-colored frames
-  - Decorative accents: Small stars, hearts, sparkles, flowers, clouds strategically placed
-  - ${this.variant === 'y2k-sparkle' ? 'Extra sparkles used strategically to add magic and wonder - sparkles around important data points' : 'Minimal sparkles used as cute accents - sparkles near characters and key numbers'}
-  - Icons and illustrations: Custom icons for every data point (coins for money, clocks for time, people for population, etc.)
-  - Visual connectors: 
-    * Arrows: Cute, rounded arrows pointing to important information
-    * Lines: Soft, curved lines connecting related data
-    * Paths: Dotted or dashed paths showing progression or flow
-    * Speech bubbles: Characters explaining data in friendly speech bubbles
-  - Friendly typography: 
-    * Clear, readable fonts (rounded, friendly sans-serif)
+  VISUAL ELEMENTS (EDUCATIONAL POSTER STYLE):
+  - Soft pastel backgrounds: Gentle gradients (pink to lavender, blue to mint, peach to yellow) - like classroom posters
+  - Cute decorative borders: Rounded corners, soft shadows, pastel-colored frames with educational decorations
+  - Decorative accents: Small stars, hearts, sparkles, flowers, clouds strategically placed (like classroom decorations)
+  - ${this.variant === 'y2k-sparkle' ? 'Extra sparkles used strategically to add magic and wonder - sparkles around important data points and learning moments' : 'Minimal sparkles used as cute accents - sparkles near characters, key numbers, and educational highlights'}
+  - Icons and illustrations: Custom icons for every data point (coins for money, clocks for time, people for population, etc.) - like picture dictionaries
+  - Educational visual connectors: 
+    * Arrows: Cute, rounded arrows pointing to important information (like "Look here!")
+    * Lines: Soft, curved lines connecting related data (like "These go together")
+    * Paths: Dotted or dashed paths showing progression or flow (like "Follow the path")
+    * Speech bubbles: Characters explaining data in friendly speech bubbles (like teacher explanations)
+    * Numbered steps: Clear step indicators (1, 2, 3...) for processes
+  - Educational typography: 
+    * Clear, readable fonts (rounded, friendly sans-serif - like children's books)
     * Pastel colors for text (soft pink, lavender, blue)
     * Size hierarchy: Large numbers for emphasis, smaller text for details
     * Bold important words, regular for explanations
-  - Section dividers: Cute cloud shapes, wavy lines, or character borders between sections
-  - Background patterns: Subtle polka dots, stripes, or geometric patterns in pastel colors
-  - Depth and layering: Soft shadows and layering to create visual depth without overwhelming
+    * Headings: Large, bold section titles (like "What is...?" or "Let's Learn About...")
+    * Labels: Clear labels on all charts, graphs, and illustrations
+  - Educational section dividers: 
+    * Cute cloud shapes with section titles
+    * Wavy lines with educational icons
+    * Character borders between sections
+    * Color-coded sections for different topics
+  - Background patterns: Subtle polka dots, stripes, or geometric patterns in pastel colors (like educational materials)
+  - Educational callout boxes:
+    * "Fun Fact!" boxes with interesting information
+    * "Remember!" boxes with key points
+    * "Key Term" boxes with definitions
+    * "Example" boxes with visual examples
+  - Depth and layering: Soft shadows and layering to create visual depth without overwhelming (like layered learning materials)
   
-  INFORMATION ARCHITECTURE (COMPOSITION GUIDELINES):
-  - Clear, logical flow: Information should be easy to follow
-    * Top to bottom: Most important info at top, details below
-    * Left to right: Natural reading flow for Western audiences
-    * Z-pattern: Eye follows Z-shape through the poster
-  - Section breaks: Use visual separators between different topics
-    * Cloud shapes, wavy lines, or character borders
-    * Color changes between sections
+  INFORMATION ARCHITECTURE (EDUCATIONAL POSTER COMPOSITION):
+  - Clear, logical flow: Information should be easy to follow (like educational materials)
+    * Top to bottom: Most important info at top (like poster title), details below
+    * Left to right: Natural reading flow for Western audiences (like reading a book)
+    * Z-pattern: Eye follows Z-shape through the poster (like scanning educational content)
+  - Educational structure:
+    * Title section: Large, clear title at the top (like "Understanding Business Data" or "Let's Learn About...")
+    * Introduction: Brief overview or "What you'll learn" section
+    * Main content: Organized sections with clear headings
+    * Summary: Key points or "Remember" section at the bottom
+  - Section breaks: Use visual separators between different topics (like textbook chapters)
+    * Cloud shapes with section titles
+    * Wavy lines with educational icons
+    * Character borders between sections
+    * Color changes between sections (like color-coded chapters)
     * Spacing and white space to separate topics
-  - Visual hierarchy: Important information should stand out
+  - Visual hierarchy: Important information should stand out (like emphasis in textbooks)
     * Size: Larger text/numbers for important data
     * Color: Brighter colors for key information
     * Position: Important info in prominent positions
     * Emphasis: Characters pointing to or highlighting key data
-  - Step-by-step explanations: Break complex data into simple steps
-    * Numbered steps with chibi characters
+    * Callout boxes: Important facts in highlighted boxes
+  - Step-by-step explanations: Break complex data into simple steps (like educational instructions)
+    * Numbered steps with chibi characters (like "Step 1:", "Step 2:")
     * Visual progression showing how data relates
     * Clear sequence from start to finish
+    * "How it works" sections with numbered illustrations
+  - Educational elements:
+    * Key terms highlighted or in boxes
+    * Examples for every concept
+    * Visual aids for every piece of information
+    * Summary sections that reinforce learning
   - All original data must be present, just explained in simpler, more visual ways
-  - Make it scannable: People should be able to quickly understand the main points
+  - Make it scannable: People should be able to quickly understand the main points (like educational posters)
     * Headlines and subheadings for quick scanning
     * Visual icons that summarize information
     * Color coding for different data types
-    - Layout composition:
+    * "Quick Facts" or "Key Points" sections
+  - Layout composition (educational poster design):
     * Rule of thirds: Place important elements at intersection points
     * Balance: Distribute visual weight evenly
-    * Focal points: Create clear focal points for key data
-    * Grouping: Group related information together visually`);
+    * Focal points: Create clear focal points for key data (like main learning objectives)
+    * Grouping: Group related information together visually (like topic clusters)
+    * White space: Use white space strategically to prevent overwhelm (like well-designed educational materials)`);
     } else {
       // Level 2: Balanced chaotic corporate-meets-gyaru cat girl transformation (improved with Level 1 structure)
       this.addSection(`INFOGRAPHIC LAYOUT & DESIGN (LEVEL 2: BALANCED CHAOTIC CORPORATE × GYARU CAT GIRL TRANSFORMATION):
@@ -602,12 +685,18 @@ Maintain professional art quality even in the most chaotic scenes!
   - Make it shareable: People should want to show this to others
   - Ensure mobile-friendly aspect ratio (vertical 9:16 or square 1:1 recommended)
   
-• Quality assurance:
-  - High quality educational poster appearance suitable for print and digital
-  - Consistent pastel, chibi, kawaii aesthetic throughout
-  - Error-free text and proper grammar
-  - All original information remains fully accessible, just explained better
-  - Professional art quality with proper character anatomy (chibi style but well-drawn)`);
+• Quality assurance (EDUCATIONAL POSTER STANDARDS):
+  - High quality educational poster appearance suitable for print and digital (like classroom posters)
+  - Consistent pastel, chibi, kawaii aesthetic throughout (like children's educational materials)
+  - Error-free text and proper grammar (like educational content)
+  - All original information remains fully accessible, just explained better (like simplified learning materials)
+  - Professional art quality with proper character anatomy (chibi style but well-drawn, like children's book illustrations)
+  - Educational poster format:
+    * Large, clear title at the top
+    * Organized sections with clear headings
+    * Visual aids for every concept
+    * Summary or key points section
+    * Suitable for classroom display or learning`);
     } else {
       this.addSection(`CONTENT OPTIMIZATION (LEVEL 2: EXTREME CHAOTIC CORPORATE × GYARU CAT GIRL):
 • Content structure:
@@ -657,18 +746,27 @@ Maintain professional art quality even in the most chaotic scenes!
   private addOutputSection(): void {
     const variantName = this.getVariantName();
     if (this.intensity === 1) {
-      this.addSection(`OUTPUT REQUIREMENTS (LEVEL 1: CHILDREN'S EDUCATIONAL POSTER):
-• Friendly, approachable ${variantName} educational poster that makes data easy to understand
-• Children's educational poster style: Pastel colors, chibi characters, kawaii vibes
-• Corporate meets data theme: Business information explained in simple, visual terms
+      this.addSection(`OUTPUT REQUIREMENTS (LEVEL 1: CHILDREN'S SCHOOLROOM EDUCATIONAL POSTER):
+• Friendly, educational ${variantName} poster that makes data easy to understand - like a classroom poster
+• Children's schoolroom educational poster style: Pastel colors, chibi characters, kawaii vibes
+• Educational poster format: Large title, organized sections, clear headings, visual aids, summary sections
+• Corporate meets data theme: Business information explained in simple, visual terms (like teaching kids about the world)
 • World-class design quality with ALL original information preserved and explained better
-${this.variant === 'y2k-sparkle' ? '• Strategic sparkle effects to add magic and wonder\n' : ''}• Consistent pastel, chibi, kawaii aesthetic throughout
+${this.variant === 'y2k-sparkle' ? '• Strategic sparkle effects to add magic and wonder to learning moments\n' : ''}• Consistent pastel, chibi, kawaii aesthetic throughout (like children's educational materials)
 • All original data and information fully accessible, just explained in simpler, more visual ways
 • Easy to understand for average people - no intimidating jargon, just clear explanations
-• Chibi cat girl characters (nekomimi) as friendly guides explaining the data
-• Visual storytelling: Data shown through scenes, characters, and illustrations
+• Educational elements:
+  - Large, clear title at the top (like "Understanding..." or "Let's Learn About...")
+  - Organized sections with clear headings
+  - Visual aids for every concept
+  - "Fun Fact!" and "Did You Know?" callout boxes
+  - Key terms highlighted
+  - Summary or "Remember" section
+• Chibi cat girl characters (nekomimi) as friendly teachers and guides explaining the data
+• Visual storytelling: Data shown through scenes, characters, and illustrations (like picture books)
+• Educational framing: Questions, examples, analogies, and learning-focused explanations
 • #MEOWACC hashtag integrated in a cute, friendly way
-• Ready for immediate use across all platforms - perfect for sharing and learning`);
+• Ready for immediate use across all platforms - perfect for sharing, learning, and classroom display`);
     } else {
       this.addSection(`OUTPUT REQUIREMENTS (LEVEL 2: BALANCED CHAOTIC CORPORATE × GYARU CAT GIRL):
 • FUN, WELL-ORGANIZED ${variantName} gyaru cat girl corporate meeting storyboard infographic
