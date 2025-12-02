@@ -61,11 +61,15 @@ export const StudioView: React.FC<StudioViewProps> = ({
     if (preview && currentStep === 1 && !userNavigated) {
       const timer = setTimeout(() => {
         setIsTransitioning(true);
-        setTimeout(() => {
-          setCurrentStep(2);
-          setIsTransitioning(false);
-        }, 200);
-      }, 800); // Delay to show completion state
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            setCurrentStep(2);
+            requestAnimationFrame(() => {
+              setIsTransitioning(false);
+            });
+          }, 100); // Faster transition for auto-advance
+        });
+      }, 600); // Reduced delay for more responsive feel
       return () => clearTimeout(timer);
     }
   }, [preview, currentStep, userNavigated]);
@@ -75,26 +79,31 @@ export const StudioView: React.FC<StudioViewProps> = ({
     if (logContent && !analyzing && currentStep === 2 && !userNavigated) {
       const timer = setTimeout(() => {
         setIsTransitioning(true);
-        setTimeout(() => {
-          setCurrentStep(3);
-          setIsTransitioning(false);
-        }, 200);
-      }, 1200); // Delay to let user see completion
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            setCurrentStep(3);
+            requestAnimationFrame(() => {
+              setIsTransitioning(false);
+            });
+          }, 100); // Faster transition for auto-advance
+        });
+      }, 800); // Reduced delay for more responsive feel
       return () => clearTimeout(timer);
     }
   }, [logContent, analyzing, currentStep, userNavigated]);
 
   // Reset user navigated flag when operations complete
+  // Only reset for step 2 to allow auto-advance to step 3 after analysis completes
+  // Never reset for step 1 - once user manually navigates back, they stay in control
   useEffect(() => {
     if (!analyzing && !loading) {
-      // Allow auto-advance again after operations complete
-      if (currentStep === 1 && preview) {
-        setUserNavigated(false);
-      } else if (currentStep === 2 && logContent) {
+      // Only reset for step 2 to allow natural progression to step 3
+      // Don't reset for step 1 - prevents auto-advance after user goes back
+      if (currentStep === 2 && logContent && !analyzing) {
         setUserNavigated(false);
       }
     }
-  }, [analyzing, loading, currentStep, preview, logContent]);
+  }, [analyzing, loading, currentStep, logContent]);
 
   const handleNext = () => {
     if (!canProceedToStep2 && currentStep === 1) return;
@@ -104,17 +113,24 @@ export const StudioView: React.FC<StudioViewProps> = ({
     playClick();
     setUserNavigated(true); // Mark as user-initiated navigation
     
+    // Immediate visual feedback
     setIsTransitioning(true);
-    setTimeout(() => {
-      if (currentStep < totalSteps) {
-        if (currentStep === 1 && canProceedToStep2) {
-          setCurrentStep(2);
-        } else if (currentStep === 2 && canProceedToStep3) {
-          setCurrentStep(3);
+    // Use requestAnimationFrame for smoother, faster transitions
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        if (currentStep < totalSteps) {
+          if (currentStep === 1 && canProceedToStep2) {
+            setCurrentStep(2);
+          } else if (currentStep === 2 && canProceedToStep3) {
+            setCurrentStep(3);
+          }
         }
-      }
-      setIsTransitioning(false);
-    }, 200);
+        // Clear transition state after a brief delay for smooth visual transition
+        requestAnimationFrame(() => {
+          setIsTransitioning(false);
+        });
+      }, 100); // Reduced from 200ms for faster response
+    });
   };
 
   const handleBack = () => {
@@ -127,13 +143,20 @@ export const StudioView: React.FC<StudioViewProps> = ({
     playClick();
     setUserNavigated(true); // Mark as user-initiated navigation
     
+    // Immediate visual feedback
     setIsTransitioning(true);
-    setTimeout(() => {
-      if (currentStep > 1) {
-        setCurrentStep(currentStep - 1);
-      }
-      setIsTransitioning(false);
-    }, 200);
+    // Use requestAnimationFrame for smoother, faster transitions
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        if (currentStep > 1) {
+          setCurrentStep(currentStep - 1);
+        }
+        // Clear transition state after a brief delay for smooth visual transition
+        requestAnimationFrame(() => {
+          setIsTransitioning(false);
+        });
+      }, 100); // Reduced from 200ms for faster response
+    });
   };
 
   // Prevent navigation during critical operations
@@ -188,10 +211,14 @@ export const StudioView: React.FC<StudioViewProps> = ({
                       playClick();
                       setUserNavigated(true);
                       setIsTransitioning(true);
-                      setTimeout(() => {
-                        setCurrentStep(step);
-                        setIsTransitioning(false);
-                      }, 200);
+                      requestAnimationFrame(() => {
+                        setTimeout(() => {
+                          setCurrentStep(step);
+                          requestAnimationFrame(() => {
+                            setIsTransitioning(false);
+                          });
+                        }, 100);
+                      });
                     }
                   }}
                   disabled={isLocked || isOperationInProgress || step === currentStep}
@@ -213,7 +240,7 @@ export const StudioView: React.FC<StudioViewProps> = ({
                 >
                   <div
                     className={`
-                      w-3 h-3 rounded-full transition-all border-2 relative
+                      w-3 h-3 rounded-full transition-all duration-150 border-2 relative
                       ${isActive
                         ? 'bg-blue-600 border-blue-700 scale-110'
                         : isComplete
@@ -357,7 +384,7 @@ export const StudioView: React.FC<StudioViewProps> = ({
             </div>
           )}
 
-          <div className={`z-10 flex flex-col gap-4 h-full transition-all duration-300 ${isTransitioning ? 'opacity-40 scale-[0.98]' : 'opacity-100 scale-100'}`}>
+          <div className={`z-10 flex flex-col gap-4 h-full transition-all duration-150 ease-out will-change-transform ${isTransitioning ? 'opacity-50 translate-x-1' : 'opacity-100 translate-x-0'}`}>
             {/* Step 1: Upload Image + System Properties */}
             {currentStep === 1 && (
               <>
