@@ -32,14 +32,14 @@ steps:
           "--build-arg" "VERSION=$${TAG_NAME:-latest}"
           "--build-arg" "VITE_ARCHIVE_API_URL=$${ARCHIVE_API_URL:-https://api.meowacc.com/v1/archive}"
           "--build-arg" "GEMINI_API_KEY=$$GEMINI_API_KEY"
-          "-t" "gcr.io/$$PROJECT_ID/meowacc-frontend:latest"
+          "-t" "gcr.io/$PROJECT_ID/meowacc-frontend:latest"
           "-f" "Dockerfile"
-          "--cache-from" "gcr.io/$$PROJECT_ID/meowacc-frontend:latest"
+          "--cache-from" "gcr.io/$PROJECT_ID/meowacc-frontend:latest"
           "."
         )
         # Only add SHORT_SHA tag if it's not empty
         if [ -n "$$SHORT_SHA" ]; then
-          BUILD_ARGS+=("-t" "gcr.io/$$PROJECT_ID/meowacc-frontend:$$SHORT_SHA")
+          BUILD_ARGS+=("-t" "gcr.io/$PROJECT_ID/meowacc-frontend:$$SHORT_SHA")
         fi
         docker "$${BUILD_ARGS[@]}"
     timeout: '1200s'
