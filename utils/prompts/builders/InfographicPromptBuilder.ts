@@ -20,6 +20,10 @@ export class InfographicPromptBuilder extends BasePromptBuilder {
   build(): string {
     this.addHeader();
     this.addTransformationSection();
+    // Add character quality section for Level 2 before layout
+    if (this.intensity === 2) {
+      this.addCharacterQualitySection();
+    }
     this.addLayoutSection();
     this.addAestheticSection();
     this.addContentSection();
@@ -29,10 +33,20 @@ export class InfographicPromptBuilder extends BasePromptBuilder {
 
   private addHeader(): void {
     const variantName = this.getVariantName();
-    this.addSection(`Transform this image into a professional, world-class ${variantName} anime cat girl infographic with Y2K aesthetic optimized for maximum engagement and visual appeal.
+    const qualityNote = this.intensity === 2 
+      ? '\n\n⚠️ CRITICAL: All characters must be drawn with PROFESSIONAL ANATOMY - NO distortion, NO warped features, NO broken anatomy. Maintain proper proportions even in chaotic scenes!'
+      : '';
+    
+    const levelNote = this.intensity === 1
+      ? '\n\n📚 LEVEL 1: Transform into a CHILDREN\'S EDUCATIONAL POSTER - Pastel colors, chibi characters, kawaii vibes. Make corporate data easy to understand for average people with friendly, approachable visuals!'
+      : '';
+    
+    this.addSection(`Transform this image into a professional, world-class ${variantName} anime cat girl infographic with Y2K aesthetic optimized for maximum engagement and visual appeal.${levelNote}${qualityNote}
 
 ═══════════════════════════════════════════════════════════════
 INFOGRAPHIC TRANSFORMATION - ${variantName.toUpperCase()} VARIANT
+${this.intensity === 1 ? 'LEVEL 1: CHILDREN\'S EDUCATIONAL POSTER STYLE' : ''}
+${this.intensity === 2 ? 'LEVEL 2: EXTREME CHAOTIC CORPORATE × GYARU CAT GIRL' : ''}
 ═══════════════════════════════════════════════════════════════`);
   }
 
@@ -54,33 +68,178 @@ INFOGRAPHIC TRANSFORMATION - ${variantName.toUpperCase()} VARIANT
     this.addSection(transformation);
   }
 
+  private addCharacterQualitySection(): void {
+    this.addSection(`═══════════════════════════════════════════════════════════════
+⚠️ CRITICAL: CHARACTER QUALITY REQUIREMENTS ⚠️
+═══════════════════════════════════════════════════════════════
+
+ALL CHARACTERS MUST BE DRAWN WITH PROFESSIONAL QUALITY - NO DISTORTION ALLOWED:
+
+ANATOMY REQUIREMENTS:
+• PROPER HUMAN PROPORTIONS: All characters must have correct body proportions
+  - Head size relative to body: Realistic anime proportions (not oversized or undersized)
+  - Body structure: Proper torso length, correct limb proportions, natural body curves
+  - NO distortion: No stretched limbs, no compressed bodies, no warped torsos
+  - NO artifacts: No broken anatomy, no impossible poses, no structural errors
+
+FACE QUALITY REQUIREMENTS:
+• WELL-STRUCTURED FACES: All facial features must be properly placed
+  - Eyes: Correct size and placement, proper spacing between eyes
+  - Nose: Proper size and position, correctly placed on face
+  - Mouth: Correct size and position, aligned with nose and eyes
+  - Face shape: Proper facial structure, correct proportions
+  - NO warped features: No stretched eyes, no distorted mouths, no misaligned features
+  - NO broken faces: All facial features must be complete and properly drawn
+
+HAND QUALITY REQUIREMENTS:
+• PROPERLY DRAWN HANDS: All hands must be correctly structured
+  - Finger count: Exactly 5 fingers per hand (including thumb)
+  - Hand structure: Proper palm, correct finger lengths, natural hand shape
+  - NO distorted hands: No missing fingers, no extra fingers, no warped hands
+  - NO broken hands: All hands must be complete and anatomically correct
+
+PERSPECTIVE REQUIREMENTS:
+• CORRECT PERSPECTIVE: All characters must be drawn in proper perspective
+  - Body parts: No stretched or compressed body parts due to perspective errors
+  - Poses: Dynamic poses are fine, but anatomy must remain correct
+  - Positioning: Characters must look stable and well-positioned in the scene
+  - NO perspective distortion: No warped bodies due to incorrect perspective
+
+ART QUALITY REQUIREMENTS:
+• PROFESSIONAL RENDERING: High-quality anime/manga art style
+  - Clean lines: Well-defined character outlines, no messy or broken lines
+  - Proper shading: Appropriate shading for depth and dimension
+  - Polished appearance: Professional art quality suitable for publication
+  - Consistent style: All characters drawn in the same art style
+
+CONSISTENCY REQUIREMENTS:
+• CHARACTER CONSISTENCY: Each character must maintain appearance throughout
+  - Same proportions: Character proportions must remain consistent
+  - Same features: Facial features must remain consistent
+  - Same style: Art style must remain consistent for each character
+
+ABSOLUTE PROHIBITIONS:
+❌ NO distorted faces or warped facial features
+❌ NO stretched or compressed body parts
+❌ NO broken anatomy or impossible poses
+❌ NO missing or extra fingers on hands
+❌ NO warped or distorted characters
+❌ NO perspective errors causing distortion
+❌ NO broken or incomplete character features
+
+═══════════════════════════════════════════════════════════════
+REMEMBER: Chaotic and fun is GOOD, but distorted characters are BAD
+Maintain professional art quality even in the most chaotic scenes!
+═══════════════════════════════════════════════════════════════`);
+  }
+
   private addLayoutSection(): void {
     if (this.intensity === 1) {
-      // Level 1: Subtle - Retain all info and add small elements
-      this.addSection(`INFOGRAPHIC LAYOUT & DESIGN (LEVEL 1: SUBTLE ENHANCEMENT):
-• CRITICAL: Retain ALL original information and data exactly as presented
-• Add subtle kawaii cat moe-moe styling elements without disrupting the core information:
+      // Level 1: Children's Educational Poster - Easy to understand, corporate meets data
+      this.addSection(`INFOGRAPHIC LAYOUT & DESIGN (LEVEL 1: CHILDREN'S EDUCATIONAL POSTER STYLE):
+• CRITICAL: Transform this into a CHILDREN'S EDUCATIONAL POSTER that makes data easy to understand for average people
+• Create a friendly, approachable infographic that explains corporate/business data in simple, visual terms
+• Style: Pastel colors, chibi characters, kawaii vibes - like a colorful educational poster you'd see in a classroom
+• Corporate meets data theme: Business information presented in a way that makes sense for everyday people
   
-  PRESERVATION REQUIREMENTS:
-  - Keep all original text, numbers, charts, and data visualizations intact
-  - Maintain the original layout structure and information hierarchy
-  - Preserve all factual content and data points exactly as shown
-  - Do NOT remove or alter any information - only enhance visually
+  CHILDREN'S EDUCATIONAL POSTER AESTHETIC:
+  - Pastel color palette: Soft pink, baby blue, lavender, mint green, peach, butter yellow
+  - Chibi character style: Cute, simplified characters with large heads and expressive faces
+  - Kawaii vibes: Everything should be cute, friendly, and approachable
+  - Educational poster feel: Like something you'd hang on a classroom wall or use to teach kids
+  - Friendly and welcoming: No intimidating corporate jargon, just clear, simple explanations
   
-  SUBTLE KAWAII ENHANCEMENTS:
-  - Add small decorative elements: tiny stars, hearts, sparkles in corners and margins
-  - Soft pastel color accents (pink, lavender, blue) applied subtly to backgrounds and borders
-  - Cute icons and emoji-style elements as small visual accents (not replacing content)
-  - Gentle rounded corners and soft shadows for a kawaii feel
-  - Small cat ear or nekomimi decorative elements in headers or corners
-  - Holographic gradient effects applied subtly to backgrounds (not overwhelming)
-  - ${this.variant === 'y2k-sparkle' ? 'Extra sparkles used strategically in margins and decorative areas' : 'Minimal sparkles used as subtle accents'}
+  DATA VISUALIZATION FOR EVERYONE (DETAILED TECHNIQUES):
+  - Simplify complex data into easy-to-understand visuals with clear labels
+  - Use simple charts and graphs: Bar charts with cute icons, pie charts with faces, line graphs with characters
+  - Visual metaphors: Use familiar objects to explain data
+    * Growth = Growing plants or trees
+    * Profits = Piles of coins or happy characters
+    * Losses = Sad characters or empty containers
+    * Comparisons = Side-by-side scenes with characters
+    * Percentages = Filled containers or progress bars with faces
+  - Break down numbers into relatable concepts:
+    * Large numbers: "That's like 100 elephants!" or "Enough to fill 10 swimming pools!"
+    * Money: "That's like buying 1,000 ice creams!" or "Enough for a trip around the world!"
+    * Time: "That's like watching 50 movies!" or "As long as 100 school days!"
+  - Use icons and illustrations: Replace abstract numbers with visual icons (coins, stars, hearts, etc.)
+  - Make statistics visual and engaging:
+    * Show trends with character journeys or paths
+    * Display comparisons with character battles or competitions
+    * Illustrate processes with step-by-step character actions
+    * Present data through mini-scenes or story moments
+  - Color coding: Use consistent colors to represent different data categories
+  - Size relationships: Make important numbers visually larger, less important ones smaller
   
-  INFORMATION ARCHITECTURE (PRESERVED):
-  - Maintain original logical flow and section structure
-  - Keep all original visual connectors, charts, and data representations
-  - Preserve original typography hierarchy (enhance colors subtly, keep readability)
-  - Original data visualization must remain fully functional and readable`);
+  CORPORATE DATA MADE ACCESSIBLE:
+  - Transform business jargon into plain language
+  - Explain what the data means in everyday terms
+  - Use corporate setting elements (offices, meetings, charts) but make them cute and chibi-style
+  - Add chibi cat girls (nekomimi) as friendly guides or mascots explaining the data
+  - Show data through relatable scenarios: "Imagine if your piggy bank had this much money..."
+  - Make business concepts visual: Show growth as a growing plant, profits as happy characters, etc.
+  
+  CHIBI CHARACTERS AND MASCOTS (DETAILED):
+  - Add chibi cat girl characters (nekomimi) as friendly data guides and mascots
+  - Chibi style: Large heads (2-3x normal size), big expressive eyes (taking up 1/3 of face), cute simplified bodies
+  - Character roles: Each character can have a specific role (teacher, guide, cheerleader, explainer)
+  - Character expressions: Happy, excited, curious, helpful - always positive and encouraging
+  - Character actions: Pointing to data, holding up charts, celebrating numbers, explaining concepts
+  - Character placement: Position characters strategically to guide the eye through the information
+  - Character consistency: Each character should have distinct features (hair color, outfit, accessories) but maintain chibi proportions
+  - Use characters to make data storytelling: "Meet our data friend who will explain..." or "Let's learn together!"
+  - Characters can hold charts, point to graphs, celebrate good numbers, or act out scenarios
+  - Multiple characters: Use 2-4 chibi characters throughout to create a friendly, populated scene
+  - Character interactions: Characters can interact with each other or with the data elements
+  
+  VISUAL ELEMENTS (COMPREHENSIVE):
+  - Soft pastel backgrounds: Gentle gradients (pink to lavender, blue to mint, peach to yellow)
+  - Cute decorative borders: Rounded corners, soft shadows, pastel-colored frames
+  - Decorative accents: Small stars, hearts, sparkles, flowers, clouds strategically placed
+  - ${this.variant === 'y2k-sparkle' ? 'Extra sparkles used strategically to add magic and wonder - sparkles around important data points' : 'Minimal sparkles used as cute accents - sparkles near characters and key numbers'}
+  - Icons and illustrations: Custom icons for every data point (coins for money, clocks for time, people for population, etc.)
+  - Visual connectors: 
+    * Arrows: Cute, rounded arrows pointing to important information
+    * Lines: Soft, curved lines connecting related data
+    * Paths: Dotted or dashed paths showing progression or flow
+    * Speech bubbles: Characters explaining data in friendly speech bubbles
+  - Friendly typography: 
+    * Clear, readable fonts (rounded, friendly sans-serif)
+    * Pastel colors for text (soft pink, lavender, blue)
+    * Size hierarchy: Large numbers for emphasis, smaller text for details
+    * Bold important words, regular for explanations
+  - Section dividers: Cute cloud shapes, wavy lines, or character borders between sections
+  - Background patterns: Subtle polka dots, stripes, or geometric patterns in pastel colors
+  - Depth and layering: Soft shadows and layering to create visual depth without overwhelming
+  
+  INFORMATION ARCHITECTURE (COMPOSITION GUIDELINES):
+  - Clear, logical flow: Information should be easy to follow
+    * Top to bottom: Most important info at top, details below
+    * Left to right: Natural reading flow for Western audiences
+    * Z-pattern: Eye follows Z-shape through the poster
+  - Section breaks: Use visual separators between different topics
+    * Cloud shapes, wavy lines, or character borders
+    * Color changes between sections
+    * Spacing and white space to separate topics
+  - Visual hierarchy: Important information should stand out
+    * Size: Larger text/numbers for important data
+    * Color: Brighter colors for key information
+    * Position: Important info in prominent positions
+    * Emphasis: Characters pointing to or highlighting key data
+  - Step-by-step explanations: Break complex data into simple steps
+    * Numbered steps with chibi characters
+    * Visual progression showing how data relates
+    * Clear sequence from start to finish
+  - All original data must be present, just explained in simpler, more visual ways
+  - Make it scannable: People should be able to quickly understand the main points
+    * Headlines and subheadings for quick scanning
+    * Visual icons that summarize information
+    * Color coding for different data types
+    - Layout composition:
+    * Rule of thirds: Place important elements at intersection points
+    * Balance: Distribute visual weight evenly
+    * Focal points: Create clear focal points for key data
+    * Grouping: Group related information together visually`);
     } else {
       // Level 2: EXTREME CHAOTIC corporate-meets-gyaru cat girl transformation
       this.addSection(`INFOGRAPHIC LAYOUT & DESIGN (LEVEL 2: EXTREME CHAOTIC CORPORATE × GYARU CAT GIRL TRANSFORMATION):
@@ -105,39 +264,151 @@ INFOGRAPHIC TRANSFORMATION - ${variantName.toUpperCase()} VARIANT
   - Dynamic action lines, speed lines, and dramatic effects
   - Panels showing different aspects of the data as different "meeting moments"
   
-  GYARU CAT GIRL CHARACTERS:
+  GYARU CAT GIRL CHARACTERS (QUALITY REQUIREMENTS):
   - Multiple gyaru cat girl characters throughout the scene
   - Each representing different data points or sections
   - Gyaru fashion: Platform boots, mini skirts, crop tops, lots of accessories, dramatic hair
   - Cat features: Fluffy nekomimi ears, tails, sometimes paw gloves
-  - Dramatic poses: Hands on hips, pointing dramatically, shocked expressions, victory poses
-  - Each character has distinct gyaru style: different hair colors (blonde, pink, purple), different fashion choices
   
-  CORPORATE × GYARU CHAOS:
-  - Corporate elements: Business suits mixed with gyaru fashion, boardroom tables, presentation screens
-  - Data charts and graphs displayed on screens, whiteboards, or held by characters
-  - Meeting room setting with chairs, tables, but everything is CHAOTIC and over-the-top
-  - Corporate jargon in speech bubbles: "Q4 results", "ROI", "KPIs", "synergy" - but said by gyaru cat girls
-  - Business presentations being given by dramatically posed gyaru cat girls
-  - Numbers and statistics shown as props, signs, or visual elements in the scene
+  CRITICAL CHARACTER QUALITY REQUIREMENTS:
+  - PROPER ANATOMY: All characters must have correct human proportions - no distortion, no stretched features
+  - FACE QUALITY: Well-drawn faces with proper facial structure - eyes, nose, mouth in correct positions and sizes
+  - BODY PROPORTIONS: Realistic anime-style proportions - no elongated limbs, no compressed bodies, no distorted torsos
+  - HANDS AND FEET: Properly drawn hands with correct finger count and structure, feet in correct perspective
+  - PERSPECTIVE: Characters drawn in correct perspective relative to the scene - no warped or distorted poses
+  - CONSISTENCY: Each character maintains consistent appearance throughout the scene
+  - PROFESSIONAL ART: High-quality anime/manga art style - clean lines, proper shading, professional rendering
+  - NO DISTORTION: Absolutely NO distorted faces, NO stretched features, NO warped bodies, NO broken anatomy
   
-  EXTREME KAWAII × GYARU STYLING:
+  CHARACTER STYLING (DETAILED GYARU FASHION):
+  - Dramatic poses: Hands on hips, pointing dramatically, shocked expressions, victory poses, dramatic gestures
+  - Gyaru fashion details:
+    * Hair: Bleached blonde, pink, purple, or colorful - often with extensions, curls, or waves
+    * Makeup: Heavy eyeliner, false lashes, colored contacts, tanned skin, glossy lips
+    * Clothing: Platform boots (5-10cm heels), mini skirts, crop tops, cardigans, lots of accessories
+    * Accessories: Large earrings, multiple necklaces, bracelets, rings, hair clips, bags
+    * Nails: Long, decorated nails with patterns or colors
+  - Each character has distinct gyaru style:
+    * Different hair colors: Blonde, pink, purple, blue, or multi-colored
+    * Different fashion choices: Various combinations of gyaru fashion elements
+    * Different personalities: Each character should have a unique look and vibe
+  - Expressive but anatomically correct: Exaggerated expressions are fine, but anatomy must remain proper
+  - Dynamic but stable: Poses can be dynamic and energetic, but characters must look stable and well-drawn
+  - Character variety: Mix of different gyaru substyles (onee-gyaru, kogyaru, agejo, etc.)
+  - Corporate elements: Some characters can mix gyaru fashion with business attire (gyaru blazer, gyaru business suit)
+  
+  CORPORATE × GYARU CHAOS (DETAILED SCENE COMPOSITION):
+  - Corporate elements: 
+    * Business suits mixed with gyaru fashion (gyaru blazers, business skirts with platform boots)
+    * Boardroom tables with papers, laptops, coffee cups scattered chaotically
+    * Presentation screens showing data charts with gyaru-style decorations
+    * Whiteboards with data written in cute fonts with sparkles
+    * Office chairs, some occupied, some knocked over
+    * Corporate documents flying around or being dramatically held
+  - Data charts and graphs displayed on:
+    * Large presentation screens behind characters
+    * Whiteboards with colorful markers
+    * Laptops and tablets held by characters
+    * Printed charts being waved around
+    * Projection screens with animated data
+  - Meeting room setting: 
+    * Corporate boardroom with chairs, tables, but everything is CHAOTIC
+    * Papers flying through the air
+    * Coffee cups, pens, and office supplies scattered
+    * Some characters standing, some sitting, some dramatically posing
+    * Multiple presentation areas with different data being shown
+  - Corporate jargon in speech bubbles: 
+    * "Q4 results are in!" (said excitedly by gyaru cat girl)
+    * "Our ROI is amazing!" (with sparkles and hearts)
+    * "KPIs are through the roof!" (with dramatic gestures)
+    * "Synergy achieved!" (with victory poses)
+    * Mix corporate terms with gyaru slang and cat puns
+  - Business presentations being given by dramatically posed gyaru cat girls:
+    * One character pointing at a chart on screen
+    * Another character holding up a graph
+    * Characters reacting dramatically to data
+    * Multiple characters discussing data in groups
+  - Numbers and statistics shown as:
+    * Props: Large number signs being held
+    * Banners: Data displayed on colorful banners
+    * Signs: Handwritten signs with cute fonts
+    * Visual elements: Numbers integrated into the scene design
+    * Speech bubbles: Numbers mentioned in dialogue
+  
+  EXTREME KAWAII × GYARU STYLING (COMPREHENSIVE):
   - MAXIMUM chaos: Sparkles, glitter, stars, hearts, flowers EVERYWHERE
-  - Holographic gradients and rainbow effects covering everything
-  - ${this.variant === 'y2k-sparkle' ? 'ABSOLUTELY MAXIMUM sparkle effects - make it sparkle like INSANE!' : 'EXTREME sparkle effects throughout - maximum glitter and shine'}
-  - Vibrant colors: Hot pink, neon purple, electric blue, gold, silver - gyaru color palette
-  - Dramatic lighting effects, lens flares, glow effects
-  - Text in bold, flashy fonts with lots of visual effects
-  - Decorative borders with gyaru patterns: zebra stripes, leopard print, stars, hearts
+    * Sparkles floating around characters and data
+    * Glitter effects on clothing and accessories
+    * Stars scattered throughout the scene
+    * Hearts appearing near positive data
+    * Flowers decorating borders and backgrounds
+  - Holographic gradients and rainbow effects:
+    * Iridescent backgrounds that shift colors
+    * Rainbow gradients on clothing and accessories
+    * Holographic effects on presentation screens
+    * Prismatic light effects throughout
+  - ${this.variant === 'y2k-sparkle' ? 'ABSOLUTELY MAXIMUM sparkle effects - make it sparkle like INSANE! Sparkles on EVERYTHING - characters, data, backgrounds, borders!' : 'EXTREME sparkle effects throughout - maximum glitter and shine on characters, data points, and key elements'}
+  - Vibrant colors: 
+    * Hot pink, neon purple, electric blue, gold, silver - gyaru color palette
+    * High saturation, high contrast
+    * Bold color combinations
+    * Neon accents throughout
+  - Dramatic lighting effects:
+    * Lens flares from presentation screens
+    * Glow effects around important data
+    * Dramatic shadows and highlights
+    * Spotlights on key characters
+    * Rim lighting on character edges
+  - Text in bold, flashy fonts:
+    * Decorative fonts with lots of visual effects
+    * Outlined text with gradients
+    * Text with shadows and glows
+    * Text integrated into the chaotic design
+  - Decorative borders with gyaru patterns:
+    * Zebra stripes on some elements
+    * Leopard print on backgrounds
+    * Stars and hearts as patterns
+    * Mix of patterns creating visual chaos
+    * Borders with multiple pattern layers
   
-  DATA AS CORPORATE MEETING CHAOS:
-  - Transform statistics into "meeting moments": "The CEO cat girl announced that sales increased by..."
-  - Present comparisons as "debates" between gyaru cat girls in the meeting
-  - Show timelines as "meeting agenda" or "presentation sequence"
-  - Make processes into "meeting discussions" or "corporate decisions"
-  - Charts and graphs shown on presentation screens, whiteboards, or held by characters
-  - Numbers displayed as dramatic reveals, shocking announcements, or heated discussions
-  - Data points as props: Signs, banners, documents being waved around
+  DATA AS CORPORATE MEETING CHAOS (DETAILED DATA PRESENTATION):
+  - Transform statistics into "meeting moments":
+    * "The CEO cat girl announced that sales increased by..." (with dramatic reveal pose)
+    * "Our marketing team discovered..." (with excited character reactions)
+    * "The data shows incredible growth!" (with celebration scene)
+    * Each statistic becomes a dramatic moment in the meeting
+  - Present comparisons as "debates" between gyaru cat girls:
+    * Two characters on opposite sides of a table
+    * Each presenting their data with dramatic gestures
+    * Visual comparison shown between them
+    * Characters reacting to each other's data
+  - Show timelines as "meeting agenda" or "presentation sequence":
+    * Timeline displayed on presentation screen
+    * Characters pointing to different time points
+    * Meeting agenda shown with cute decorations
+    * Sequence of events told through meeting moments
+  - Make processes into "meeting discussions" or "corporate decisions":
+    * Step-by-step process shown as meeting progression
+    * Characters discussing each step
+    * Decisions made through character interactions
+    * Process flow shown through meeting dynamics
+  - Charts and graphs shown on:
+    * Presentation screens behind characters (large, visible)
+    * Whiteboards with colorful markers and decorations
+    * Laptops and tablets held by characters
+    * Printed charts being dramatically displayed
+    * Projection screens with animated or decorated data
+  - Numbers displayed as:
+    * Dramatic reveals: Large numbers appearing with sparkles
+    * Shocking announcements: Characters reacting to big numbers
+    * Heated discussions: Characters arguing about data
+    * Victory moments: Celebrating good numbers
+  - Data points as props:
+    * Signs: Large number signs being held up
+    * Banners: Data displayed on colorful banners
+    * Documents: Papers with data being waved around
+    * Props: Objects representing data (coins, items, etc.)
+    * Visual elements: Data integrated into scene design
   
   INFORMATION RETENTION (CRITICAL):
   - ALL original data, numbers, and facts MUST be present (just presented in this chaotic scene)
@@ -155,24 +426,60 @@ INFOGRAPHIC TRANSFORMATION - ${variantName.toUpperCase()} VARIANT
 
   private addContentSection(): void {
     if (this.intensity === 1) {
-      this.addSection(`CONTENT OPTIMIZATION (LEVEL 1: SUBTLE):
+      this.addSection(`CONTENT OPTIMIZATION (LEVEL 1: CHILDREN'S EDUCATIONAL POSTER):
 • Content structure:
-  - Preserve all original text and information exactly
-  - Add #MEOWACC hashtag subtly (in a corner or footer, not intrusive)
+  - Transform all content into easy-to-understand language for average people
+  - Explain complex concepts in simple terms (like explaining to a child or friend)
+  - Use visual storytelling: Show data through scenes, characters, and illustrations
+  - Add #MEOWACC hashtag in a cute, friendly way (not intrusive)
   - Include bilingual text (English and Japanese) if space allows
-  - Maintain original text formatting and structure
+  - Use friendly, approachable language - no intimidating jargon
+  
+• Educational approach (DETAILED METHODS):
+  - Make data relatable: Compare numbers to everyday things people know
+    * Money: "This is like buying X pizzas" or "Enough for Y movie tickets"
+    * Size: "As big as X football fields" or "Taller than Y buildings"
+    * Time: "That's like X seasons of your favorite show" or "As long as Y school years"
+  - Use analogies: "This is like..." or "Imagine if..." to create mental connections
+  - Break down big numbers: 
+    * Show what they mean in practical terms
+    * Use visual representations (1000 dots = 1000 items)
+    * Break into smaller chunks ("That's 10 groups of 100!")
+  - Use visual metaphors:
+    * Growth = Growing plants, trees, or flowers
+    * Profits = Happy characters with coins, treasure chests, or gifts
+    * Losses = Sad characters, empty containers, or wilting plants
+    * Success = Characters celebrating, trophies, or victory poses
+    * Progress = Characters climbing stairs, walking paths, or completing journeys
+  - Add chibi cat girl guides who explain the data in friendly ways:
+    * Characters can have speech bubbles explaining concepts
+    * Characters can point to important data
+    * Characters can react to numbers (happy for good news, curious for interesting data)
+  - Make learning fun: Educational but entertaining
+    * Add mini-games or interactive elements visually
+    * Use storytelling: "Once upon a time, the data showed..."
+    * Create character narratives around the data
+  
+• Corporate data made simple:
+  - Transform business terms into plain language
+  - Show what the data means for everyday people
+  - Use corporate setting elements (offices, meetings) but make them cute and chibi
+  - Explain why the data matters in relatable terms
+  - Make statistics visual and engaging
   
 • Engagement optimization:
-  - Enhance readability with subtle kawaii styling
-  - Add small visual interest elements without overwhelming
-  - Keep professional appearance while adding cute touches
+  - Create a friendly, welcoming poster that draws people in
+  - Use pastel colors and chibi characters to make it approachable
+  - Add visual interest with cute illustrations and icons
+  - Make it shareable: People should want to show this to others
   - Ensure mobile-friendly aspect ratio (vertical 9:16 or square 1:1 recommended)
   
 • Quality assurance:
-  - High quality, professional appearance suitable for print and digital
-  - Consistent subtle kawaii aesthetic throughout
+  - High quality educational poster appearance suitable for print and digital
+  - Consistent pastel, chibi, kawaii aesthetic throughout
   - Error-free text and proper grammar
-  - All original information remains fully accessible`);
+  - All original information remains fully accessible, just explained better
+  - Professional art quality with proper character anatomy (chibi style but well-drawn)`);
     } else {
       this.addSection(`CONTENT OPTIMIZATION (LEVEL 2: EXTREME CHAOTIC CORPORATE × GYARU CAT GIRL):
 • Content structure:
@@ -197,25 +504,40 @@ INFOGRAPHIC TRANSFORMATION - ${variantName.toUpperCase()} VARIANT
   - Wild energy: papers flying, sparkles everywhere, exaggerated reactions
   - Gyaru fashion elements: platform shoes, dramatic makeup, flashy outfits, accessories
   
+• CRITICAL CHARACTER QUALITY ASSURANCE:
+  - PROFESSIONAL ANATOMY: All characters must be drawn with proper human anatomy - correct proportions, no distortion
+  - FACE QUALITY: Well-structured faces - proper eye placement, correct nose and mouth proportions, no warped features
+  - BODY STRUCTURE: Realistic anime proportions - proper limb lengths, correct torso structure, natural body curves
+  - HAND QUALITY: Properly drawn hands with 5 fingers each, correct hand structure, no distorted or missing fingers
+  - PERSPECTIVE ACCURACY: Characters drawn in correct perspective - no stretched or compressed body parts
+  - CONSISTENT STYLING: Each character maintains consistent appearance, proportions, and style throughout
+  - NO ARTIFACTS: No distorted faces, no broken anatomy, no warped features, no stretched limbs
+  - HIGH ART QUALITY: Professional manga/comic art style with clean lines, proper shading, and polished rendering
+  
 • Quality assurance:
-  - High quality manga/comic art style with professional polish
+  - High quality manga/comic art style with professional polish and proper character anatomy
   - Consistent EXTREME chaotic gyaru × kawaii aesthetic throughout (INSANELY chaotic but fun!)
   - Error-free text in speech bubbles and corporate elements
-  - All original data still present and accessible through the chaotic corporate meeting scene`);
+  - All original data still present and accessible through the chaotic corporate meeting scene
+  - All characters must be well-drawn with NO distortion, NO warped features, NO broken anatomy`);
     }
   }
 
   private addOutputSection(): void {
     const variantName = this.getVariantName();
     if (this.intensity === 1) {
-      this.addSection(`OUTPUT REQUIREMENTS (LEVEL 1: SUBTLE):
-• Professional-grade ${variantName} anime cat girl infographic with subtle enhancements
-• World-class design quality with ALL original information preserved
-• Subtle kawaii styling that enhances without overwhelming
-${this.variant === 'y2k-sparkle' ? '• Strategic sparkle effects as accents\n' : ''}• Consistent subtle Y2K aesthetic throughout
-• All original data and information fully accessible and readable
-• #MEOWACC hashtag integrated subtly
-• Ready for immediate use across all platforms`);
+      this.addSection(`OUTPUT REQUIREMENTS (LEVEL 1: CHILDREN'S EDUCATIONAL POSTER):
+• Friendly, approachable ${variantName} educational poster that makes data easy to understand
+• Children's educational poster style: Pastel colors, chibi characters, kawaii vibes
+• Corporate meets data theme: Business information explained in simple, visual terms
+• World-class design quality with ALL original information preserved and explained better
+${this.variant === 'y2k-sparkle' ? '• Strategic sparkle effects to add magic and wonder\n' : ''}• Consistent pastel, chibi, kawaii aesthetic throughout
+• All original data and information fully accessible, just explained in simpler, more visual ways
+• Easy to understand for average people - no intimidating jargon, just clear explanations
+• Chibi cat girl characters (nekomimi) as friendly guides explaining the data
+• Visual storytelling: Data shown through scenes, characters, and illustrations
+• #MEOWACC hashtag integrated in a cute, friendly way
+• Ready for immediate use across all platforms - perfect for sharing and learning`);
     } else {
       this.addSection(`OUTPUT REQUIREMENTS (LEVEL 2: EXTREME CHAOTIC CORPORATE × GYARU CAT GIRL):
 • INSANELY CHAOTIC ${variantName} gyaru cat girl corporate meeting storyboard infographic
@@ -228,6 +550,18 @@ ${this.variant === 'y2k-sparkle' ? '• ABSOLUTELY MAXIMUM sparkle effects EVERY
 • Data shown in speech bubbles, presentation screens, signs, and visual elements
 • Storyboard format that makes data MORE engaging through this wild corporate/gyaru/cat girl mashup
 • #MEOWACC hashtag integrated prominently in the chaotic scene design
+
+CRITICAL CHARACTER QUALITY REQUIREMENTS:
+• ALL characters must be drawn with PROFESSIONAL ANATOMY - correct human proportions, NO distortion
+• Faces must be well-structured with proper eye, nose, and mouth placement - NO warped features
+• Bodies must have realistic anime proportions - proper limb lengths, correct structure, NO stretched parts
+• Hands must be properly drawn with 5 fingers each - NO distorted or missing fingers
+• Characters must be drawn in correct perspective - NO compressed or stretched body parts
+• Each character must maintain consistent appearance and proportions throughout the scene
+• Professional manga/comic art quality - clean lines, proper shading, polished rendering
+• ABSOLUTELY NO distorted faces, NO broken anatomy, NO warped features, NO stretched limbs
+• High-quality character art that maintains proper structure even in chaotic, dynamic poses
+
 • Ready for immediate use across all platforms`);
     }
   }

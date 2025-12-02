@@ -215,6 +215,53 @@ export const Step1Upload: React.FC<Step1UploadProps> = ({
               </div>
             )}
 
+            {/* Transformation Intensity (only for infographic mode) */}
+            {mode === 'infographic' && (
+              <div className="flex flex-col gap-2.5 border-t border-gray-300 pt-3">
+                <div className="flex items-center justify-between mb-1">
+                  <label className="font-pixel font-bold text-xs text-gray-700">
+                    Transformation Intensity
+                  </label>
+                </div>
+                <div className="grid grid-cols-2 gap-1.5">
+                  <button
+                    onClick={() => onIntensityChange?.(1)}
+                    className={`
+                      py-1.5 px-1 border border-gray-400 font-pixel text-[10px] font-bold transition-all
+                      ${intensity === 1
+                        ? 'bg-blue-600 text-white border-blue-700'
+                        : 'bg-[#e0e0e0] text-gray-700 hover:bg-gray-300 active:bg-gray-400'}
+                    `}
+                    title="Children's educational poster style - easy to understand data"
+                  >
+                    Level 1: Educational 📚✨
+                  </button>
+                  <button
+                    onClick={() => onIntensityChange?.(2)}
+                    className={`
+                      py-1.5 px-1 border border-gray-400 font-pixel text-[10px] font-bold transition-all relative
+                      ${intensity === 2
+                        ? 'bg-gradient-to-br from-pink-500 via-purple-500 to-pink-500 text-white border-pink-600'
+                        : 'bg-[#e0e0e0] text-gray-700 hover:bg-gray-300 active:bg-gray-400'}
+                    `}
+                    title="Recreate as crazy corporate meeting with gyaru cat girls"
+                  >
+                    {intensity === 2 && (
+                      <span className="absolute inset-0 opacity-20 pointer-events-none" style={{
+                        background: 'repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(255,255,255,0.1) 2px, rgba(255,255,255,0.1) 4px)'
+                      }}></span>
+                    )}
+                    <span className="relative z-10">Level 2: Corporate × Gyaru 🎬💼</span>
+                  </button>
+                </div>
+                <div className="text-[9px] font-pixel text-gray-600">
+                  {intensity === 1 
+                    ? 'Children\'s educational poster: Pastel, chibi, kawaii - makes data easy to understand!'
+                    : 'MAJOR CRAZY SCENE: Corporate meeting meets gyaru cat girls - INSANELY chaotic!'}
+                </div>
+              </div>
+            )}
+
             {/* Manga Panel Configuration */}
             {mode === 'manga-panel' && mangaPanelConfig && onMangaPanelConfigChange && (
               <div className="border-t border-gray-300 pt-4">

@@ -266,9 +266,9 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
                       ? 'bg-gradient-to-br from-blue-300 to-cyan-300 border-t-white border-l-white border-b-gray-600 border-r-gray-600 shadow-out text-black'
                       : 'bg-win-gray border-gray-400 text-gray-600 hover:bg-gray-200 active:shadow-in active:translate-y-[1px]'}
                   `}
-                  title="Retain all info and add small kawaii elements"
+                  title="Children's educational poster style - easy to understand data"
                 >
-                  <span className="relative z-10">Level 1: Subtle ✨</span>
+                  <span className="relative z-10">Level 1: Educational 📚✨</span>
                 </button>
                 <button
                   onClick={() => handleIntensityClick(2)}
@@ -288,7 +288,7 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
               </div>
               <div className="mt-1 text-[8px] font-pixel text-gray-500">
                 {intensity === 1 
-                  ? 'Retains all information with subtle kawaii enhancements'
+                  ? 'Children\'s educational poster: Pastel, chibi, kawaii - makes data easy to understand!'
                   : 'MAJOR CRAZY SCENE: Corporate meeting meets gyaru cat girls - INSANELY chaotic!'}
               </div>
             </div>
