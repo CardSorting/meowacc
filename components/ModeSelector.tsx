@@ -3,10 +3,10 @@ import { playClick } from '../services/audio';
 import { analyzeForInfographic, InfographicRecommendation } from '../utils/infographicDetector';
 import { analyzeLayout, LayoutAnalysis } from '../utils/layoutAnalyzer';
 import { calculateQualityMetrics, getQualityBadgeColor, getQualityBadgeText, QualityMetrics } from '../utils/qualityMetrics';
+import { ModeType, InfographicVariant, InfographicIntensity } from '../types/prompts';
 
-export type ModeType = 'standard' | 'infographic' | 'manga-panel' | 'meme';
-export type InfographicVariant = 'kawaii' | 'nekomimi' | 'y2k-sparkle';
-export type InfographicIntensity = 1 | 2; // 1 = subtle, 2 = overzealous storyboard
+// Re-export for backward compatibility with existing component usage
+export type { ModeType, InfographicVariant, InfographicIntensity };
 
 interface ModeSelectorProps {
   mode: ModeType;

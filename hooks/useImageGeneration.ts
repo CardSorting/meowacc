@@ -2,11 +2,7 @@ import { useState, useRef } from 'react';
 import { playMagic, playProcess, playError } from '../services/audio';
 import { uploadToArchive } from '../services/archive';
 import { extractPromptFromResponse } from '../utils/promptExtractor';
-import { enhancePrompt } from '../utils/promptEnhancer';
-import { getModeKeywords } from '../utils/promptEnhancers/promptValidation';
-import { ModeType, InfographicVariant, InfographicIntensity } from '../components/ModeSelector';
-import { analyzeLayout } from '../utils/layoutAnalyzer';
-import { MangaPanelConfig } from '../components/MangaPanelConfig';
+import { ModeType, InfographicVariant, InfographicIntensity, MangaPanelConfig, GenerateJobPayload } from '../types/prompts';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://api.meowacc.com';
 
@@ -163,57 +159,33 @@ export const useImageGeneration = () => {
     setQueuePosition(null);
 
     try {
-      // Validate and normalize mode
+      // Validate and normalize mode (still useful for client-side validation)
       const validModes: ModeType[] = ['standard', 'infographic', 'manga-panel', 'meme'];
       const normalizedMode: ModeType = (mode && validModes.includes(mode)) ? mode : 'standard';
       
-      // Log mode for debugging
       if (mode !== normalizedMode) {
         console.warn(`[generateImage] Invalid mode "${mode}", defaulting to "standard"`);
       }
-      console.log(`[generateImage] Using mode: ${normalizedMode}, variant: ${variant || 'default'}`);
 
-      // Perform layout analysis for infographic mode
-      let layoutAnalysis;
-      if (normalizedMode === 'infographic') {
-        layoutAnalysis = analyzeLayout(logContent, customPrompt);
-      }
+      // REMOVED: Layout analysis (now done in backend)
+      // REMOVED: Prompt enhancement (now done in backend)
 
-      // Enhance prompt using the prompt enhancer utility with layout analysis
-      const finalPrompt = enhancePrompt({
+      // Prepare payload with raw inputs
+      const payload: GenerateJobPayload = {
+        image: preview,
         customPrompt,
         logContent,
         mode: normalizedMode,
         variant,
-        layoutAnalysis,
-        mangaPanelConfig,
         intensity,
-      });
-      
-      // Validate prompt contains mode indicators before sending
-      const keywords = getModeKeywords(normalizedMode);
-      const hasModeKeyword = keywords.some(kw => finalPrompt.toUpperCase().includes(kw.toUpperCase()));
-      
-      if (!hasModeKeyword) {
-        console.error(`[generateImage] ⚠️ CRITICAL: Prompt missing mode indicators for "${normalizedMode}"!`);
-      } else {
-        console.log(`[generateImage] ✓ Prompt validated - contains strong mode indicators for "${normalizedMode}"`);
-      }
-      
-      console.log(`[generateImage] Generated prompt length: ${finalPrompt.length} characters`);
+        mangaPanelConfig,
+      };
 
-      // Submit job
+      // Submit job with raw inputs
       const response = await fetch(`${API_BASE_URL}/v1/ai/generate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          image: preview,
-          prompt: finalPrompt,
-          mode: normalizedMode,
-          variant,
-          intensity,
-          mangaPanelConfig,
-        }),
+        body: JSON.stringify(payload),
         signal: abortControllerRef.current.signal,
       });
 

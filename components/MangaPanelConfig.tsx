@@ -1,18 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { playClick } from '../services/audio';
-import { InfographicVariant } from './ModeSelector';
+import { InfographicVariant, MangaPanelConfig } from '../types/prompts';
 import { analyzeForMangaPanel } from '../utils/mangaPanelAnalyzer';
 
-export interface MangaPanelConfig {
-  mode: 'automatic' | 'manual';
-  panelCount: number;
-  layout: 'single' | 'vertical-strip' | 'grid' | 'dynamic';
-  composition: 'close-up' | 'medium' | 'wide' | 'mixed';
-  speechBubbles: boolean;
-  actionLines: boolean;
-  screenTones: boolean;
-  variant: InfographicVariant;
-}
+// Re-export for backward compatibility
+export type { MangaPanelConfig };
 
 interface MangaPanelConfigProps {
   config: MangaPanelConfig;
