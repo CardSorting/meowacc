@@ -5,7 +5,7 @@ import { playClick, playSuccess } from '../services/audio';
 import { StudioView } from './StudioView';
 import { OutputView } from './OutputView';
 import { Language, translations } from '../utils/translations';
-import { ModeType, InfographicVariant } from './ModeSelector';
+import { ModeType, InfographicVariant, InfographicIntensity } from './ModeSelector';
 import { MangaPanelConfig as MangaPanelConfigType } from './MangaPanelConfig';
 
 type TranslationKeys = typeof translations.en;
@@ -15,6 +15,7 @@ export const MemeStudio: React.FC = () => {
   const [view, setView] = useState<'studio' | 'output'>('studio');
   const [mode, setMode] = useState<ModeType>('standard');
   const [variant, setVariant] = useState<InfographicVariant>('kawaii');
+  const [intensity, setIntensity] = useState<InfographicIntensity>(1);
   // Smart default: Start in automatic mode for hands-free operation
   const [mangaPanelConfig, setMangaPanelConfig] = useState<MangaPanelConfigType>({
     mode: 'automatic', // Default to automatic for hands-free experience
@@ -84,7 +85,8 @@ export const MemeStudio: React.FC = () => {
     if (!preview) return;
     setView('output');
     const configToUse = mode === 'manga-panel' ? mangaPanelConfig : undefined;
-    await generateImage(preview, prompt, logContent, t, mode, variant, configToUse);
+    const intensityToUse = mode === 'infographic' ? intensity : undefined;
+    await generateImage(preview, prompt, logContent, t, mode, variant, configToUse, intensityToUse);
   };
 
   const handleStartOver = () => {
@@ -126,8 +128,10 @@ export const MemeStudio: React.FC = () => {
       prompt={prompt}
       mode={mode}
       variant={variant}
+      intensity={intensity}
       onModeChange={setMode}
       onVariantChange={setVariant}
+      onIntensityChange={setIntensity}
       mangaPanelConfig={mangaPanelConfig}
       onMangaPanelConfigChange={setMangaPanelConfig}
       t={t}

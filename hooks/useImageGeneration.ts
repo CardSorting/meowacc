@@ -5,7 +5,7 @@ import { uploadToArchive } from '../services/archive';
 import { extractPromptFromResponse } from '../utils/promptExtractor';
 import { enhancePrompt } from '../utils/promptEnhancer';
 import { getModeKeywords } from '../utils/promptEnhancers/promptValidation';
-import { ModeType, InfographicVariant } from '../components/ModeSelector';
+import { ModeType, InfographicVariant, InfographicIntensity } from '../components/ModeSelector';
 import { analyzeLayout } from '../utils/layoutAnalyzer';
 import { MangaPanelConfig } from '../components/MangaPanelConfig';
 
@@ -55,7 +55,8 @@ export const useImageGeneration = () => {
     t: any,
     mode?: ModeType,
     variant?: InfographicVariant,
-    mangaPanelConfig?: MangaPanelConfig
+    mangaPanelConfig?: MangaPanelConfig,
+    intensity?: InfographicIntensity
   ) => {
     if (!preview) return;
     playProcess();
@@ -87,6 +88,7 @@ export const useImageGeneration = () => {
         variant,
         layoutAnalysis,
         mangaPanelConfig,
+        intensity,
       });
       
       // Validate prompt contains mode indicators before sending

@@ -3,7 +3,7 @@
  * Handles prompt generation for infographic mode
  */
 
-import { InfographicVariant } from '../../components/ModeSelector';
+import { InfographicVariant, InfographicIntensity } from '../../components/ModeSelector';
 import { LayoutAnalysis, analyzeLayout, getLayoutRecommendations } from '../layoutAnalyzer';
 import { PromptFactory } from '../prompts/factory';
 import { validatePromptMode } from './promptValidation';
@@ -94,15 +94,16 @@ export interface InfographicHandlerOptions {
   customPrompt?: string;
   logContent?: string;
   layoutAnalysis?: LayoutAnalysis;
+  intensity?: InfographicIntensity;
 }
 
 /**
  * Generates prompt for infographic mode
  */
 export const generateInfographicPrompt = (options: InfographicHandlerOptions): string => {
-  const { variant = 'kawaii', customPrompt, logContent, layoutAnalysis } = options;
+  const { variant = 'kawaii', customPrompt, logContent, layoutAnalysis, intensity = 1 } = options;
   
-  console.log('[infographicHandler] Generating infographic prompt');
+  console.log('[infographicHandler] Generating infographic prompt, intensity:', intensity);
   
   // Perform layout analysis if not provided
   let analysis = layoutAnalysis;
@@ -111,7 +112,7 @@ export const generateInfographicPrompt = (options: InfographicHandlerOptions): s
   }
   
   // Use PromptFactory for consistency
-  const basePrompt = PromptFactory.createInfographicPrompt(variant);
+  const basePrompt = PromptFactory.createInfographicPrompt(variant, intensity);
   let finalPrompt = basePrompt;
   
   // Add adaptive layout instructions if analysis is available

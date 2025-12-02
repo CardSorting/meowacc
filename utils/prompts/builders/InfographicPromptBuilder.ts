@@ -4,15 +4,17 @@
  */
 
 import { BasePromptBuilder } from './BasePromptBuilder';
-import { InfographicVariant } from '../../../components/ModeSelector';
+import { InfographicVariant, InfographicIntensity } from '../../../components/ModeSelector';
 import { StyleFactory } from '../styles/factory';
 
 export class InfographicPromptBuilder extends BasePromptBuilder {
   private variant: InfographicVariant;
+  private intensity: InfographicIntensity;
 
-  constructor(variant: InfographicVariant = 'kawaii') {
+  constructor(variant: InfographicVariant = 'kawaii', intensity: InfographicIntensity = 1) {
     super();
     this.variant = variant;
+    this.intensity = intensity;
   }
 
   build(): string {
@@ -53,31 +55,73 @@ INFOGRAPHIC TRANSFORMATION - ${variantName.toUpperCase()} VARIANT
   }
 
   private addLayoutSection(): void {
-    this.addSection(`INFOGRAPHIC LAYOUT & DESIGN (WORLD-CLASS BEST PRACTICES):
-• Create a professional, optimized infographic layout following design best practices:
+    if (this.intensity === 1) {
+      // Level 1: Subtle - Retain all info and add small elements
+      this.addSection(`INFOGRAPHIC LAYOUT & DESIGN (LEVEL 1: SUBTLE ENHANCEMENT):
+• CRITICAL: Retain ALL original information and data exactly as presented
+• Add subtle kawaii cat moe-moe styling elements without disrupting the core information:
   
-  STRUCTURAL ELEMENTS:
-  - Clear visual hierarchy: Use size, color, and positioning to guide the eye
-  - Balanced composition: Apply rule of thirds, golden ratio, and visual weight distribution
-  - Readable typography: Use clear, legible fonts with proper sizing hierarchy (headings, subheadings, body text)
-  - White space management: Strategic use of negative space for clarity and breathing room
-  - Grid system: Align elements to an invisible grid for professional appearance
+  PRESERVATION REQUIREMENTS:
+  - Keep all original text, numbers, charts, and data visualizations intact
+  - Maintain the original layout structure and information hierarchy
+  - Preserve all factual content and data points exactly as shown
+  - Do NOT remove or alter any information - only enhance visually
   
-  VISUAL DESIGN:
-  - Cute decorative borders with manga panel style and rounded corners
-  - Pastel color scheme (soft pink, lavender, baby blue, mint green, peach) with proper contrast ratios
-  - Holographic gradient backgrounds that enhance readability
-  - ${this.variant === 'y2k-sparkle' ? 'EXTRA sparkles and glitter effects throughout (maximum sparkle variant - use strategically but prominently)' : 'Sparkles and glitter effects used strategically (not overwhelming)'}
-  - Cute icons and decorative elements (stars, hearts, flowers) as visual accents
-  - Soft shadows and depth effects for dimensional appearance
-  - Text in kawaii font style with pastel colors and proper contrast
+  SUBTLE KAWAII ENHANCEMENTS:
+  - Add small decorative elements: tiny stars, hearts, sparkles in corners and margins
+  - Soft pastel color accents (pink, lavender, blue) applied subtly to backgrounds and borders
+  - Cute icons and emoji-style elements as small visual accents (not replacing content)
+  - Gentle rounded corners and soft shadows for a kawaii feel
+  - Small cat ear or nekomimi decorative elements in headers or corners
+  - Holographic gradient effects applied subtly to backgrounds (not overwhelming)
+  - ${this.variant === 'y2k-sparkle' ? 'Extra sparkles used strategically in margins and decorative areas' : 'Minimal sparkles used as subtle accents'}
   
-  INFORMATION ARCHITECTURE:
-  - Logical flow: Information should flow naturally (top to bottom, left to right)
-  - Section separation: Clear visual breaks between different information sections
-  - Visual connectors: Use lines, arrows, or visual elements to connect related information
-  - Data visualization: If numbers or data are present, use charts, graphs, or visual representations
-  - Call-to-action areas: Highlight important information with visual emphasis`);
+  INFORMATION ARCHITECTURE (PRESERVED):
+  - Maintain original logical flow and section structure
+  - Keep all original visual connectors, charts, and data representations
+  - Preserve original typography hierarchy (enhance colors subtly, keep readability)
+  - Original data visualization must remain fully functional and readable`);
+    } else {
+      // Level 2: Overzealous storyboard transformation
+      this.addSection(`INFOGRAPHIC LAYOUT & DESIGN (LEVEL 2: OVERZEALOUS STORYBOARD TRANSFORMATION):
+• CRITICAL: Transform the data into a fun, chaotic, storyboard-style narrative presentation
+• Recreate the information as an engaging storyboard slide with maximum kawaii cat moe-moe transformation
+• While being overzealous with transformation, STILL RETAIN ALL DATA - just present it as a story narrative:
+  
+  STORYBOARD TRANSFORMATION:
+  - Recreate the infographic as a storyboard slide with multiple panels or sections
+  - Transform data points into a narrative story format (e.g., "Once upon a time, the data showed...")
+  - Use manga/comic panel style borders and layouts
+  - Create visual storytelling elements: characters, scenes, and narrative flow
+  - Add speech bubbles, thought bubbles, and narrative text boxes
+  - Use dynamic panel layouts with varying sizes and shapes
+  
+  OVERZEALOUS KAWAII CAT MOE-MOE STYLING:
+  - MAXIMUM kawaii transformation: Everything should be cute, fluffy, and moe-moe
+  - Add cat characters (nekomimi) throughout as data narrators or mascots
+  - Transform charts and graphs into cute, stylized versions with cat themes
+  - Use vibrant pastel colors (pink, purple, blue, yellow) throughout
+  - Add sparkles, glitter, stars, hearts, and flowers EVERYWHERE (chaotic but fun)
+  - Holographic gradients and rainbow effects applied liberally
+  - ${this.variant === 'y2k-sparkle' ? 'MAXIMUM sparkle effects - make it sparkle like crazy!' : 'Heavy sparkle effects throughout'}
+  - Cute decorative borders, frames, and visual elements covering the entire design
+  - Text in playful, kawaii fonts with lots of visual effects
+  
+  DATA PRESENTATION AS STORY NARRATIVE:
+  - Transform statistics into story elements: "The brave data warrior discovered that..."
+  - Present comparisons as character interactions or battles
+  - Show timelines as a journey or adventure
+  - Make processes into a quest or story progression
+  - Add narrative context: "In a world where data tells stories..."
+  - Use visual metaphors: data as characters, trends as journeys, comparisons as battles
+  
+  INFORMATION RETENTION (CRITICAL):
+  - ALL original data, numbers, and facts MUST be present (just presented differently)
+  - Charts and graphs should be transformed but still show the same data
+  - Text information should be rephrased as narrative but retain all key points
+  - The storyboard format should make the data MORE engaging, not less informative
+  - Ensure all original information is accessible and readable despite the transformation`);
+    }
   }
 
   private addAestheticSection(): void {
@@ -86,35 +130,71 @@ INFOGRAPHIC TRANSFORMATION - ${variantName.toUpperCase()} VARIANT
   }
 
   private addContentSection(): void {
-    this.addSection(`CONTENT OPTIMIZATION (ENGAGEMENT-FOCUSED):
+    if (this.intensity === 1) {
+      this.addSection(`CONTENT OPTIMIZATION (LEVEL 1: SUBTLE):
 • Content structure:
-  - Include bilingual text (English and Japanese) if applicable for broader reach
-  - Add #MEOWACC hashtag prominently but not intrusively
-  - Use concise, scannable text (bullet points, short sentences)
-  - Include visual breaks and section headers for easy navigation
+  - Preserve all original text and information exactly
+  - Add #MEOWACC hashtag subtly (in a corner or footer, not intrusive)
+  - Include bilingual text (English and Japanese) if space allows
+  - Maintain original text formatting and structure
   
 • Engagement optimization:
-  - Create engaging, viral-worthy infographic format optimized for social sharing
-  - Use compelling visuals that stop scrolling${this.variant === 'y2k-sparkle' ? ' (enhanced with maximum sparkle effects)' : ''}
-  - Include shareable elements (quotes, statistics, visual metaphors)
+  - Enhance readability with subtle kawaii styling
+  - Add small visual interest elements without overwhelming
+  - Keep professional appearance while adding cute touches
   - Ensure mobile-friendly aspect ratio (vertical 9:16 or square 1:1 recommended)
   
 • Quality assurance:
   - High quality, professional appearance suitable for print and digital
-  - Consistent branding and aesthetic throughout
+  - Consistent subtle kawaii aesthetic throughout
   - Error-free text and proper grammar
-  - Optimized for both dark and light mode viewing`);
+  - All original information remains fully accessible`);
+    } else {
+      this.addSection(`CONTENT OPTIMIZATION (LEVEL 2: STORYBOARD NARRATIVE):
+• Content structure:
+  - Transform all content into storyboard narrative format
+  - Present data as a fun, engaging story with characters and scenes
+  - Add #MEOWACC hashtag prominently in the storyboard design
+  - Include bilingual text (English and Japanese) in narrative style
+  - Use speech bubbles, narrative boxes, and story elements
+  
+• Engagement optimization:
+  - Create maximum viral-worthy storyboard format optimized for social sharing
+  - Use overzealous kawaii visuals that stop scrolling${this.variant === 'y2k-sparkle' ? ' (with MAXIMUM sparkle effects everywhere!)' : ' (with heavy sparkle and glitter effects)'}
+  - Transform statistics into shareable story moments
+  - Make data into memorable narrative scenes
+  - Ensure mobile-friendly aspect ratio (vertical 9:16 or square 1:1 recommended)
+  
+• Quality assurance:
+  - High quality storyboard art style with professional polish
+  - Consistent overzealous kawaii aesthetic throughout (chaotic but fun!)
+  - Error-free narrative text and proper grammar
+  - All original data still present and accessible through the story format`);
+    }
   }
 
   private addOutputSection(): void {
     const variantName = this.getVariantName();
-    this.addSection(`OUTPUT REQUIREMENTS:
-• Professional-grade ${variantName} anime cat girl infographic
-• World-class design quality with proper information hierarchy
-${this.variant === 'y2k-sparkle' ? '• Maximum sparkle effects for maximum visual impact\n' : ''}• Consistent Y2K aesthetic throughout
-• Optimized for maximum engagement and shareability
-• #MEOWACC hashtag integrated naturally
+    if (this.intensity === 1) {
+      this.addSection(`OUTPUT REQUIREMENTS (LEVEL 1: SUBTLE):
+• Professional-grade ${variantName} anime cat girl infographic with subtle enhancements
+• World-class design quality with ALL original information preserved
+• Subtle kawaii styling that enhances without overwhelming
+${this.variant === 'y2k-sparkle' ? '• Strategic sparkle effects as accents\n' : ''}• Consistent subtle Y2K aesthetic throughout
+• All original data and information fully accessible and readable
+• #MEOWACC hashtag integrated subtly
 • Ready for immediate use across all platforms`);
+    } else {
+      this.addSection(`OUTPUT REQUIREMENTS (LEVEL 2: STORYBOARD):
+• Overzealous ${variantName} anime cat girl storyboard infographic
+• Fun, chaotic, narrative presentation that transforms data into a story
+• Maximum kawaii cat moe-moe styling throughout (overzealous but fun!)
+${this.variant === 'y2k-sparkle' ? '• MAXIMUM sparkle effects everywhere for maximum visual impact!\n' : '• Heavy sparkle and glitter effects throughout\n'}• Consistent overzealous Y2K aesthetic (chaotic but engaging)
+• ALL original data retained and presented as narrative story
+• Storyboard format that makes data MORE engaging through storytelling
+• #MEOWACC hashtag integrated prominently in storyboard design
+• Ready for immediate use across all platforms`);
+    }
   }
 }
 

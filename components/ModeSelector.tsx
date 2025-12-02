@@ -6,12 +6,15 @@ import { calculateQualityMetrics, getQualityBadgeColor, getQualityBadgeText, Qua
 
 export type ModeType = 'standard' | 'infographic' | 'manga-panel' | 'meme';
 export type InfographicVariant = 'kawaii' | 'nekomimi' | 'y2k-sparkle';
+export type InfographicIntensity = 1 | 2; // 1 = subtle, 2 = overzealous storyboard
 
 interface ModeSelectorProps {
   mode: ModeType;
   variant?: InfographicVariant;
+  intensity?: InfographicIntensity;
   onModeChange: (mode: ModeType) => void;
   onVariantChange?: (variant: InfographicVariant) => void;
+  onIntensityChange?: (intensity: InfographicIntensity) => void;
   logContent?: string;
   prompt?: string;
   t: any;
@@ -20,8 +23,10 @@ interface ModeSelectorProps {
 export const ModeSelector: React.FC<ModeSelectorProps> = ({
   mode,
   variant = 'kawaii',
+  intensity = 1,
   onModeChange,
   onVariantChange,
+  onIntensityChange,
   logContent,
   prompt,
   t,
@@ -81,6 +86,11 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
   const handleVariantClick = (newVariant: InfographicVariant) => {
     playClick();
     onVariantChange?.(newVariant);
+  };
+
+  const handleIntensityClick = (newIntensity: InfographicIntensity) => {
+    playClick();
+    onIntensityChange?.(newIntensity);
   };
 
   const handleAcceptSuggestion = () => {
@@ -240,6 +250,50 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
               )}
             </div>
           )}
+
+          {/* Transformation Intensity (only for infographic mode) */}
+          {mode === 'infographic' && (
+            <div className="mb-2">
+              <div className="flex items-center justify-between mb-1">
+                <label className="font-pixel font-bold text-xs text-gray-600">Transformation Intensity</label>
+              </div>
+              <div className="grid grid-cols-2 gap-1">
+                <button
+                  onClick={() => handleIntensityClick(1)}
+                  className={`
+                    py-1.5 px-1 border-2 font-pixel text-[10px] font-bold transition-all relative
+                    ${intensity === 1
+                      ? 'bg-gradient-to-br from-blue-300 to-cyan-300 border-t-white border-l-white border-b-gray-600 border-r-gray-600 shadow-out text-black'
+                      : 'bg-win-gray border-gray-400 text-gray-600 hover:bg-gray-200 active:shadow-in active:translate-y-[1px]'}
+                  `}
+                  title="Retain all info and add small kawaii elements"
+                >
+                  <span className="relative z-10">Level 1: Subtle ✨</span>
+                </button>
+                <button
+                  onClick={() => handleIntensityClick(2)}
+                  className={`
+                    py-1.5 px-1 border-2 font-pixel text-[10px] font-bold transition-all relative
+                    ${intensity === 2
+                      ? 'bg-gradient-to-br from-pink-400 via-purple-400 to-pink-400 border-t-white border-l-white border-b-gray-600 border-r-gray-600 shadow-out text-white'
+                      : 'bg-win-gray border-gray-400 text-gray-600 hover:bg-gray-200 active:shadow-in active:translate-y-[1px]'}
+                  `}
+                  title="Recreate as storyboard with overzealous transformation"
+                >
+                  {intensity === 2 && (
+                    <span className="absolute inset-0 bg-glitter opacity-30 pointer-events-none"></span>
+                  )}
+                  <span className="relative z-10">Level 2: Storyboard 🎬</span>
+                </button>
+              </div>
+              <div className="mt-1 text-[8px] font-pixel text-gray-500">
+                {intensity === 1 
+                  ? 'Retains all information with subtle kawaii enhancements'
+                  : 'Transforms data into fun, chaotic storyboard narrative'}
+              </div>
+            </div>
+          )}
+
           <div className="grid grid-cols-3 gap-1">
             <button
               onClick={() => handleVariantClick('kawaii')}

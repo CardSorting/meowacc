@@ -4,7 +4,7 @@
  * Modernized with better type safety and error handling
  */
 
-import type { ModeType, InfographicVariant } from '../../components/ModeSelector';
+import type { ModeType, InfographicVariant, InfographicIntensity } from '../../components/ModeSelector';
 import type { PromptOptions } from './types';
 import { MemeVariant } from './types';
 import {
@@ -37,8 +37,8 @@ export class PromptFactory {
   /**
    * Creates a prompt for infographic mode
    */
-  static createInfographicPrompt(variant: InfographicVariant = 'kawaii'): string {
-    return new InfographicPromptBuilder(variant).build();
+  static createInfographicPrompt(variant: InfographicVariant = 'kawaii', intensity: InfographicIntensity = 1): string {
+    return new InfographicPromptBuilder(variant, intensity).build();
   }
 
   /**
@@ -114,10 +114,11 @@ export class PromptFactory {
     const logContent = (options as any).logContent;
     const customPrompt = (options as any).customPrompt;
     const useContentAware = (options as any).useContentAware !== false; // Default to true
+    const intensity = (options as any).intensity ?? 1;
 
     switch (mode) {
       case 'infographic':
-        return this.createInfographicPrompt(variant ?? 'kawaii');
+        return this.createInfographicPrompt(variant ?? 'kawaii', intensity);
       case 'manga-panel':
         return this.createMangaPanelPrompt(variant ?? 'kawaii');
       case 'meme':

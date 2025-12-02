@@ -19,7 +19,7 @@ import {
   MANGA_PANEL_Y2K_SPARKLE_PROMPT,
   MEME_MODE_PROMPT,
 } from './promptTemplates';
-import { ModeType, InfographicVariant } from '../components/ModeSelector';
+import { ModeType, InfographicVariant, InfographicIntensity } from '../components/ModeSelector';
 import { analyzeLayout, getLayoutRecommendations, LayoutAnalysis } from './layoutAnalyzer';
 import { MangaPanelConfig } from '../components/MangaPanelConfig';
 import { PromptFactory } from './prompts/factory';
@@ -39,6 +39,7 @@ export interface PromptEnhancementOptions {
   variant?: InfographicVariant;
   layoutAnalysis?: LayoutAnalysis;
   mangaPanelConfig?: MangaPanelConfig;
+  intensity?: InfographicIntensity;
 }
 
 /**
@@ -345,12 +346,13 @@ export const enhancePrompt = (options: PromptEnhancementOptions): string => {
   
   // If infographic mode is selected, delegate to infographic handler
   if (validMode === 'infographic') {
-    console.log('[enhancePrompt] Using infographic mode');
+    console.log('[enhancePrompt] Using infographic mode, intensity:', options.intensity);
     return generateInfographicPrompt({
       variant: variant || 'kawaii',
       customPrompt,
       logContent,
       layoutAnalysis,
+      intensity: options.intensity,
     });
   }
   

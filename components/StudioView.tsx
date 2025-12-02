@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ModeType, InfographicVariant } from './ModeSelector';
+import { ModeType, InfographicVariant, InfographicIntensity } from './ModeSelector';
 import { MangaPanelConfig as MangaPanelConfigType } from './MangaPanelConfig';
 import { playClick } from '../services/audio';
 import { Step1Upload } from './steps/Step1Upload';
@@ -19,8 +19,10 @@ interface StudioViewProps {
   prompt?: string;
   mode: ModeType;
   variant: InfographicVariant;
+  intensity?: InfographicIntensity;
   onModeChange: (mode: ModeType) => void;
   onVariantChange: (variant: InfographicVariant) => void;
+  onIntensityChange?: (intensity: InfographicIntensity) => void;
   mangaPanelConfig?: MangaPanelConfigType;
   onMangaPanelConfigChange?: (config: MangaPanelConfigType) => void;
   t: any;
@@ -39,8 +41,10 @@ export const StudioView: React.FC<StudioViewProps> = ({
   prompt,
   mode,
   variant,
+  intensity,
   onModeChange,
   onVariantChange,
+  onIntensityChange,
   mangaPanelConfig,
   onMangaPanelConfigChange,
   t,
@@ -394,8 +398,10 @@ export const StudioView: React.FC<StudioViewProps> = ({
                   onFileChange={onFileChange}
                   mode={mode}
                   variant={variant}
+                  intensity={intensity}
                   onModeChange={onModeChange}
                   onVariantChange={onVariantChange}
+                  onIntensityChange={onIntensityChange}
                   mangaPanelConfig={mangaPanelConfig}
                   onMangaPanelConfigChange={onMangaPanelConfigChange}
                   logContent={logContent}

@@ -1,6 +1,6 @@
 import React from 'react';
 import { ImagePreview } from '../ImagePreview';
-import { ModeType, InfographicVariant } from '../ModeSelector';
+import { ModeType, InfographicVariant, InfographicIntensity } from '../ModeSelector';
 import { MangaPanelConfig, MangaPanelConfig as MangaPanelConfigType } from '../MangaPanelConfig';
 import { playClick } from '../../services/audio';
 import { analyzeForInfographic, InfographicRecommendation } from '../../utils/infographicDetector';
@@ -13,8 +13,10 @@ interface Step1UploadProps {
   onFileChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   mode: ModeType;
   variant: InfographicVariant;
+  intensity?: InfographicIntensity;
   onModeChange: (mode: ModeType) => void;
   onVariantChange: (variant: InfographicVariant) => void;
+  onIntensityChange?: (intensity: InfographicIntensity) => void;
   mangaPanelConfig?: MangaPanelConfigType;
   onMangaPanelConfigChange?: (config: MangaPanelConfigType) => void;
   logContent?: string;
@@ -29,7 +31,9 @@ export const Step1Upload: React.FC<Step1UploadProps> = ({
   onFileChange,
   mode,
   variant,
+  intensity,
   onVariantChange,
+  onIntensityChange,
   mangaPanelConfig,
   onMangaPanelConfigChange,
   logContent,
