@@ -108,7 +108,7 @@ steps:
       - 'gen2'
       - '--set-env-vars'
       - 'VITE_ARCHIVE_API_URL=$$_ARCHIVE_API_URL'
-      - '--startup-cpu-boost' # Faster cold starts
+      - '--cpu-boost' # Faster cold starts
       - '--quiet'
     waitFor: ['push-image-latest']
     timeout: '600s'
