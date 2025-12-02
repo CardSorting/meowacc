@@ -82,45 +82,69 @@ INFOGRAPHIC TRANSFORMATION - ${variantName.toUpperCase()} VARIANT
   - Preserve original typography hierarchy (enhance colors subtly, keep readability)
   - Original data visualization must remain fully functional and readable`);
     } else {
-      // Level 2: Overzealous storyboard transformation
-      this.addSection(`INFOGRAPHIC LAYOUT & DESIGN (LEVEL 2: OVERZEALOUS STORYBOARD TRANSFORMATION):
-• CRITICAL: Transform the data into a fun, chaotic, storyboard-style narrative presentation
-• Recreate the information as an engaging storyboard slide with maximum kawaii cat moe-moe transformation
-• While being overzealous with transformation, STILL RETAIN ALL DATA - just present it as a story narrative:
+      // Level 2: EXTREME CHAOTIC corporate-meets-gyaru cat girl transformation
+      this.addSection(`INFOGRAPHIC LAYOUT & DESIGN (LEVEL 2: EXTREME CHAOTIC CORPORATE × GYARU CAT GIRL TRANSFORMATION):
+• CRITICAL: Transform the data into a MAJOR CRAZY SCENE of corporate meeting meets gyaru cat girls
+• Create an absolutely chaotic, over-the-top storyboard where corporate data collides with gyaru fashion and nekomimi cat girls
+• This should be INSANELY CHAOTIC but STILL RETAIN ALL DATA - present it through this wild corporate/gyaru/cat girl mashup:
   
-  STORYBOARD TRANSFORMATION:
-  - Recreate the infographic as a storyboard slide with multiple panels or sections
-  - Transform data points into a narrative story format (e.g., "Once upon a time, the data showed...")
-  - Use manga/comic panel style borders and layouts
-  - Create visual storytelling elements: characters, scenes, and narrative flow
-  - Add speech bubbles, thought bubbles, and narrative text boxes
-  - Use dynamic panel layouts with varying sizes and shapes
+  THE CHAOTIC SCENE:
+  - Transform the entire infographic into a CRAZY CORPORATE MEETING SCENE
+  - Picture a wild corporate boardroom or office space filled with GYARU CAT GIRLS (nekomimi)
+  - Gyaru style: Tanned skin, dramatic makeup, flashy fashion, platform shoes, bleached hair, super glamorous
+  - Cat girls (nekomimi) with fluffy cat ears, tails, and kawaii features
+  - Corporate setting: Boardroom tables, presentation screens, charts on walls, business attire mixed with gyaru fashion
+  - CHAOTIC ELEMENTS: Papers flying, sparkles everywhere, dramatic poses, exaggerated expressions, wild energy
   
-  OVERZEALOUS KAWAII CAT MOE-MOE STYLING:
-  - MAXIMUM kawaii transformation: Everything should be cute, fluffy, and moe-moe
-  - Add cat characters (nekomimi) throughout as data narrators or mascots
-  - Transform charts and graphs into cute, stylized versions with cat themes
-  - Use vibrant pastel colors (pink, purple, blue, yellow) throughout
-  - Add sparkles, glitter, stars, hearts, and flowers EVERYWHERE (chaotic but fun)
-  - Holographic gradients and rainbow effects applied liberally
-  - ${this.variant === 'y2k-sparkle' ? 'MAXIMUM sparkle effects - make it sparkle like crazy!' : 'Heavy sparkle effects throughout'}
-  - Cute decorative borders, frames, and visual elements covering the entire design
-  - Text in playful, kawaii fonts with lots of visual effects
+  STORYBOARD TRANSFORMATION (EXTREME):
+  - Recreate as a manga/comic storyboard showing a CRAZY CORPORATE MEETING
+  - Multiple panels showing different "scenes" of the meeting
+  - Gyaru cat girls presenting data, arguing about statistics, dramatically reacting to numbers
+  - Speech bubbles with corporate jargon mixed with gyaru slang and cat puns
+  - Thought bubbles showing their reactions to the data
+  - Dynamic action lines, speed lines, and dramatic effects
+  - Panels showing different aspects of the data as different "meeting moments"
   
-  DATA PRESENTATION AS STORY NARRATIVE:
-  - Transform statistics into story elements: "The brave data warrior discovered that..."
-  - Present comparisons as character interactions or battles
-  - Show timelines as a journey or adventure
-  - Make processes into a quest or story progression
-  - Add narrative context: "In a world where data tells stories..."
-  - Use visual metaphors: data as characters, trends as journeys, comparisons as battles
+  GYARU CAT GIRL CHARACTERS:
+  - Multiple gyaru cat girl characters throughout the scene
+  - Each representing different data points or sections
+  - Gyaru fashion: Platform boots, mini skirts, crop tops, lots of accessories, dramatic hair
+  - Cat features: Fluffy nekomimi ears, tails, sometimes paw gloves
+  - Dramatic poses: Hands on hips, pointing dramatically, shocked expressions, victory poses
+  - Each character has distinct gyaru style: different hair colors (blonde, pink, purple), different fashion choices
+  
+  CORPORATE × GYARU CHAOS:
+  - Corporate elements: Business suits mixed with gyaru fashion, boardroom tables, presentation screens
+  - Data charts and graphs displayed on screens, whiteboards, or held by characters
+  - Meeting room setting with chairs, tables, but everything is CHAOTIC and over-the-top
+  - Corporate jargon in speech bubbles: "Q4 results", "ROI", "KPIs", "synergy" - but said by gyaru cat girls
+  - Business presentations being given by dramatically posed gyaru cat girls
+  - Numbers and statistics shown as props, signs, or visual elements in the scene
+  
+  EXTREME KAWAII × GYARU STYLING:
+  - MAXIMUM chaos: Sparkles, glitter, stars, hearts, flowers EVERYWHERE
+  - Holographic gradients and rainbow effects covering everything
+  - ${this.variant === 'y2k-sparkle' ? 'ABSOLUTELY MAXIMUM sparkle effects - make it sparkle like INSANE!' : 'EXTREME sparkle effects throughout - maximum glitter and shine'}
+  - Vibrant colors: Hot pink, neon purple, electric blue, gold, silver - gyaru color palette
+  - Dramatic lighting effects, lens flares, glow effects
+  - Text in bold, flashy fonts with lots of visual effects
+  - Decorative borders with gyaru patterns: zebra stripes, leopard print, stars, hearts
+  
+  DATA AS CORPORATE MEETING CHAOS:
+  - Transform statistics into "meeting moments": "The CEO cat girl announced that sales increased by..."
+  - Present comparisons as "debates" between gyaru cat girls in the meeting
+  - Show timelines as "meeting agenda" or "presentation sequence"
+  - Make processes into "meeting discussions" or "corporate decisions"
+  - Charts and graphs shown on presentation screens, whiteboards, or held by characters
+  - Numbers displayed as dramatic reveals, shocking announcements, or heated discussions
+  - Data points as props: Signs, banners, documents being waved around
   
   INFORMATION RETENTION (CRITICAL):
-  - ALL original data, numbers, and facts MUST be present (just presented differently)
-  - Charts and graphs should be transformed but still show the same data
-  - Text information should be rephrased as narrative but retain all key points
-  - The storyboard format should make the data MORE engaging, not less informative
-  - Ensure all original information is accessible and readable despite the transformation`);
+  - ALL original data, numbers, and facts MUST be present (just presented in this chaotic scene)
+  - Charts and graphs should be visible in the scene (on screens, boards, or as props)
+  - Text information should be in speech bubbles, signs, or presentation materials
+  - The chaotic corporate/gyaru/cat girl format should make the data MORE engaging and memorable
+  - Ensure all original information is accessible through the scene, speech bubbles, and visual elements`);
     }
   }
 
@@ -150,26 +174,34 @@ INFOGRAPHIC TRANSFORMATION - ${variantName.toUpperCase()} VARIANT
   - Error-free text and proper grammar
   - All original information remains fully accessible`);
     } else {
-      this.addSection(`CONTENT OPTIMIZATION (LEVEL 2: STORYBOARD NARRATIVE):
+      this.addSection(`CONTENT OPTIMIZATION (LEVEL 2: EXTREME CHAOTIC CORPORATE × GYARU CAT GIRL):
 • Content structure:
-  - Transform all content into storyboard narrative format
-  - Present data as a fun, engaging story with characters and scenes
-  - Add #MEOWACC hashtag prominently in the storyboard design
-  - Include bilingual text (English and Japanese) in narrative style
-  - Use speech bubbles, narrative boxes, and story elements
+  - Transform all content into a CRAZY CORPORATE MEETING SCENE with gyaru cat girls
+  - Present data through dramatic meeting moments, presentations, and character interactions
+  - Add #MEOWACC hashtag prominently in the chaotic scene design
+  - Include bilingual text (English and Japanese) in speech bubbles and signs
+  - Use corporate meeting elements: presentations, discussions, dramatic reveals
   
 • Engagement optimization:
-  - Create maximum viral-worthy storyboard format optimized for social sharing
-  - Use overzealous kawaii visuals that stop scrolling${this.variant === 'y2k-sparkle' ? ' (with MAXIMUM sparkle effects everywhere!)' : ' (with heavy sparkle and glitter effects)'}
-  - Transform statistics into shareable story moments
-  - Make data into memorable narrative scenes
+  - Create MAXIMUM viral-worthy chaotic scene format optimized for social sharing
+  - Use EXTREME overzealous gyaru × kawaii visuals that stop scrolling${this.variant === 'y2k-sparkle' ? ' (with ABSOLUTELY MAXIMUM sparkle effects everywhere - INSANE sparkle!)' : ' (with EXTREME sparkle and glitter effects throughout)'}
+  - Transform statistics into dramatic "meeting announcements" or "corporate reveals"
+  - Make data into memorable chaotic scenes with gyaru cat girls reacting dramatically
   - Ensure mobile-friendly aspect ratio (vertical 9:16 or square 1:1 recommended)
   
+• The chaotic scene should include:
+  - Multiple gyaru cat girl characters in corporate setting
+  - Dramatic poses, expressions, and interactions
+  - Corporate meeting elements: tables, screens, presentations, documents
+  - Data displayed as meeting content: charts on screens, numbers in speech bubbles, statistics as props
+  - Wild energy: papers flying, sparkles everywhere, exaggerated reactions
+  - Gyaru fashion elements: platform shoes, dramatic makeup, flashy outfits, accessories
+  
 • Quality assurance:
-  - High quality storyboard art style with professional polish
-  - Consistent overzealous kawaii aesthetic throughout (chaotic but fun!)
-  - Error-free narrative text and proper grammar
-  - All original data still present and accessible through the story format`);
+  - High quality manga/comic art style with professional polish
+  - Consistent EXTREME chaotic gyaru × kawaii aesthetic throughout (INSANELY chaotic but fun!)
+  - Error-free text in speech bubbles and corporate elements
+  - All original data still present and accessible through the chaotic corporate meeting scene`);
     }
   }
 
@@ -185,14 +217,17 @@ ${this.variant === 'y2k-sparkle' ? '• Strategic sparkle effects as accents\n' 
 • #MEOWACC hashtag integrated subtly
 • Ready for immediate use across all platforms`);
     } else {
-      this.addSection(`OUTPUT REQUIREMENTS (LEVEL 2: STORYBOARD):
-• Overzealous ${variantName} anime cat girl storyboard infographic
-• Fun, chaotic, narrative presentation that transforms data into a story
-• Maximum kawaii cat moe-moe styling throughout (overzealous but fun!)
-${this.variant === 'y2k-sparkle' ? '• MAXIMUM sparkle effects everywhere for maximum visual impact!\n' : '• Heavy sparkle and glitter effects throughout\n'}• Consistent overzealous Y2K aesthetic (chaotic but engaging)
-• ALL original data retained and presented as narrative story
-• Storyboard format that makes data MORE engaging through storytelling
-• #MEOWACC hashtag integrated prominently in storyboard design
+      this.addSection(`OUTPUT REQUIREMENTS (LEVEL 2: EXTREME CHAOTIC CORPORATE × GYARU CAT GIRL):
+• INSANELY CHAOTIC ${variantName} gyaru cat girl corporate meeting storyboard infographic
+• MAJOR CRAZY SCENE of corporate meeting meets gyaru fashion meets nekomimi cat girls
+• EXTREME overzealous transformation: corporate data presented through wild gyaru cat girl meeting chaos
+• Maximum gyaru × kawaii cat moe-moe styling throughout (INSANELY chaotic but fun!)
+${this.variant === 'y2k-sparkle' ? '• ABSOLUTELY MAXIMUM sparkle effects EVERYWHERE for INSANE visual impact!\n' : '• EXTREME sparkle and glitter effects throughout - maximum chaos!\n'}• Consistent EXTREME chaotic gyaru × Y2K aesthetic (INSANELY chaotic but engaging)
+• Corporate meeting setting with gyaru cat girls presenting, discussing, and reacting to data
+• ALL original data retained and presented through the chaotic corporate meeting scene
+• Data shown in speech bubbles, presentation screens, signs, and visual elements
+• Storyboard format that makes data MORE engaging through this wild corporate/gyaru/cat girl mashup
+• #MEOWACC hashtag integrated prominently in the chaotic scene design
 • Ready for immediate use across all platforms`);
     }
   }

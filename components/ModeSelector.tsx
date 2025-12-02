@@ -278,18 +278,18 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
                       ? 'bg-gradient-to-br from-pink-400 via-purple-400 to-pink-400 border-t-white border-l-white border-b-gray-600 border-r-gray-600 shadow-out text-white'
                       : 'bg-win-gray border-gray-400 text-gray-600 hover:bg-gray-200 active:shadow-in active:translate-y-[1px]'}
                   `}
-                  title="Recreate as storyboard with overzealous transformation"
+                  title="Recreate as crazy corporate meeting with gyaru cat girls"
                 >
                   {intensity === 2 && (
                     <span className="absolute inset-0 bg-glitter opacity-30 pointer-events-none"></span>
                   )}
-                  <span className="relative z-10">Level 2: Storyboard 🎬</span>
+                  <span className="relative z-10">Level 2: Corporate × Gyaru 🎬💼</span>
                 </button>
               </div>
               <div className="mt-1 text-[8px] font-pixel text-gray-500">
                 {intensity === 1 
                   ? 'Retains all information with subtle kawaii enhancements'
-                  : 'Transforms data into fun, chaotic storyboard narrative'}
+                  : 'MAJOR CRAZY SCENE: Corporate meeting meets gyaru cat girls - INSANELY chaotic!'}
               </div>
             </div>
           )}
