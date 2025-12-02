@@ -70,3 +70,27 @@ temp
 .tmp
 .temp
 
+# Build artifacts and caches
+.vite
+.cache
+*.tsbuildinfo
+.eslintcache
+
+# Cloud Build files (not needed in image)
+cloudbuild.yaml
+deploy.sh
+*.sh
+!setup-domain.sh
+
+# Deployment docs (not needed in image)
+DEPLOYMENT*.md
+TROUBLESHOOTING*.md
+CLOUDBUILD*.md
+DNS*.md
+GEMINI*.md
+PRODUCTION.md
+IMPROVEMENTS.md
+NEXT_STEPS.md
+QUICK_DEPLOY.md
+SETUP.md
+

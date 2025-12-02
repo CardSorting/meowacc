@@ -100,6 +100,7 @@ DEPLOY_CMD="gcloud run deploy $SERVICE_NAME \
   --max-instances $MAX_INSTANCES \
   --concurrency $CONCURRENCY \
   --cpu-throttling \
+  --startup-cpu-boost \
   --port 8080 \
   --set-env-vars VITE_ARCHIVE_API_URL=$ARCHIVE_API_URL \
   --execution-environment gen2"

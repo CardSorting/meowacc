@@ -25,8 +25,22 @@ steps:
         echo "GEMINI_API_KEY provided (length: $$GEMINI_KEY_LEN)"
         BUILD_DATE=$$(date -u +"%Y-%m-%dT%H:%M:%SZ")
         VCS_REF=$${SHORT_SHA:-latest}
+        # Enable BuildKit for better caching and performance
+        export DOCKER_BUILDKIT=1
+        export BUILDKIT_PROGRESS=plain
+        
+        echo "🔍 Checking for existing image cache..."
+        # Try to pull existing image for cache, but don't fail if it doesn't exist
+        # Use timeout to prevent hanging
+        timeout 30 docker pull "gcr.io/$PROJECT_ID/meowacc-frontend:latest" 2>/dev/null && \
+          echo "✅ Found existing image for cache" || \
+          echo "ℹ️  No existing image found, building from scratch"
+        
+        # Build with optimized caching and BuildKit features
+        echo "🏗️  Starting Docker build with optimizations..."
         BUILD_ARGS=(
           "build"
+          "--build-arg" "BUILDKIT_INLINE_CACHE=1"
           "--build-arg" "BUILD_DATE=$$BUILD_DATE"
           "--build-arg" "VCS_REF=$$VCS_REF"
           "--build-arg" "VERSION=$${TAG_NAME:-latest}"
@@ -34,15 +48,22 @@ steps:
           "--build-arg" "GEMINI_API_KEY=$$GEMINI_API_KEY"
           "-t" "gcr.io/$PROJECT_ID/meowacc-frontend:latest"
           "-f" "Dockerfile"
-          "--cache-from" "gcr.io/$PROJECT_ID/meowacc-frontend:latest"
-          "."
+          "--progress=plain"
+          "--pull=false" # Don't pull base images every time (faster)
         )
+        # Add cache-from only if we successfully pulled the image
+        if docker images "gcr.io/$PROJECT_ID/meowacc-frontend:latest" --format "{{.Repository}}:{{.Tag}}" 2>/dev/null | grep -q "meowacc-frontend:latest"; then
+          BUILD_ARGS+=("--cache-from" "gcr.io/$PROJECT_ID/meowacc-frontend:latest")
+          echo "📦 Using cache from existing image"
+        fi
         # Only add SHORT_SHA tag if it's not empty
         if [ -n "$$SHORT_SHA" ]; then
           BUILD_ARGS+=("-t" "gcr.io/$PROJECT_ID/meowacc-frontend:$$SHORT_SHA")
         fi
+        BUILD_ARGS+=(".")
         docker "$${BUILD_ARGS[@]}"
-    timeout: '1200s'
+        echo "✅ Docker build completed successfully"
+    timeout: '600s'
     
   # Push container images with caching
   # Push latest tag (SHORT_SHA tag is optional and handled in build step)
@@ -87,6 +108,7 @@ steps:
       - 'gen2'
       - '--set-env-vars'
       - 'VITE_ARCHIVE_API_URL=$$_ARCHIVE_API_URL'
+      - '--startup-cpu-boost' # Faster cold starts
       - '--quiet'
     waitFor: ['push-image-latest']
     timeout: '600s'
