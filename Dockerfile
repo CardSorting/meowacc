@@ -66,9 +66,9 @@ RUN if [ -z "$GEMINI_API_KEY" ]; then \
     fi
 
 # Build the application with optimizations
-# Use BuildKit cache mount for node_modules/.cache and Vite cache
+# Use BuildKit cache mount for node_modules/.cache only
+# Note: Don't cache dist/.vite as it conflicts with Vite's build process
 RUN --mount=type=cache,target=/app/node_modules/.cache \
-    --mount=type=cache,target=/app/dist/.vite \
     npm run build
 
 # Verify build output exists

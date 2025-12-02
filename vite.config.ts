@@ -38,7 +38,6 @@ export default defineConfig(({ mode }) => {
             // Manual chunk splitting for better caching
             manualChunks: {
               'react-vendor': ['react', 'react-dom'],
-              'vite-vendor': ['vite'],
             },
             // Optimize chunk file names
             chunkFileNames: 'assets/js/[name]-[hash].js',
