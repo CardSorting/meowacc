@@ -7,27 +7,39 @@ steps:
   - name: 'gcr.io/cloud-builders/docker'
     id: 'build-image'
     entrypoint: 'bash'
+    env:
+      - 'GEMINI_API_KEY=${_GEMINI_API_KEY}'
+      - 'ARCHIVE_API_URL=${_ARCHIVE_API_URL}'
+      - 'TAG_NAME=${_TAG_NAME}'
     args:
       - '-c'
       - |
         set -e
+        # Verify GEMINI_API_KEY is provided
+        if [ -z "$$GEMINI_API_KEY" ]; then
+          echo "ERROR: _GEMINI_API_KEY substitution variable is required but was not provided"
+          echo "Please provide it via --substitutions=_GEMINI_API_KEY=your_key"
+          exit 1
+        fi
+        GEMINI_KEY_LEN=$$(echo -n "$$GEMINI_API_KEY" | wc -c)
+        echo "GEMINI_API_KEY provided (length: $$GEMINI_KEY_LEN)"
         BUILD_DATE=$$(date -u +"%Y-%m-%dT%H:%M:%SZ")
-        VCS_REF=${SHORT_SHA:-latest}
+        VCS_REF=$${SHORT_SHA:-latest}
         BUILD_ARGS=(
           "build"
           "--build-arg" "BUILD_DATE=$$BUILD_DATE"
           "--build-arg" "VCS_REF=$$VCS_REF"
-          "--build-arg" "VERSION=$$_TAG_NAME"
-          "--build-arg" "VITE_ARCHIVE_API_URL=$$_ARCHIVE_API_URL"
-          "--build-arg" "GEMINI_API_KEY=$$_GEMINI_API_KEY"
-          "-t" "gcr.io/$PROJECT_ID/meowacc-frontend:latest"
+          "--build-arg" "VERSION=$${TAG_NAME:-latest}"
+          "--build-arg" "VITE_ARCHIVE_API_URL=$${ARCHIVE_API_URL:-https://api.meowacc.com/v1/archive}"
+          "--build-arg" "GEMINI_API_KEY=$$GEMINI_API_KEY"
+          "-t" "gcr.io/$$PROJECT_ID/meowacc-frontend:latest"
           "-f" "Dockerfile"
-          "--cache-from" "gcr.io/$PROJECT_ID/meowacc-frontend:latest"
+          "--cache-from" "gcr.io/$$PROJECT_ID/meowacc-frontend:latest"
           "."
         )
         # Only add SHORT_SHA tag if it's not empty
         if [ -n "$$SHORT_SHA" ]; then
-          BUILD_ARGS+=("-t" "gcr.io/$PROJECT_ID/meowacc-frontend:$$SHORT_SHA")
+          BUILD_ARGS+=("-t" "gcr.io/$$PROJECT_ID/meowacc-frontend:$$SHORT_SHA")
         fi
         docker "$${BUILD_ARGS[@]}"
     timeout: '1200s'
@@ -89,8 +101,7 @@ steps:
 substitutions:
   _ARCHIVE_API_URL: 'https://api.meowacc.com/v1/archive'
   _TAG_NAME: 'latest'
-  # _GEMINI_API_KEY must be provided via command line (empty default will fail validation)
-  _GEMINI_API_KEY: ''
+  # _GEMINI_API_KEY must be provided via command line (not defined here to make it required)
 
 # Images to be pushed to the registry
 # Note: SHORT_SHA tag is handled in build steps; only latest is needed here

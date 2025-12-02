@@ -67,12 +67,20 @@ if [ -z "$GEMINI_API_KEY" ]; then
     fi
 fi
 
+# Verify GEMINI_API_KEY is set before building
+if [ -z "$GEMINI_API_KEY" ]; then
+    echo -e "${RED}❌ Error: GEMINI_API_KEY is empty, cannot proceed with build${NC}"
+    exit 1
+fi
+
 # Build with cache optimization and build args
 echo -e "${GREEN}📦 Building Docker image with optimizations...${NC}"
+echo -e "${BLUE}   GEMINI_API_KEY length: ${#GEMINI_API_KEY}${NC}"
+# Use explicit substitution format - Cloud Build requires KEY=VALUE format
 gcloud builds submit \
   --config=cloudbuild.yaml \
   --region=$REGION \
-  --substitutions=_GEMINI_API_KEY="$GEMINI_API_KEY",_ARCHIVE_API_URL="$ARCHIVE_API_URL",_TAG_NAME="latest" \
+  --substitutions=_GEMINI_API_KEY="${GEMINI_API_KEY}",_ARCHIVE_API_URL="${ARCHIVE_API_URL}",_TAG_NAME="latest" \
   --machine-type=e2-highcpu-8 \
   --timeout=20m
 

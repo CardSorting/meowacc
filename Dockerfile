@@ -43,6 +43,9 @@ ARG BUILD_DATE
 ARG VCS_REF
 ARG VERSION=latest
 
+# Verify API key is set (debug - shows length only)
+RUN if [ -z "$GEMINI_API_KEY" ]; then echo "ERROR: GEMINI_API_KEY is not set!"; exit 1; else echo "GEMINI_API_KEY is set (length: ${#GEMINI_API_KEY})"; fi
+
 # Build the application
 RUN npm run build
 
