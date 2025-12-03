@@ -108,9 +108,7 @@ spec:
         
         # Environment variables
         env:
-        # Port must match containerPort
-        - name: PORT
-          value: '8080'
+        # Note: PORT is automatically set by Cloud Run based on containerPort
         # Build-time variables are embedded in the image
         # Runtime configuration can be added here if needed
         

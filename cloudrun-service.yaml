@@ -54,8 +54,7 @@ spec:
         env:
         # Build-time environment variables should be set via build args
         # Runtime environment variables can be set here if needed
-        - name: PORT
-          value: '8080'
+        # Note: PORT is automatically set by Cloud Run, don't override it
         # Health check endpoints
         startupProbe:
           httpGet:
