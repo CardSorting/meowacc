@@ -40,7 +40,12 @@ export const useImageGeneration = () => {
       }
 
       try {
-        const response = await fetch(`${API_BASE_URL}/v1/ai/jobs/${jobId}`, {
+        // OPTIMIZATION: Use lightweight mode for polling to reduce payload size
+        // Only fetch full result when job is completed
+        const isLightweight: boolean = lastStatus !== 'completed';
+        const url: string = `${API_BASE_URL}/v1/ai/jobs/${jobId}${isLightweight ? '?lightweight=true' : ''}`;
+        
+        const response: Response = await fetch(url, {
           signal: abortControllerRef.current?.signal,
         });
         
@@ -53,7 +58,18 @@ export const useImageGeneration = () => {
           throw new Error(`Failed to get job status: ${response.statusText}`);
         }
 
-        const status = await response.json();
+        let status: any = await response.json();
+        
+        // If lightweight response indicates job completed, fetch full result
+        if (isLightweight && status.status === 'completed' && status.hasResult) {
+          const fullResponse: Response = await fetch(`${API_BASE_URL}/v1/ai/jobs/${jobId}`, {
+            signal: abortControllerRef.current?.signal,
+          });
+          if (fullResponse.ok) {
+            const fullStatus: any = await fullResponse.json();
+            status = { ...status, ...fullStatus };
+          }
+        }
 
         if (onUpdate) {
           onUpdate(status);
