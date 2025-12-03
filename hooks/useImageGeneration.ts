@@ -17,11 +17,14 @@ export const useImageGeneration = () => {
   const [error, setError] = useState<string | null>(null);
   const [queuePosition, setQueuePosition] = useState<number | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
+  // OPTIMIZATION: Track in-flight requests to prevent duplicate submissions
+  const inFlightRequestRef = useRef<Promise<any> | null>(null);
 
   // Poll job status with exponential backoff and adaptive intervals
   const pollJobStatus = async (
     jobId: string,
-    onUpdate?: (status: any) => void
+    onUpdate?: (status: any) => void,
+    signal?: AbortSignal
   ): Promise<any> => {
     const initialInterval = 1000; // Start with 1 second
     const maxInterval = 10000; // Max 10 seconds between polls
@@ -35,7 +38,8 @@ export const useImageGeneration = () => {
 
     for (let i = 0; i < maxAttempts; i++) {
       // Check if cancelled
-      if (abortControllerRef.current?.signal.aborted) {
+      const abortSignal = signal || abortControllerRef.current?.signal;
+      if (abortSignal?.aborted) {
         throw new Error('Job cancelled');
       }
 
@@ -46,7 +50,7 @@ export const useImageGeneration = () => {
         const url: string = `${API_BASE_URL}/v1/ai/jobs/${jobId}${isLightweight ? '?lightweight=true' : ''}`;
         
         const response: Response = await fetch(url, {
-          signal: abortControllerRef.current?.signal,
+          signal: abortSignal,
         });
         
         if (!response.ok) {
@@ -63,7 +67,7 @@ export const useImageGeneration = () => {
         // If lightweight response indicates job completed, fetch full result
         if (isLightweight && status.status === 'completed' && status.hasResult) {
           const fullResponse: Response = await fetch(`${API_BASE_URL}/v1/ai/jobs/${jobId}`, {
-            signal: abortControllerRef.current?.signal,
+            signal: abortSignal,
           });
           if (fullResponse.ok) {
             const fullStatus: any = await fullResponse.json();
@@ -131,6 +135,17 @@ export const useImageGeneration = () => {
   const analyzeImage = async (preview: string) => {
     if (!preview) return;
 
+    // OPTIMIZATION: Prevent duplicate requests - if a request is in flight, wait for it
+    if (inFlightRequestRef.current) {
+      try {
+        await inFlightRequestRef.current;
+      } catch {
+        // Ignore errors from previous request
+      }
+      // Check if still analyzing (user might have cancelled)
+      if (!analyzing) return;
+    }
+
     // Cancel previous request
     abortControllerRef.current?.abort();
     abortControllerRef.current = new AbortController();
@@ -143,7 +158,9 @@ export const useImageGeneration = () => {
     setPrompt('');
     setQueuePosition(null);
 
-    try {
+    // OPTIMIZATION: Track in-flight request to prevent duplicates
+    const requestPromise = (async () => {
+      try {
       // Compress image if needed before sending to reduce payload size
       let imageToSend = preview;
       if (needsCompression(preview, 500)) {
@@ -169,7 +186,7 @@ export const useImageGeneration = () => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ image: cleanImage }),
-        signal: abortControllerRef.current.signal,
+        signal: abortControllerRef.current?.signal,
       });
 
       if (!response.ok) {
@@ -195,7 +212,7 @@ export const useImageGeneration = () => {
             setLogContent('Analyzing image...');
           }
         }
-      });
+      }, abortControllerRef.current?.signal);
 
       if (result.status === 'completed' && result.result?.analysis) {
         setLogContent(result.result.analysis);
@@ -205,6 +222,17 @@ export const useImageGeneration = () => {
       } else {
         throw new Error(result.error || 'Analysis failed');
       }
+      } finally {
+        // Clear in-flight request when done
+        inFlightRequestRef.current = null;
+      }
+    })();
+
+    // Store the promise to prevent duplicate requests
+    inFlightRequestRef.current = requestPromise;
+
+    try {
+      await requestPromise;
     } catch (err) {
       if (err instanceof Error && err.name === 'AbortError') {
         return; // Cancelled, don't show error
@@ -217,6 +245,7 @@ export const useImageGeneration = () => {
     } finally {
       setAnalyzing(false);
       setQueuePosition(null);
+      inFlightRequestRef.current = null;
     }
   };
 
@@ -230,6 +259,17 @@ export const useImageGeneration = () => {
   ) => {
     if (!preview) return;
 
+    // OPTIMIZATION: Prevent duplicate requests - if a request is in flight, wait for it
+    if (inFlightRequestRef.current) {
+      try {
+        await inFlightRequestRef.current;
+      } catch {
+        // Ignore errors from previous request
+      }
+      // Check if still loading (user might have cancelled)
+      if (!loading) return;
+    }
+
     // Cancel previous request
     abortControllerRef.current?.abort();
     abortControllerRef.current = new AbortController();
@@ -239,7 +279,9 @@ export const useImageGeneration = () => {
     setError(null);
     setQueuePosition(null);
 
-    try {
+    // OPTIMIZATION: Track in-flight request to prevent duplicates
+    const requestPromise = (async () => {
+      try {
       // Compress image if needed before sending to reduce payload size
       let imageToSend = preview;
       if (needsCompression(preview, 500)) {
@@ -274,7 +316,7 @@ export const useImageGeneration = () => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
-        signal: abortControllerRef.current.signal,
+        signal: abortControllerRef.current?.signal,
       });
 
       if (!response.ok) {
@@ -289,7 +331,7 @@ export const useImageGeneration = () => {
         if (status.queuePosition !== undefined) {
           setQueuePosition(status.queuePosition);
         }
-      });
+      }, abortControllerRef.current?.signal);
 
       if (result.status === 'completed' && result.result?.image) {
         setGeneratedImage(result.result.image);
@@ -302,6 +344,17 @@ export const useImageGeneration = () => {
       } else {
         throw new Error(result.error || 'Generation failed');
       }
+      } finally {
+        // Clear in-flight request when done
+        inFlightRequestRef.current = null;
+      }
+    })();
+
+    // Store the promise to prevent duplicate requests
+    inFlightRequestRef.current = requestPromise;
+
+    try {
+      await requestPromise;
     } catch (err) {
       if (err instanceof Error && err.name === 'AbortError') {
         return; // Cancelled, don't show error
@@ -312,6 +365,7 @@ export const useImageGeneration = () => {
     } finally {
       setLoading(false);
       setQueuePosition(null);
+      inFlightRequestRef.current = null;
     }
   };
 
