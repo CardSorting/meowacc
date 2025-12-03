@@ -7,18 +7,204 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies
 node_modules
 dist
 dist-ssr
-*.local
 
+# ============================================
+# SECURITY: Environment Variables & Secrets
+# ============================================
+# Never commit environment files with secrets
+.env
+.env.*
+!.env.example
+.env.local
+.env.development
+.env.development.local
+.env.test
+.env.test.local
+.env.production
+.env.production.local
+*.local
+.env*.local
+
+# API Keys and Secrets
+*.key
+*.pem
+*.p12
+*.pfx
+*.secret
+*secret*
+*secrets*
+*credentials*
+*credential*
+*api-key*
+*apikey*
+*token*
+*.token
+
+# Configuration files that might contain secrets
+config.local.*
+config.production.*
+secrets.json
+credentials.json
+*.credentials
+config/secrets.*
+config/credentials.*
+
+# Supabase service role keys (NEVER commit)
+*service-role*
+*service_role*
+supabase-service-role-key.txt
+
+# Google Cloud / GCP credentials
+# Note: We use specific patterns to avoid ignoring important JSON files
+gcp-key.json
+gcp-credentials.json
+service-account*.json
+*-service-account.json
+*-credentials.json
+*-key.json
+gcp*.json
+!package.json
+!package-lock.json
+!tsconfig.json
+!tsconfig.*.json
+!*.config.json
+!vite.config.ts
+
+# Docker secrets
+docker-secrets/
+*.docker-secret
+
+# ============================================
+# Build Artifacts (may contain embedded secrets)
+# ============================================
+build/
+dist/
+.next/
+out/
+.cache/
+.parcel-cache/
+.vite/
+
+# ============================================
+# Backup & Temporary Files
+# ============================================
+*.bak
+*.backup
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ============================================
 # Editor directories and files
+# ============================================
 .vscode/*
 !.vscode/extensions.json
+!.vscode/settings.json
 .idea
-.DS_Store
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+
+# ============================================
+# OS-specific files
+# ============================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
+
+# ============================================
+# Testing & Coverage
+# ============================================
+coverage/
+.nyc_output/
+*.lcov
+.jest/
+
+# ============================================
+# Deployment & CI/CD
+# ============================================
+# Keep cloudbuild.yaml but ignore local deployment configs
+deploy.local.sh
+*.local.sh
+.gcloudignore.local
+# Ignore deployment scripts with hardcoded secrets
+deploy-with-secrets.sh
+*-secrets.sh
+*.secret.sh
+
+# ============================================
+# Package Manager
+# ============================================
+package-lock.json.backup
+yarn.lock.backup
+pnpm-lock.yaml.backup
+
+# ============================================
+# Misc
+# ============================================
+*.pid
+*.seed
+*.pid.lock
+.npm
+.eslintcache
+.stylelintcache
+
+# ============================================
+# Security: Additional Patterns
+# ============================================
+# Files that might accidentally contain secrets
+*.dump
+*.sql
+!schema.sql
+!migrations/*.sql
+*.db
+*.sqlite
+*.sqlite3
+
+# Session storage
+sessions/
+*.session
+
+# OAuth tokens and refresh tokens
+*.oauth
+oauth-tokens.json
+.refresh-token
+
+# Private keys and certificates
+private/
+*.private
+*.cert
+*.crt
+*.ca-bundle
+
+# Backup files that might contain secrets
+*.old
+*.orig
+*.save
+*.sav
+
+# IDE workspace files that might contain secrets
+*.code-workspace
+.vscode/settings.json
+!.vscode/settings.json.example
+.idea/workspace.xml
+.idea/tasks.xml
+
+# Local configuration overrides
+local.config.*
+local.*.config.*
+*.local.config
