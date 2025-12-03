@@ -1,8 +1,49 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Window } from './components/Window';
 import { MemeStudio } from './components/MemeStudio';
+import { AuthProvider, useAuth } from './contexts/AuthContext';
+import { AuthModal } from './components/auth/AuthModal';
+import { UserMenu } from './components/auth/UserMenu';
+import { UpdatePasswordForm } from './components/auth/UpdatePasswordForm';
+import { handleAuthCallback } from './pages/AuthCallback';
 
-function App() {
+function AppContent() {
+  const { user, initialized } = useAuth();
+  const [showAuthModal, setShowAuthModal] = useState(false);
+  const [authMode, setAuthMode] = useState<'login' | 'signup' | 'reset' | 'update-password'>('login');
+  const [showPasswordUpdate, setShowPasswordUpdate] = useState(false);
+  const [authCallbackProcessed, setAuthCallbackProcessed] = useState(false);
+
+  // Handle auth callbacks on mount
+  useEffect(() => {
+    const processCallback = async () => {
+      if (authCallbackProcessed) return;
+      
+      // Check if we're in a callback (has hash params)
+      if (window.location.hash) {
+        const result = await handleAuthCallback();
+        
+        if (result.success) {
+          if (result.requiresPasswordUpdate) {
+            setShowPasswordUpdate(true);
+            setAuthMode('update-password');
+          }
+        }
+        
+        setAuthCallbackProcessed(true);
+      } else {
+        setAuthCallbackProcessed(true);
+      }
+    };
+
+    processCallback();
+  }, [authCallbackProcessed]);
+
+  const handleAuthSuccess = () => {
+    setShowAuthModal(false);
+    setShowPasswordUpdate(false);
+  };
+
   return (
     <div className="min-h-screen p-2 md:p-6 flex items-center justify-center relative overflow-hidden font-pixel">
       
@@ -22,9 +63,40 @@ function App() {
          </div>
       </div>
 
+      {/* Auth Button/User Menu - Top Right */}
+      <div className="fixed top-4 right-4 z-50">
+        {!initialized ? (
+          <div className="text-sm text-gray-600">Loading...</div>
+        ) : user ? (
+          <UserMenu />
+        ) : (
+          <button
+            onClick={() => {
+              setAuthMode('login');
+              setShowAuthModal(true);
+            }}
+            className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors text-sm font-medium"
+          >
+            Sign In
+          </button>
+        )}
+      </div>
+
       <div className="max-w-5xl w-full z-10 h-[92vh] md:h-[85vh] flex flex-col">
         <Window title="MEOWACC 2000" icon="🎨" className="h-full">
-          <MemeStudio />
+          {showPasswordUpdate ? (
+            <div className="p-6 max-w-md mx-auto">
+              <h2 className="text-2xl font-bold mb-4">Update Password</h2>
+              <UpdatePasswordForm
+                onSuccess={() => {
+                  setShowPasswordUpdate(false);
+                  handleAuthSuccess();
+                }}
+              />
+            </div>
+          ) : (
+            <MemeStudio />
+          )}
         </Window>
       </div>
 
@@ -40,7 +112,24 @@ function App() {
             <span className="hidden sm:inline">11:59 PM</span>
           </div>
       </div>
+
+      {/* Auth Modal */}
+      {showAuthModal && (
+        <AuthModal
+          initialMode={authMode}
+          onClose={() => setShowAuthModal(false)}
+          onSuccess={handleAuthSuccess}
+        />
+      )}
     </div>
+  );
+}
+
+function App() {
+  return (
+    <AuthProvider>
+      <AppContent />
+    </AuthProvider>
   );
 }
 

@@ -4,6 +4,7 @@ import { uploadToArchive } from '../services/archive';
 import { extractPromptFromResponse } from '../utils/promptExtractor';
 import { InfographicVariant, InfographicIntensity, GenerateJobPayload } from '../src/types/prompts';
 import { compressImage, cleanBase64, needsCompression } from '../utils/imageCompression';
+import { authenticatedFetch } from '../lib/auth';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://api.meowacc.com';
 
@@ -66,7 +67,7 @@ export const useImageGeneration = () => {
         
         // If lightweight response indicates job completed, fetch full result
         if (isLightweight && status.status === 'completed' && status.hasResult) {
-          const fullResponse: Response = await fetch(`${API_BASE_URL}/v1/ai/jobs/${jobId}`, {
+          const fullResponse: Response = await authenticatedFetch(`${API_BASE_URL}/v1/ai/jobs/${jobId}`, {
             signal: abortSignal,
           });
           if (fullResponse.ok) {
@@ -182,9 +183,8 @@ export const useImageGeneration = () => {
       const cleanImage = cleanBase64(imageToSend);
 
       // Submit job
-      const response = await fetch(`${API_BASE_URL}/v1/ai/analyze`, {
+      const response = await authenticatedFetch(`${API_BASE_URL}/v1/ai/analyze`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ image: cleanImage }),
         signal: abortControllerRef.current?.signal,
       });
@@ -312,9 +312,8 @@ export const useImageGeneration = () => {
       };
 
       // Submit job with raw inputs
-      const response = await fetch(`${API_BASE_URL}/v1/ai/generate`, {
+      const response = await authenticatedFetch(`${API_BASE_URL}/v1/ai/generate`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
         signal: abortControllerRef.current?.signal,
       });
