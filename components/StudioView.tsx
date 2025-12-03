@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ModeType, InfographicVariant, InfographicIntensity } from './ModeSelector';
-import { MangaPanelConfig as MangaPanelConfigType } from './MangaPanelConfig';
+import { InfographicVariant, InfographicIntensity } from './ModeSelector';
 import { playClick } from '../services/audio';
 import { Step1Upload } from './steps/Step1Upload';
 import { Step2Analyze } from './steps/Step2Analyze';
@@ -17,14 +16,10 @@ interface StudioViewProps {
   logContent: string;
   isLogActive: boolean;
   prompt?: string;
-  mode: ModeType;
   variant: InfographicVariant;
   intensity?: InfographicIntensity;
-  onModeChange: (mode: ModeType) => void;
   onVariantChange: (variant: InfographicVariant) => void;
   onIntensityChange?: (intensity: InfographicIntensity) => void;
-  mangaPanelConfig?: MangaPanelConfigType;
-  onMangaPanelConfigChange?: (config: MangaPanelConfigType) => void;
   t: any;
 }
 
@@ -39,14 +34,10 @@ export const StudioView: React.FC<StudioViewProps> = ({
   logContent,
   isLogActive,
   prompt,
-  mode,
   variant,
   intensity,
-  onModeChange,
   onVariantChange,
   onIntensityChange,
-  mangaPanelConfig,
-  onMangaPanelConfigChange,
   t,
 }) => {
   // Step wizard state
@@ -296,68 +287,12 @@ export const StudioView: React.FC<StudioViewProps> = ({
             <span className="font-pixel text-sm truncate">{t.myPictures}</span>
           </div>
           
-          {/* Viral Influencer Mode (Default General-Purpose Transformation) */}
+          {/* Infographic Mode (Always Active) */}
           <div 
-            onClick={() => {
-              playClick();
-              onModeChange('standard');
-            }}
-            className={`flex items-center gap-2 p-1 cursor-pointer group rounded-sm min-w-[100px] md:min-w-0 transition-colors ${
-              mode === 'standard' 
-                ? 'bg-blue-600 text-white' 
-                : 'hover:bg-blue-600 hover:text-white'
-            }`}
-          >
-            <span className="text-xl">🐈</span>
-            <span className="font-pixel text-sm truncate">{t.nekomimiGen}</span>
-          </div>
-          
-          {/* Infographic Mode */}
-          <div 
-            onClick={() => {
-              playClick();
-              onModeChange('infographic');
-            }}
-            className={`flex items-center gap-2 p-1 cursor-pointer group rounded-sm min-w-[100px] md:min-w-0 transition-colors ${
-              mode === 'infographic' 
-                ? 'bg-blue-600 text-white' 
-                : 'hover:bg-blue-600 hover:text-white'
-            }`}
+            className="flex items-center gap-2 p-1 bg-blue-600 text-white cursor-default rounded-sm min-w-[100px] md:min-w-0"
           >
             <span className="text-xl">📊</span>
             <span className="font-pixel text-sm truncate">{t.infographicMode}</span>
-          </div>
-          
-          {/* Manga Panel Mode */}
-          <div 
-            onClick={() => {
-              playClick();
-              onModeChange('manga-panel');
-            }}
-            className={`flex items-center gap-2 p-1 cursor-pointer group rounded-sm min-w-[100px] md:min-w-0 transition-colors ${
-              mode === 'manga-panel' 
-                ? 'bg-blue-600 text-white' 
-                : 'hover:bg-blue-600 hover:text-white'
-            }`}
-          >
-            <span className="text-xl">📖</span>
-            <span className="font-pixel text-sm truncate">{t.mangaPanelMode}</span>
-          </div>
-          
-          {/* Meme Mode */}
-          <div 
-            onClick={() => {
-              playClick();
-              onModeChange('meme');
-            }}
-            className={`flex items-center gap-2 p-1 cursor-pointer group rounded-sm min-w-[100px] md:min-w-0 transition-colors ${
-              mode === 'meme' 
-                ? 'bg-blue-600 text-white' 
-                : 'hover:bg-blue-600 hover:text-white'
-            }`}
-          >
-            <span className="text-xl">😂</span>
-            <span className="font-pixel text-sm truncate">{t.memeMode}</span>
           </div>
         </div>
 
@@ -396,14 +331,10 @@ export const StudioView: React.FC<StudioViewProps> = ({
                   preview={preview}
                   fileInputRef={fileInputRef}
                   onFileChange={onFileChange}
-                  mode={mode}
                   variant={variant}
                   intensity={intensity}
-                  onModeChange={onModeChange}
                   onVariantChange={onVariantChange}
                   onIntensityChange={onIntensityChange}
-                  mangaPanelConfig={mangaPanelConfig}
-                  onMangaPanelConfigChange={onMangaPanelConfigChange}
                   logContent={logContent}
                   prompt={prompt}
                   totalSteps={totalSteps}

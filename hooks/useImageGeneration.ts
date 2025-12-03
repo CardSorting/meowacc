@@ -2,7 +2,7 @@ import { useState, useRef } from 'react';
 import { playMagic, playProcess, playError } from '../services/audio';
 import { uploadToArchive } from '../services/archive';
 import { extractPromptFromResponse } from '../utils/promptExtractor';
-import { ModeType, InfographicVariant, InfographicIntensity, MangaPanelConfig, GenerateJobPayload } from '../types/prompts';
+import { InfographicVariant, InfographicIntensity, GenerateJobPayload } from '../src/types/prompts';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://api.meowacc.com';
 
@@ -142,9 +142,7 @@ export const useImageGeneration = () => {
     customPrompt: string,
     logContent: string,
     t: any,
-    mode?: ModeType,
     variant?: InfographicVariant,
-    mangaPanelConfig?: MangaPanelConfig,
     intensity?: InfographicIntensity
   ) => {
     if (!preview) return;
@@ -159,26 +157,13 @@ export const useImageGeneration = () => {
     setQueuePosition(null);
 
     try {
-      // Validate and normalize mode (still useful for client-side validation)
-      const validModes: ModeType[] = ['standard', 'infographic', 'manga-panel', 'meme'];
-      const normalizedMode: ModeType = (mode && validModes.includes(mode)) ? mode : 'standard';
-      
-      if (mode !== normalizedMode) {
-        console.warn(`[generateImage] Invalid mode "${mode}", defaulting to "standard"`);
-      }
-
-      // REMOVED: Layout analysis (now done in backend)
-      // REMOVED: Prompt enhancement (now done in backend)
-
-      // Prepare payload with raw inputs
+      // Prepare payload - always infographic mode (backend handles it)
       const payload: GenerateJobPayload = {
         image: preview,
         customPrompt,
         logContent,
-        mode: normalizedMode,
         variant,
         intensity,
-        mangaPanelConfig,
       };
 
       // Submit job with raw inputs

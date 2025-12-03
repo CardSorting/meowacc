@@ -1,7 +1,6 @@
 import React from 'react';
 import { ImagePreview } from '../ImagePreview';
-import { ModeType, InfographicVariant, InfographicIntensity } from '../ModeSelector';
-import { MangaPanelConfig, MangaPanelConfig as MangaPanelConfigType } from '../MangaPanelConfig';
+import { InfographicVariant, InfographicIntensity } from '../ModeSelector';
 import { playClick } from '../../services/audio';
 import { analyzeForInfographic, InfographicRecommendation } from '../../utils/infographicDetector';
 import { analyzeLayout, LayoutAnalysis } from '../../utils/layoutAnalyzer';
@@ -11,14 +10,10 @@ interface Step1UploadProps {
   preview: string | null;
   fileInputRef: React.RefObject<HTMLInputElement | null>;
   onFileChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  mode: ModeType;
   variant: InfographicVariant;
   intensity?: InfographicIntensity;
-  onModeChange: (mode: ModeType) => void;
   onVariantChange: (variant: InfographicVariant) => void;
   onIntensityChange?: (intensity: InfographicIntensity) => void;
-  mangaPanelConfig?: MangaPanelConfigType;
-  onMangaPanelConfigChange?: (config: MangaPanelConfigType) => void;
   logContent?: string;
   prompt?: string;
   totalSteps: number;
@@ -29,13 +24,10 @@ export const Step1Upload: React.FC<Step1UploadProps> = ({
   preview,
   fileInputRef,
   onFileChange,
-  mode,
   variant,
   intensity,
   onVariantChange,
   onIntensityChange,
-  mangaPanelConfig,
-  onMangaPanelConfigChange,
   logContent,
   prompt,
   totalSteps,
@@ -45,25 +37,19 @@ export const Step1Upload: React.FC<Step1UploadProps> = ({
   const [layoutAnalysis, setLayoutAnalysis] = React.useState<LayoutAnalysis | null>(null);
   const [qualityMetrics, setQualityMetrics] = React.useState<QualityMetrics | null>(null);
 
-  // Analyze content for intelligent recommendations
+  // Analyze content for intelligent recommendations (always infographic mode)
   React.useEffect(() => {
     if (logContent || prompt) {
       const analysis = analyzeForInfographic(logContent, prompt);
       setRecommendation(analysis);
       
-      if (mode === 'infographic') {
-        const layout = analyzeLayout(logContent, prompt);
-        setLayoutAnalysis(layout);
-        const metrics = calculateQualityMetrics(mode, variant, layout, !!preview, logContent);
-        setQualityMetrics(metrics);
-      } else if (mode === 'manga-panel') {
-        const layout = analyzeLayout(logContent, prompt);
-        setLayoutAnalysis(layout);
-        const metrics = calculateQualityMetrics('infographic', variant, layout, !!preview, logContent);
-        setQualityMetrics(metrics);
-      }
+      // Always perform layout analysis (always infographic mode)
+      const layout = analyzeLayout(logContent, prompt);
+      setLayoutAnalysis(layout);
+      const metrics = calculateQualityMetrics('infographic', variant, layout, !!preview, logContent);
+      setQualityMetrics(metrics);
     }
-  }, [logContent, prompt, mode, variant, preview]);
+  }, [logContent, prompt, variant, preview]);
 
   const handleVariantClick = (newVariant: InfographicVariant) => {
     playClick();
@@ -129,32 +115,23 @@ export const Step1Upload: React.FC<Step1UploadProps> = ({
               <span className="font-pixel font-bold text-sm text-gray-800">{t.systemProperties}</span>
             </div>
             <span className="text-xs font-pixel text-gray-600">
-              {mode === 'standard' && '🐈'}
-              {mode === 'infographic' && '📊'}
-              {mode === 'manga-panel' && '📖'}
-              {mode === 'meme' && '😂'}
+              📊
             </span>
           </div>
 
           <div className="p-4 flex flex-col gap-4">
-            {/* Mode Selection Info */}
+            {/* Infographic Mode Info */}
             <div className="p-3 bg-gray-50 border border-gray-300">
               <p className="text-xs font-pixel text-gray-700 mb-2">
-                Current mode: <span className="font-bold">
-                  {mode === 'standard' && '🐈 ' + t.standardMode}
-                  {mode === 'infographic' && '📊 ' + t.infographicMode}
-                  {mode === 'manga-panel' && '📖 ' + t.mangaPanelMode}
-                  {mode === 'meme' && '😂 ' + t.memeMode}
-                </span>
+                Mode: <span className="font-bold">📊 {t.infographicMode}</span>
               </p>
               <p className="text-[10px] font-pixel text-gray-600">
-                Change mode using the sidebar on the left
+                Transform images into kawaii infographics
               </p>
             </div>
 
-            {/* Mode-Specific Settings */}
-            {(mode === 'infographic' || mode === 'manga-panel') && (
-              <div className="flex flex-col gap-2.5">
+            {/* Variant and Intensity Settings */}
+            <div className="flex flex-col gap-2.5">
                 <div className="flex items-center justify-between mb-1">
                   <label className="font-pixel font-bold text-xs text-gray-700">
                     {t.variantSelector}
@@ -213,11 +190,9 @@ export const Step1Upload: React.FC<Step1UploadProps> = ({
                   </div>
                 )}
               </div>
-            )}
 
-            {/* Transformation Intensity (only for infographic mode) */}
-            {mode === 'infographic' && (
-              <div className="flex flex-col gap-2.5 border-t border-gray-300 pt-3">
+            {/* Transformation Intensity */}
+            <div className="flex flex-col gap-2.5 border-t border-gray-300 pt-3">
                 <div className="flex items-center justify-between mb-1">
                   <label className="font-pixel font-bold text-xs text-gray-700">
                     Transformation Intensity
@@ -260,23 +235,6 @@ export const Step1Upload: React.FC<Step1UploadProps> = ({
                     : 'MAJOR CRAZY SCENE: Corporate meeting meets gyaru cat girls - INSANELY chaotic!'}
                 </div>
               </div>
-            )}
-
-            {/* Manga Panel Configuration */}
-            {mode === 'manga-panel' && mangaPanelConfig && onMangaPanelConfigChange && (
-              <div className="border-t border-gray-300 pt-4">
-                <MangaPanelConfig
-                  config={mangaPanelConfig}
-                  onConfigChange={onMangaPanelConfigChange}
-                  preview={preview}
-                  logContent={logContent}
-                  prompt={prompt}
-                  variant={variant}
-                  onVariantChange={onVariantChange}
-                  t={t}
-                />
-              </div>
-            )}
           </div>
         </div>
       </div>

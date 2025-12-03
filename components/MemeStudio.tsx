@@ -5,28 +5,15 @@ import { playClick, playSuccess } from '../services/audio';
 import { StudioView } from './StudioView';
 import { OutputView } from './OutputView';
 import { Language, translations } from '../utils/translations';
-import { ModeType, InfographicVariant, InfographicIntensity } from './ModeSelector';
-import { MangaPanelConfig as MangaPanelConfigType } from './MangaPanelConfig';
+import { InfographicVariant, InfographicIntensity } from './ModeSelector';
 
 type TranslationKeys = typeof translations.en;
 
 export const MemeStudio: React.FC = () => {
   const [language, setLanguage] = useState<Language>('en');
   const [view, setView] = useState<'studio' | 'output'>('studio');
-  const [mode, setMode] = useState<ModeType>('standard');
   const [variant, setVariant] = useState<InfographicVariant>('kawaii');
   const [intensity, setIntensity] = useState<InfographicIntensity>(1);
-  // Smart default: Start in automatic mode for hands-free operation
-  const [mangaPanelConfig, setMangaPanelConfig] = useState<MangaPanelConfigType>({
-    mode: 'automatic', // Default to automatic for hands-free experience
-    panelCount: 1,
-    layout: 'single',
-    composition: 'mixed',
-    speechBubbles: true, // Enable by default - works for most content
-    actionLines: false,
-    screenTones: false,
-    variant: variant,
-  });
 
   const t: TranslationKeys = translations[language] as TranslationKeys;
 
@@ -44,25 +31,7 @@ export const MemeStudio: React.FC = () => {
     reset: resetGeneration,
   } = useImageGeneration();
 
-  // Sync variant with manga panel config
-  useEffect(() => {
-    if (mode === 'manga-panel') {
-      setMangaPanelConfig(prev => ({ ...prev, variant }));
-    }
-  }, [variant, mode]);
-
-  // Auto-switch to manga-panel mode if content suggests it
-  useEffect(() => {
-    if (logContent && mode !== 'manga-panel') {
-      const mangaIndicators = /(manga|comic|panel|strip|page|chibi|kawaii|anime|story|narrative)/i.test(logContent);
-      const sequenceIndicators = /(step|stage|sequence|timeline|story|journey)/i.test(logContent);
-      
-      if (mangaIndicators || (sequenceIndicators && logContent.length > 200)) {
-        // Suggest manga panel mode (but don't force - user can dismiss)
-        // This could trigger a suggestion banner in the future
-      }
-    }
-  }, [logContent, mode]);
+  // Removed mode-specific logic - only infographic mode supported
 
   // Play success sound when generation finishes
   useEffect(() => {
@@ -84,9 +53,7 @@ export const MemeStudio: React.FC = () => {
   const handleGenerate = async () => {
     if (!preview) return;
     setView('output');
-    const configToUse = mode === 'manga-panel' ? mangaPanelConfig : undefined;
-    const intensityToUse = mode === 'infographic' ? intensity : undefined;
-    await generateImage(preview, prompt, logContent, t, mode, variant, configToUse, intensityToUse);
+    await generateImage(preview, prompt, logContent, t, variant, intensity);
   };
 
   const handleStartOver = () => {
@@ -126,14 +93,10 @@ export const MemeStudio: React.FC = () => {
       logContent={logContent}
       isLogActive={isLogActive}
       prompt={prompt}
-      mode={mode}
       variant={variant}
       intensity={intensity}
-      onModeChange={setMode}
       onVariantChange={setVariant}
       onIntensityChange={setIntensity}
-      mangaPanelConfig={mangaPanelConfig}
-      onMangaPanelConfigChange={setMangaPanelConfig}
       t={t}
     />
   );
