@@ -18,8 +18,6 @@ interface StudioViewProps {
   prompt?: string;
   variant: InfographicVariant;
   intensity?: InfographicIntensity;
-  onVariantChange: (variant: InfographicVariant) => void;
-  onIntensityChange?: (intensity: InfographicIntensity) => void;
   t: any;
 }
 
@@ -36,8 +34,6 @@ export const StudioView: React.FC<StudioViewProps> = ({
   prompt,
   variant,
   intensity,
-  onVariantChange,
-  onIntensityChange,
   t,
 }) => {
   // Step wizard state
@@ -331,12 +327,6 @@ export const StudioView: React.FC<StudioViewProps> = ({
                   preview={preview}
                   fileInputRef={fileInputRef}
                   onFileChange={onFileChange}
-                  variant={variant}
-                  intensity={intensity}
-                  onVariantChange={onVariantChange}
-                  onIntensityChange={onIntensityChange}
-                  logContent={logContent}
-                  prompt={prompt}
                   totalSteps={totalSteps}
                   t={t}
                 />

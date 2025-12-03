@@ -12,8 +12,9 @@ type TranslationKeys = typeof translations.en;
 export const MemeStudio: React.FC = () => {
   const [language, setLanguage] = useState<Language>('en');
   const [view, setView] = useState<'studio' | 'output'>('studio');
-  const [variant, setVariant] = useState<InfographicVariant>('kawaii');
-  const [intensity, setIntensity] = useState<InfographicIntensity>(1);
+  // Fixed defaults: educational (intensity 1) and nekomimi style
+  const [variant] = useState<InfographicVariant>('nekomimi');
+  const [intensity] = useState<InfographicIntensity>(1);
 
   const t: TranslationKeys = translations[language] as TranslationKeys;
 
@@ -95,8 +96,6 @@ export const MemeStudio: React.FC = () => {
       prompt={prompt}
       variant={variant}
       intensity={intensity}
-      onVariantChange={setVariant}
-      onIntensityChange={setIntensity}
       t={t}
     />
   );
