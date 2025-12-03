@@ -3,6 +3,7 @@ import { playMagic, playProcess, playError } from '../services/audio';
 import { uploadToArchive } from '../services/archive';
 import { extractPromptFromResponse } from '../utils/promptExtractor';
 import { InfographicVariant, InfographicIntensity, GenerateJobPayload } from '../src/types/prompts';
+import { compressImage, cleanBase64, needsCompression } from '../utils/imageCompression';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://api.meowacc.com';
 
@@ -17,13 +18,20 @@ export const useImageGeneration = () => {
   const [queuePosition, setQueuePosition] = useState<number | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
 
-  // Poll job status
+  // Poll job status with exponential backoff and adaptive intervals
   const pollJobStatus = async (
     jobId: string,
     onUpdate?: (status: any) => void
   ): Promise<any> => {
-    const pollInterval = 2000; // 2 seconds
-    const maxAttempts = 300; // 10 minutes max
+    const initialInterval = 1000; // Start with 1 second
+    const maxInterval = 10000; // Max 10 seconds between polls
+    const minInterval = 500; // Min 500ms for active processing
+    const maxAttempts = 600; // 10 minutes max (with adaptive intervals)
+    
+    let currentInterval = initialInterval;
+    let consecutiveNoChange = 0;
+    let lastQueuePosition: number | undefined = undefined;
+    let lastStatus: string | undefined = undefined;
 
     for (let i = 0; i < maxAttempts; i++) {
       // Check if cancelled
@@ -32,8 +40,16 @@ export const useImageGeneration = () => {
       }
 
       try {
-        const response = await fetch(`${API_BASE_URL}/v1/ai/jobs/${jobId}`);
+        const response = await fetch(`${API_BASE_URL}/v1/ai/jobs/${jobId}`, {
+          signal: abortControllerRef.current?.signal,
+        });
+        
         if (!response.ok) {
+          // On 404, job might not exist yet - retry with backoff
+          if (response.status === 404 && i < 5) {
+            await new Promise((resolve) => setTimeout(resolve, 500));
+            continue;
+          }
           throw new Error(`Failed to get job status: ${response.statusText}`);
         }
 
@@ -43,6 +59,30 @@ export const useImageGeneration = () => {
           onUpdate(status);
         }
 
+        // Adaptive polling: adjust interval based on job state
+        if (status.status === 'processing') {
+          // Job is processing - poll more frequently
+          currentInterval = minInterval;
+          consecutiveNoChange = 0;
+        } else if (status.status === 'pending') {
+          // Check if queue position changed
+          if (status.queuePosition === lastQueuePosition && status.status === lastStatus) {
+            consecutiveNoChange++;
+            // Exponential backoff if nothing changed
+            currentInterval = Math.min(
+              initialInterval * Math.pow(1.2, consecutiveNoChange),
+              maxInterval
+            );
+          } else {
+            // Queue position changed - reset to faster polling
+            currentInterval = initialInterval;
+            consecutiveNoChange = 0;
+          }
+        }
+
+        lastQueuePosition = status.queuePosition;
+        lastStatus = status.status;
+
         if (status.status === 'completed') {
           return status;
         } else if (status.status === 'failed') {
@@ -51,14 +91,21 @@ export const useImageGeneration = () => {
           throw new Error('Job cancelled');
         }
 
-        // Wait before next poll
-        await new Promise((resolve) => setTimeout(resolve, pollInterval));
+        // Wait before next poll with adaptive interval
+        await new Promise((resolve) => setTimeout(resolve, Math.round(currentInterval)));
       } catch (err) {
+        if (err instanceof Error && err.name === 'AbortError') {
+          throw new Error('Job cancelled');
+        }
         if (err instanceof Error && err.message === 'Job cancelled') {
           throw err;
         }
-        // Retry on network errors
-        await new Promise((resolve) => setTimeout(resolve, pollInterval));
+        // On network errors, use exponential backoff
+        const backoffInterval = Math.min(
+          initialInterval * Math.pow(2, Math.min(i, 5)),
+          maxInterval
+        );
+        await new Promise((resolve) => setTimeout(resolve, backoffInterval));
       }
     }
 
@@ -81,11 +128,31 @@ export const useImageGeneration = () => {
     setQueuePosition(null);
 
     try {
+      // Compress image if needed before sending to reduce payload size
+      let imageToSend = preview;
+      if (needsCompression(preview, 500)) {
+        try {
+          imageToSend = await compressImage(preview, {
+            maxWidth: 2048,
+            maxHeight: 2048,
+            quality: 0.85,
+            format: 'jpeg',
+            maxSizeKB: 500,
+          });
+        } catch (compressionError) {
+          console.warn('Image compression failed, using original:', compressionError);
+          // Continue with original image if compression fails
+        }
+      }
+      
+      // Clean base64 string (remove data URL prefix) for backend
+      const cleanImage = cleanBase64(imageToSend);
+
       // Submit job
       const response = await fetch(`${API_BASE_URL}/v1/ai/analyze`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ image: preview }),
+        body: JSON.stringify({ image: cleanImage }),
         signal: abortControllerRef.current.signal,
       });
 
@@ -157,9 +224,29 @@ export const useImageGeneration = () => {
     setQueuePosition(null);
 
     try {
+      // Compress image if needed before sending to reduce payload size
+      let imageToSend = preview;
+      if (needsCompression(preview, 500)) {
+        try {
+          imageToSend = await compressImage(preview, {
+            maxWidth: 2048,
+            maxHeight: 2048,
+            quality: 0.85,
+            format: 'jpeg',
+            maxSizeKB: 500,
+          });
+        } catch (compressionError) {
+          console.warn('Image compression failed, using original:', compressionError);
+          // Continue with original image if compression fails
+        }
+      }
+      
+      // Clean base64 string (remove data URL prefix) for backend
+      const cleanImage = cleanBase64(imageToSend);
+
       // Prepare payload - always infographic mode (backend handles it)
       const payload: GenerateJobPayload = {
-        image: preview,
+        image: cleanImage,
         customPrompt,
         logContent,
         variant,
