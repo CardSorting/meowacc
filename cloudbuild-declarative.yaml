@@ -1,0 +1,163 @@
+# Cloud Build configuration with declarative Cloud Run deployment
+# This configuration uses the service YAML file for deployment
+
+steps:
+  # Build the container image with build arguments
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'build-image'
+    entrypoint: 'bash'
+    env:
+      - 'GEMINI_API_KEY=${_GEMINI_API_KEY}'
+      - 'ARCHIVE_API_URL=${_ARCHIVE_API_URL}'
+      - 'TAG_NAME=${_TAG_NAME}'
+    args:
+      - '-c'
+      - |
+        set -e
+        # Verify GEMINI_API_KEY is provided
+        if [ -z "$$GEMINI_API_KEY" ]; then
+          echo "ERROR: _GEMINI_API_KEY substitution variable is required but was not provided"
+          echo "Please provide it via --substitutions=_GEMINI_API_KEY=your_key"
+          exit 1
+        fi
+        GEMINI_KEY_LEN=$$(echo -n "$$GEMINI_API_KEY" | wc -c)
+        echo "GEMINI_API_KEY provided (length: $$GEMINI_KEY_LEN)"
+        BUILD_DATE=$$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+        VCS_REF=$${SHORT_SHA:-latest}
+        
+        # Enable BuildKit for better caching and performance
+        export DOCKER_BUILDKIT=1
+        export BUILDKIT_PROGRESS=plain
+        
+        echo "🔍 Checking for existing image cache..."
+        timeout 30 docker pull "gcr.io/$PROJECT_ID/meowacc-frontend:latest" 2>/dev/null && \
+          echo "✅ Found existing image for cache" || \
+          echo "ℹ️  No existing image found, building from scratch"
+        
+        echo "🏗️  Starting Docker build with optimizations..."
+        BUILD_ARGS=(
+          "build"
+          "--build-arg" "BUILDKIT_INLINE_CACHE=1"
+          "--build-arg" "BUILD_DATE=$$BUILD_DATE"
+          "--build-arg" "VCS_REF=$$VCS_REF"
+          "--build-arg" "VERSION=$${TAG_NAME:-latest}"
+          "--build-arg" "VITE_ARCHIVE_API_URL=$${ARCHIVE_API_URL:-https://api.meowacc.com/v1/archive}"
+          "--build-arg" "GEMINI_API_KEY=$$GEMINI_API_KEY"
+          "-t" "gcr.io/$PROJECT_ID/meowacc-frontend:latest"
+          "-f" "Dockerfile"
+          "--progress=plain"
+          "--pull=false"
+        )
+        
+        if docker images "gcr.io/$PROJECT_ID/meowacc-frontend:latest" --format "{{.Repository}}:{{.Tag}}" 2>/dev/null | grep -q "meowacc-frontend:latest"; then
+          BUILD_ARGS+=("--cache-from" "gcr.io/$PROJECT_ID/meowacc-frontend:latest")
+          echo "📦 Using cache from existing image"
+        fi
+        
+        if [ -n "$$SHORT_SHA" ]; then
+          BUILD_ARGS+=("-t" "gcr.io/$PROJECT_ID/meowacc-frontend:$$SHORT_SHA")
+        fi
+        
+        BUILD_ARGS+=(".")
+        docker "$${BUILD_ARGS[@]}"
+        echo "✅ Docker build completed successfully"
+    timeout: '600s'
+    
+  # Push container images
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'push-image-latest'
+    args:
+      - 'push'
+      - 'gcr.io/$PROJECT_ID/meowacc-frontend:latest'
+    waitFor: ['build-image']
+    
+  # Prepare service YAML with project-specific values
+  - name: 'gcr.io/cloud-builders/gcloud'
+    id: 'prepare-service-yaml'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        set -e
+        echo "📝 Preparing service YAML configuration..."
+        
+        # Get project number if not provided
+        PROJECT_NUMBER=$${_PROJECT_NUMBER:-$$(gcloud projects describe $PROJECT_ID --format='value(projectNumber)')}
+        
+        # Create temporary YAML with project-specific values
+        sed -e "s/PROJECT_ID/$PROJECT_ID/g" \
+            -e "s/PROJECT_NUMBER/$$PROJECT_NUMBER/g" \
+            cloudrun-service.yaml > /workspace/service-deploy.yaml
+        
+        echo "✅ Service YAML prepared"
+        echo "Project ID: $PROJECT_ID"
+        echo "Project Number: $$PROJECT_NUMBER"
+    waitFor: ['push-image-latest']
+    
+  # Deploy using declarative configuration
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    id: 'deploy-service-declarative'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'services'
+      - 'replace'
+      - '/workspace/service-deploy.yaml'
+      - '--region'
+      - '${_REGION:-us-central1}'
+      - '--platform'
+      - 'managed'
+    waitFor: ['prepare-service-yaml']
+    timeout: '600s'
+    
+  # Verify deployment (optional)
+  - name: 'gcr.io/cloud-builders/curl'
+    id: 'verify-deployment'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        set -e
+        echo "🔍 Verifying deployment..."
+        
+        # Get service URL
+        SERVICE_URL=$$(gcloud run services describe meowacc-frontend \
+          --region=${_REGION:-us-central1} \
+          --format='value(status.url)')
+        
+        echo "Service URL: $$SERVICE_URL"
+        
+        # Wait a moment for service to be ready
+        sleep 10
+        
+        # Test health endpoint
+        if curl -sf "$$SERVICE_URL/health" > /dev/null; then
+          echo "✅ Health check passed"
+        else
+          echo "⚠️  Health check failed (service may still be starting)"
+          exit 0  # Don't fail the build, just warn
+        fi
+    waitFor: ['deploy-service-declarative']
+    timeout: '60s'
+
+# Substitution variables
+substitutions:
+  _ARCHIVE_API_URL: 'https://api.meowacc.com/v1/archive'
+  _TAG_NAME: 'latest'
+  _REGION: 'us-central1'
+  # _GEMINI_API_KEY must be provided via command line
+  # _PROJECT_NUMBER will be auto-detected if not provided
+
+# Images to be pushed
+images:
+  - 'gcr.io/$PROJECT_ID/meowacc-frontend:latest'
+
+# Options for the build
+options:
+  machineType: 'E2_HIGHCPU_8'
+  logging: CLOUD_LOGGING_ONLY
+  substitutionOption: 'ALLOW_LOOSE'
+  
+# Timeout for entire build
+timeout: '1800s'
+

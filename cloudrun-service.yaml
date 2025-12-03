@@ -1,0 +1,86 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: meowacc-frontend
+  annotations:
+    run.googleapis.com/ingress: all
+    run.googleapis.com/execution-environment: gen2
+    # Enable CPU boost for faster cold starts
+    run.googleapis.com/startup-cpu-boost: 'true'
+    # VPC connector (optional - configure if needed)
+    # run.googleapis.com/vpc-access-connector: CONNECTOR_NAME
+    # run.googleapis.com/vpc-access-egress: all-traffic
+  labels:
+    cloud.googleapis.com/location: us-central1
+    app: meowacc-frontend
+    environment: production
+spec:
+  template:
+    metadata:
+      annotations:
+        # Autoscaling configuration
+        autoscaling.knative.dev/minScale: '0'
+        autoscaling.knative.dev/maxScale: '10'
+        # Startup probe configuration
+        run.googleapis.com/startup-cpu-boost: 'true'
+        # Cloud SQL connections (if needed in future)
+        # run.googleapis.com/cloudsql-instances: PROJECT:REGION:INSTANCE
+        # Execution environment
+        run.googleapis.com/execution-environment: gen2
+      labels:
+        version: latest
+        component: frontend
+    spec:
+      # Timeout for request handling
+      timeoutSeconds: 300
+      # Container concurrency (requests per instance)
+      containerConcurrency: 80
+      serviceAccountName: PROJECT_NUMBER-compute@developer.gserviceaccount.com
+      containers:
+      - name: frontend
+        image: gcr.io/PROJECT_ID/meowacc-frontend:latest
+        ports:
+        - name: http1
+          containerPort: 8080
+        # Resource allocation
+        resources:
+          limits:
+            cpu: '1'
+            memory: 512Mi
+          requests:
+            cpu: '1'
+            memory: 512Mi
+        # Environment variables
+        env:
+        # Build-time environment variables should be set via build args
+        # Runtime environment variables can be set here if needed
+        - name: PORT
+          value: '8080'
+        # Health check endpoints
+        startupProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 0
+          timeoutSeconds: 3
+          periodSeconds: 3
+          failureThreshold: 3
+        livenessProbe:
+          httpGet:
+            path: /live
+            port: 8080
+          timeoutSeconds: 3
+          periodSeconds: 30
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8080
+          timeoutSeconds: 3
+          periodSeconds: 10
+          failureThreshold: 3
+  # Traffic allocation (for blue-green deployments)
+  traffic:
+  - percent: 100
+    latestRevision: true
+

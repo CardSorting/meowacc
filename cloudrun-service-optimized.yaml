@@ -1,0 +1,187 @@
+# Cloud Run Service Configuration - Production Optimized
+# Following Google Cloud Run Best Practices 2024-2025
+# https://cloud.google.com/run/docs/tips
+
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: meowacc-frontend
+  annotations:
+    # Networking and ingress
+    run.googleapis.com/ingress: all
+    run.googleapis.com/ingress-status: all
+    
+    # Execution environment - Gen2 for better performance
+    run.googleapis.com/execution-environment: gen2
+    
+    # CPU boost for faster cold starts (best practice)
+    run.googleapis.com/startup-cpu-boost: 'true'
+    
+    # CPU throttling - only allocate CPU during request processing (cost optimization)
+    run.googleapis.com/cpu-throttling: 'true'
+    
+    # VPC connector (optional - uncomment if needed)
+    # run.googleapis.com/vpc-access-connector: CONNECTOR_NAME
+    # run.googleapis.com/vpc-access-egress: all-traffic
+    
+    # Session affinity (optional - for stateful apps)
+    # run.googleapis.com/session-affinity: 'true'
+    
+    # Binary authorization (optional - for enhanced security)
+    # run.googleapis.com/binary-authorization: default
+    
+  labels:
+    # Standard labels for organization
+    cloud.googleapis.com/location: us-central1
+    app: meowacc-frontend
+    environment: production
+    component: frontend
+    managed-by: cloud-run
+    version: '1.0.0'
+
+spec:
+  template:
+    metadata:
+      annotations:
+        # Autoscaling configuration - optimized for cost and performance
+        autoscaling.knative.dev/minScale: '0'  # Scale to zero when idle (cost optimization)
+        autoscaling.knative.dev/maxScale: '10' # Prevent cost spikes
+        
+        # CPU boost for faster cold starts
+        run.googleapis.com/startup-cpu-boost: 'true'
+        
+        # CPU throttling - allocate CPU only during request processing
+        run.googleapis.com/cpu-throttling: 'true'
+        
+        # Execution environment
+        run.googleapis.com/execution-environment: gen2
+        
+        # Custom domain (if configured)
+        # run.googleapis.com/launch-stage: GA
+        
+        # Cloud SQL connections (if needed in future)
+        # run.googleapis.com/cloudsql-instances: PROJECT:REGION:INSTANCE
+        
+        # Memory limit annotations (optional - for monitoring)
+        run.googleapis.com/memory: '512Mi'
+        
+        # Container startup timeout (optional)
+        # run.googleapis.com/timeout-seconds: '300'
+        
+      labels:
+        # Revision labels
+        version: latest
+        component: frontend
+        app: meowacc-frontend
+        environment: production
+        
+    spec:
+      # Request timeout - 300s (5 minutes) for long-running operations
+      timeoutSeconds: 300
+      
+      # Container concurrency - optimized for static content serving
+      # 80 requests per instance is optimal for nginx serving static files
+      containerConcurrency: 80
+      
+      # Service account - using compute default (best practice)
+      serviceAccountName: PROJECT_NUMBER-compute@developer.gserviceaccount.com
+      
+      containers:
+      - name: frontend
+        # Container image
+        image: gcr.io/PROJECT_ID/meowacc-frontend:latest
+        
+        # Port configuration
+        ports:
+        - name: http1
+          containerPort: 8080
+          protocol: TCP
+        
+        # Resource allocation - optimized for static file serving
+        resources:
+          limits:
+            cpu: '1'        # 1 vCPU - sufficient for nginx serving static files
+            memory: 512Mi   # 512MB - optimal for nginx + static assets
+          requests:
+            cpu: '1'
+            memory: 512Mi
+        
+        # Environment variables
+        env:
+        # Port must match containerPort
+        - name: PORT
+          value: '8080'
+        # Build-time variables are embedded in the image
+        # Runtime configuration can be added here if needed
+        
+        # Security context (optional)
+        # securityContext:
+        #   runAsNonRoot: true
+        #   runAsUser: 1000
+        #   allowPrivilegeEscalation: false
+        #   capabilities:
+        #     drop:
+        #     - ALL
+        
+        # Health check probes - following best practices
+        startupProbe:
+          # Startup probe ensures container is ready before routing traffic
+          httpGet:
+            path: /health
+            port: 8080
+            scheme: HTTP
+          initialDelaySeconds: 0
+          timeoutSeconds: 3
+          periodSeconds: 3
+          failureThreshold: 10  # Allow up to 30s for startup (10 * 3s)
+          successThreshold: 1
+        
+        livenessProbe:
+          # Liveness probe detects and restarts crashed containers
+          httpGet:
+            path: /live
+            port: 8080
+            scheme: HTTP
+          initialDelaySeconds: 0
+          timeoutSeconds: 3
+          periodSeconds: 30
+          failureThreshold: 3  # Restart after 3 failures (90s)
+          successThreshold: 1
+        
+        readinessProbe:
+          # Readiness probe handles slow startup and temporary unavailability
+          httpGet:
+            path: /ready
+            port: 8080
+            scheme: HTTP
+          initialDelaySeconds: 0
+          timeoutSeconds: 3
+          periodSeconds: 10
+          failureThreshold: 3  # Mark unready after 3 failures (30s)
+          successThreshold: 1
+        
+        # Volume mounts (if needed for secrets/configs)
+        # volumeMounts:
+        # - name: secrets
+        #   mountPath: /etc/secrets
+        #   readOnly: true
+      
+      # Volume definitions (if needed)
+      # volumes:
+      # - name: secrets
+      #   secret:
+      #     secretName: my-secret
+      
+  # Traffic allocation - supports blue-green deployments
+  traffic:
+  - percent: 100
+    latestRevision: true
+    # Optional: tag for URL-based routing
+    # tag: stable
+  # Example: gradual rollout
+  # - percent: 90
+  #   revisionName: meowacc-frontend-00001-abc
+  # - percent: 10
+  #   latestRevision: true
+  #   tag: canary
+
