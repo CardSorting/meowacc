@@ -71,8 +71,11 @@ RUN if [ -z "$GEMINI_API_KEY" ]; then \
 RUN --mount=type=cache,target=/app/node_modules/.cache \
     npm run build
 
-# Verify build output exists
-RUN test -d dist && test -f dist/index.html || (echo "Build failed: dist directory not found" && exit 1)
+# Verify build output exists and contains required files
+RUN test -d dist && test -f dist/index.html || (echo "ERROR: Build failed - dist/index.html not found" && exit 1) && \
+    test -f dist/index.html && grep -q '<div id="root">' dist/index.html || (echo "ERROR: Root element missing from HTML" && exit 1) && \
+    (grep -q '<script' dist/index.html || (echo "WARNING: No script tags found in built HTML" && exit 1)) && \
+    echo "✅ Build verification passed: HTML, root element, and scripts present"
 
 # ============================================
 # Stage 3: Production

@@ -36,8 +36,14 @@ export default defineConfig(({ mode }) => {
         rollupOptions: {
           output: {
             // Manual chunk splitting for better caching
-            manualChunks: {
-              'react-vendor': ['react', 'react-dom'],
+            manualChunks: (id) => {
+              // Only create vendor chunk if dependencies are actually used
+              if (id.includes('node_modules')) {
+                if (id.includes('react') || id.includes('react-dom')) {
+                  return 'react-vendor';
+                }
+                return 'vendor';
+              }
             },
             // Optimize chunk file names
             chunkFileNames: 'assets/js/[name]-[hash].js',
