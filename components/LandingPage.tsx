@@ -78,20 +78,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
           })}
         </div>
 
-        {/* Language Switcher - Top Right */}
-        <div className="fixed top-4 right-4 z-50">
-          <button
-            onClick={() => {
-              playClick();
-              toggleLanguage();
-            }}
-            className="bg-win-gray shadow-out px-3 py-1.5 font-pixel text-sm text-black hover:brightness-110 active:shadow-in active:translate-y-[1px] transition-all flex items-center gap-2"
-            title={language === 'en' ? '日本語に切り替え' : 'Switch to English'}
-          >
-            <span>{language === 'en' ? '🇯🇵' : '🇺🇸'}</span>
-            <span>{language === 'en' ? 'JP' : 'EN'}</span>
-          </button>
-        </div>
 
         {/* Desktop Icons - Hidden on mobile */}
         <div className="fixed top-6 left-6 flex flex-col gap-8 z-0 pointer-events-none hidden md:flex">
@@ -119,6 +105,39 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
             <div className="absolute -inset-1 bg-gradient-to-r from-gal-pink/30 via-purple-500/30 to-blue-400/30 rounded-sm blur-md opacity-60"></div>
             
             <div className="p-6 md:p-12 bg-win-gray relative z-10 overflow-hidden">
+              {/* Language Switcher - Enhanced top right with SVG decorations */}
+              <div className="absolute top-4 right-4 z-20">
+                <div className="relative group">
+                  {/* Decorative SVG sparkles */}
+                  <div className="absolute -top-1 -right-1 opacity-60 group-hover:opacity-100 transition-opacity">
+                    <Sparkle size={16} color="#FF69B4" className="svg-glow" />
+                  </div>
+                  <div className="absolute -bottom-1 -left-1 opacity-60 group-hover:opacity-100 transition-opacity">
+                    <KawaiiStar size={14} color="#FFD700" className="svg-glow" />
+                  </div>
+                  
+                  <button
+                    onClick={() => {
+                      playClick();
+                      toggleLanguage();
+                    }}
+                    className="bg-win-gray shadow-out px-5 py-2.5 font-pixel text-sm text-black hover:brightness-110 active:shadow-in active:translate-y-[1px] transition-all flex items-center gap-2.5 group relative overflow-hidden border-2 border-win-shadow"
+                    title={language === 'en' ? '日本語に切り替え' : 'Switch to English'}
+                  >
+                    {/* Hover glow effect */}
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    
+                    <span className="relative z-10 flex items-center gap-2.5">
+                      <span className="text-xl group-hover:scale-125 group-hover:rotate-12 transition-all duration-300">
+                        {language === 'en' ? '🇯🇵' : '🇺🇸'}
+                      </span>
+                      <span className="font-bold text-base">{language === 'en' ? '日本語' : 'English'}</span>
+                      <span className="text-sm opacity-70 group-hover:opacity-100 transition-opacity">🌐</span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+              
               {/* Decorative Top Border */}
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gal-pink to-transparent opacity-50"></div>
               
@@ -359,6 +378,55 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                   
                   <div className="opacity-60">
                     <DecorativeBorder size={300} className="hidden md:block" style={{ transform: 'scaleY(-1)' }} />
+                  </div>
+                </div>
+              </div>
+              
+              {/* Language Switcher - Enhanced Integrated Section */}
+              <div className="mt-10 flex justify-center">
+                <div className="inline-flex items-center gap-4 bg-win-light shadow-out px-6 py-4 border-2 border-win-shadow relative group overflow-visible">
+                  {/* Enhanced Decorative SVG elements */}
+                  <div className="absolute -left-2 -top-2 opacity-70 group-hover:opacity-100 transition-opacity animate-pulse">
+                    <KawaiiStar size={20} color="#FFD700" className="svg-glow" />
+                  </div>
+                  <div className="absolute -right-2 -top-2 opacity-70 group-hover:opacity-100 transition-opacity animate-pulse" style={{ animationDelay: '0.3s' }}>
+                    <Sparkle size={20} color="#FF69B4" className="svg-glow" />
+                  </div>
+                  <div className="absolute -left-2 -bottom-2 opacity-70 group-hover:opacity-100 transition-opacity animate-pulse" style={{ animationDelay: '0.6s' }}>
+                    <KawaiiHeart size={18} color="#FF69B4" className="svg-glow" />
+                  </div>
+                  <div className="absolute -right-2 -bottom-2 opacity-70 group-hover:opacity-100 transition-opacity animate-pulse" style={{ animationDelay: '0.9s' }}>
+                    <Sparkle size={18} color="#98FF98" className="svg-glow" />
+                  </div>
+                  
+                  {/* Subtle background glow on hover */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-gal-pink/0 via-gal-pink/0 to-gal-pink/0 group-hover:from-gal-pink/10 group-hover:via-gal-pink/5 group-hover:to-gal-pink/10 transition-all duration-300"></div>
+                  
+                  <span className="text-base font-gal text-gray-800 font-black relative z-10 flex items-center gap-2">
+                    <span className="text-lg">🌐</span>
+                    <span>{language === 'en' ? 'Language' : '言語'}:</span>
+                  </span>
+                  
+                  <div className="relative z-10">
+                    <button
+                      onClick={() => {
+                        playClick();
+                        toggleLanguage();
+                      }}
+                      className="bg-win-gray shadow-out px-5 py-2.5 font-pixel text-sm text-black hover:brightness-110 active:shadow-in active:translate-y-[1px] transition-all flex items-center gap-2.5 group relative overflow-hidden border-2 border-win-shadow"
+                      title={language === 'en' ? '日本語に切り替え' : 'Switch to English'}
+                    >
+                      {/* Hover glow effect */}
+                      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                      
+                      <span className="relative z-10 flex items-center gap-2.5">
+                        <span className="text-xl group-hover:scale-125 group-hover:rotate-12 transition-all duration-300">
+                          {language === 'en' ? '🇯🇵' : '🇺🇸'}
+                        </span>
+                        <span className="font-bold text-base">{language === 'en' ? '日本語' : 'English'}</span>
+                        <span className="text-sm opacity-70 group-hover:opacity-100 transition-opacity">⇄</span>
+                      </span>
+                    </button>
                   </div>
                 </div>
               </div>
