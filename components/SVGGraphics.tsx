@@ -296,3 +296,371 @@ export const DecorativeBorder: React.FC<SVGProps> = ({ className = '', size = 20
   </svg>
 );
 
+// Kawaii Flower SVG
+export const KawaiiFlower: React.FC<SVGProps> = ({ className = '', size = 48, color = '#FF69B4', style }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 48 48"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    style={style}
+  >
+    <circle cx="24" cy="24" r="8" fill={color} stroke="#000" strokeWidth="1" />
+    <circle cx="24" cy="24" r="4" fill="#FFF" />
+    {/* Petals */}
+    {[0, 45, 90, 135, 180, 225, 270, 315].map((angle, i) => {
+      const rad = (angle * Math.PI) / 180;
+      const x = 24 + Math.cos(rad) * 12;
+      const y = 24 + Math.sin(rad) * 12;
+      return (
+        <circle
+          key={i}
+          cx={x}
+          cy={y}
+          r="4"
+          fill={color}
+          stroke="#000"
+          strokeWidth="0.5"
+        />
+      );
+    })}
+  </svg>
+);
+
+// Kawaii Butterfly SVG
+export const KawaiiButterfly: React.FC<SVGProps> = ({ className = '', size = 48, style }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 48 48"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    style={style}
+  >
+    {/* Left wing */}
+    <ellipse cx="16" cy="24" rx="8" ry="12" fill="#FF69B4" stroke="#000" strokeWidth="1" />
+    <ellipse cx="16" cy="24" rx="4" ry="6" fill="#FFB6C1" />
+    {/* Right wing */}
+    <ellipse cx="32" cy="24" rx="8" ry="12" fill="#FF69B4" stroke="#000" strokeWidth="1" />
+    <ellipse cx="32" cy="24" rx="4" ry="6" fill="#FFB6C1" />
+    {/* Body */}
+    <ellipse cx="24" cy="24" rx="2" ry="16" fill="#000" />
+    {/* Antennae */}
+    <line x1="24" y1="8" x2="22" y2="12" stroke="#000" strokeWidth="1.5" strokeLinecap="round" />
+    <line x1="24" y1="8" x2="26" y2="12" stroke="#000" strokeWidth="1.5" strokeLinecap="round" />
+    <circle cx="22" cy="12" r="1.5" fill="#000" />
+    <circle cx="26" cy="12" r="1.5" fill="#000" />
+  </svg>
+);
+
+// Kawaii Diamond/Gem SVG
+export const KawaiiGem: React.FC<SVGProps> = ({ className = '', size = 32, color = '#98FF98', style }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 32 32"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    style={style}
+  >
+    <path
+      d="M16 4 L24 12 L20 28 L12 28 L8 12 Z"
+      fill={color}
+      stroke="#000"
+      strokeWidth="1"
+    />
+    <path
+      d="M16 4 L8 12 L12 28 M16 4 L24 12 L20 28"
+      stroke="#FFF"
+      strokeWidth="1"
+      opacity="0.5"
+    />
+    <circle cx="16" cy="16" r="2" fill="#FFF" />
+  </svg>
+);
+
+// Kawaii Candy SVG
+export const KawaiiCandy: React.FC<SVGProps> = ({ className = '', size = 32, style }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 32 32"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    style={style}
+  >
+    <rect x="8" y="12" width="16" height="8" rx="4" fill="#FF69B4" stroke="#000" strokeWidth="1" />
+    <rect x="8" y="12" width="16" height="8" rx="4" fill="url(#candyGradient)" />
+    <line x1="12" y1="14" x2="20" y2="14" stroke="#FFF" strokeWidth="1" opacity="0.6" />
+    <line x1="12" y1="18" x2="20" y2="18" stroke="#FFF" strokeWidth="1" opacity="0.6" />
+    <defs>
+      <linearGradient id="candyGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stopColor="#FF69B4" />
+        <stop offset="50%" stopColor="#FFB6C1" />
+        <stop offset="100%" stopColor="#FF69B4" />
+      </linearGradient>
+    </defs>
+  </svg>
+);
+
+// Kawaii Balloon SVG
+export const KawaiiBalloon: React.FC<SVGProps> = ({ className = '', size = 40, color = '#FF69B4', style }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 40 40"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    style={style}
+  >
+    <ellipse cx="20" cy="18" rx="10" ry="14" fill={color} stroke="#000" strokeWidth="1" />
+    <ellipse cx="20" cy="18" rx="6" ry="8" fill="#FFF" opacity="0.3" />
+    <line x1="20" y1="32" x2="20" y2="40" stroke="#000" strokeWidth="1.5" strokeLinecap="round" />
+    <path d="M18 38 Q20 36 22 38" stroke="#000" strokeWidth="1" fill="none" />
+  </svg>
+);
+
+// Decorative Swirl Pattern
+export const SwirlPattern: React.FC<SVGProps> = ({ className = '', size = 100, color = '#FF69B4', style }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 100 100"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    style={style}
+  >
+    <path
+      d="M50 50 Q30 30 20 50 T50 80 T80 50 T50 20 Z"
+      fill="none"
+      stroke={color}
+      strokeWidth="2"
+      strokeLinecap="round"
+      opacity="0.4"
+    />
+    <circle cx="50" cy="50" r="3" fill={color} />
+  </svg>
+);
+
+// Kawaii Star Burst
+export const StarBurst: React.FC<SVGProps> = ({ className = '', size = 60, color = '#FFD700', style }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 60 60"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    style={style}
+  >
+    {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((angle, i) => {
+      const rad = (angle * Math.PI) / 180;
+      const x1 = 30 + Math.cos(rad) * 15;
+      const y1 = 30 + Math.sin(rad) * 15;
+      const x2 = 30 + Math.cos(rad) * 25;
+      const y2 = 30 + Math.sin(rad) * 25;
+      return (
+        <line
+          key={i}
+          x1={x1}
+          y1={y1}
+          x2={x2}
+          y2={y2}
+          stroke={color}
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+      );
+    })}
+    <circle cx="30" cy="30" r="8" fill={color} stroke="#000" strokeWidth="1" />
+    <circle cx="30" cy="30" r="4" fill="#FFF" />
+  </svg>
+);
+
+// Kawaii Music Note
+export const KawaiiMusicNote: React.FC<SVGProps> = ({ className = '', size = 32, color = '#FF69B4', style }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 32 32"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    style={style}
+  >
+    <path
+      d="M12 8 L12 20 Q12 24 16 24 Q20 24 20 20 Q20 16 16 16 Q12 16 12 20"
+      stroke={color}
+      strokeWidth="2"
+      fill="none"
+      strokeLinecap="round"
+    />
+    <circle cx="20" cy="20" r="3" fill={color} stroke="#000" strokeWidth="1" />
+    <circle cx="12" cy="8" r="2" fill={color} stroke="#000" strokeWidth="1" />
+  </svg>
+);
+
+// Kawaii Bow SVG
+export const KawaiiBow: React.FC<SVGProps> = ({ className = '', size = 40, color = '#FF69B4', style }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 40 40"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    style={style}
+  >
+    <path
+      d="M20 8 Q12 12 12 20 Q12 28 20 32 Q28 28 28 20 Q28 12 20 8 Z"
+      fill={color}
+      stroke="#000"
+      strokeWidth="1"
+    />
+    <circle cx="20" cy="20" r="4" fill="#FFF" />
+    <circle cx="20" cy="20" r="2" fill={color} />
+    <path d="M20 8 L20 32" stroke="#FFF" strokeWidth="1" opacity="0.5" />
+  </svg>
+);
+
+// Kawaii Cherry SVG
+export const KawaiiCherry: React.FC<SVGProps> = ({ className = '', size = 32, style }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 32 32"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    style={style}
+  >
+    <circle cx="12" cy="16" r="8" fill="#FF69B4" stroke="#000" strokeWidth="1" />
+    <circle cx="20" cy="16" r="8" fill="#FF1493" stroke="#000" strokeWidth="1" />
+    <path d="M12 8 Q16 4 20 8" stroke="#000" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+    <circle cx="10" cy="14" r="1.5" fill="#FFF" />
+    <circle cx="22" cy="14" r="1.5" fill="#FFF" />
+  </svg>
+);
+
+// Kawaii Donut SVG
+export const KawaiiDonut: React.FC<SVGProps> = ({ className = '', size = 40, style }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 40 40"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    style={style}
+  >
+    <circle cx="20" cy="20" r="12" fill="#8B4513" stroke="#000" strokeWidth="1" />
+    <circle cx="20" cy="20" r="6" fill="#FFF" />
+    <circle cx="20" cy="20" r="6" fill="url(#donutGradient)" />
+    <circle cx="16" cy="16" r="2" fill="#FF69B4" />
+    <circle cx="24" cy="16" r="2" fill="#FFD700" />
+    <circle cx="20" cy="22" r="1.5" fill="#98FF98" />
+    <defs>
+      <linearGradient id="donutGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#FFB6C1" />
+        <stop offset="50%" stopColor="#FF69B4" />
+        <stop offset="100%" stopColor="#FF1493" />
+      </linearGradient>
+    </defs>
+  </svg>
+);
+
+// Kawaii Ice Cream SVG
+export const KawaiiIceCream: React.FC<SVGProps> = ({ className = '', size = 40, style }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 40 40"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    style={style}
+  >
+    <path
+      d="M20 8 Q12 8 8 16 L8 28 Q8 32 12 32 L28 32 Q32 32 32 28 L32 16 Q28 8 20 8 Z"
+      fill="#FFB6C1"
+      stroke="#000"
+      strokeWidth="1"
+    />
+    <path
+      d="M20 8 Q12 8 8 16 L8 28 Q8 32 12 32 L28 32 Q32 32 32 28 L32 16 Q28 8 20 8 Z"
+      fill="url(#iceCreamGradient)"
+    />
+    <rect x="14" y="32" width="12" height="4" fill="#8B4513" stroke="#000" strokeWidth="1" />
+    <circle cx="16" cy="18" r="2" fill="#FF69B4" />
+    <circle cx="24" cy="18" r="2" fill="#FFD700" />
+    <circle cx="20" cy="22" r="1.5" fill="#98FF98" />
+    <defs>
+      <linearGradient id="iceCreamGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stopColor="#FFB6C1" />
+        <stop offset="100%" stopColor="#FF69B4" />
+      </linearGradient>
+    </defs>
+  </svg>
+);
+
+// Decorative Gradient Star
+export const GradientStar: React.FC<SVGProps> = ({ className = '', size = 48, style }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 48 48"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    style={style}
+  >
+    <defs>
+      <linearGradient id="starGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#FFD700" />
+        <stop offset="50%" stopColor="#FF69B4" />
+        <stop offset="100%" stopColor="#98FF98" />
+      </linearGradient>
+    </defs>
+    <path
+      d="M24 4 L28 18 L42 18 L30 26 L34 40 L24 32 L14 40 L18 26 L6 18 L20 18 Z"
+      fill="url(#starGradient)"
+      stroke="#000"
+      strokeWidth="1"
+    />
+    <circle cx="24" cy="24" r="4" fill="#FFF" opacity="0.6" />
+  </svg>
+);
+
+// Kawaii Popsicle SVG
+export const KawaiiPopsicle: React.FC<SVGProps> = ({ className = '', size = 32, style }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 32 40"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    style={style}
+  >
+    <rect x="10" y="4" width="12" height="24" rx="6" fill="#FF69B4" stroke="#000" strokeWidth="1" />
+    <rect x="10" y="4" width="12" height="24" rx="6" fill="url(#popsicleGradient)" />
+    <rect x="12" y="28" width="8" height="8" fill="#8B4513" stroke="#000" strokeWidth="1" />
+    <circle cx="14" cy="12" r="1.5" fill="#FFF" />
+    <circle cx="18" cy="12" r="1.5" fill="#FFF" />
+    <path d="M14 16 Q16 18 18 16" stroke="#FFF" strokeWidth="1" fill="none" />
+    <defs>
+      <linearGradient id="popsicleGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stopColor="#FFB6C1" />
+        <stop offset="100%" stopColor="#FF69B4" />
+      </linearGradient>
+    </defs>
+  </svg>
+);
+
