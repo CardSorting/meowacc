@@ -12,6 +12,7 @@
 import React, { useState, FormEvent } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { classifyError } from '../../utils/errorHandler';
 
 interface LoginFormProps {
   onSuccess?: () => void;
@@ -56,17 +57,40 @@ export function LoginForm({ onSuccess, onSwitchToSignup, onSwitchToReset }: Logi
       return;
     }
 
-    // Sign in
+    // Sign in with enhanced error handling
     const { error: signInError } = await signIn(email.trim(), password);
 
     if (signInError) {
-      // User-friendly error messages
-      if (signInError.message.includes('Invalid login credentials')) {
+      // Classify error for better user messaging
+      const errorClassification = classifyError(signInError);
+      
+      // User-friendly error messages based on error type
+      if (signInError.message.includes('Invalid login credentials') || 
+          signInError.message.includes('Invalid credentials') ||
+          signInError.message.includes('invalid_credentials')) {
         setError(t.invalidCredentials);
-      } else if (signInError.message.includes('Email not confirmed')) {
+      } else if (signInError.message.includes('Email not confirmed') || 
+                 signInError.message.includes('email_not_confirmed')) {
         setError(t.emailNotConfirmed);
+      } else if (errorClassification.type === 'network') {
+        // Network errors - provide helpful guidance
+        setError(
+          'Unable to connect to authentication service. ' +
+          'Please check your internet connection and try again. ' +
+          'If the problem persists, the service may be temporarily unavailable.'
+        );
+      } else if (errorClassification.type === 'server') {
+        // Server errors - suggest retry
+        setError(
+          'The server encountered an error. This is usually temporary. ' +
+          'Please try again in a moment. If the problem continues, please contact support.'
+        );
+      } else if (errorClassification.type === 'auth') {
+        // Auth-specific errors
+        setError(errorClassification.userMessage || t.genericError);
       } else {
-        setError(signInError.message || t.genericError);
+        // Generic errors
+        setError(errorClassification.userMessage || signInError.message || t.genericError);
       }
       return;
     }

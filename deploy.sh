@@ -67,20 +67,55 @@ if [ -z "$GEMINI_API_KEY" ]; then
     fi
 fi
 
-# Verify GEMINI_API_KEY is set before building
+# Check for Supabase environment variables
+if [ -z "$VITE_SUPABASE_URL" ]; then
+    if [ -f .env.local ]; then
+        export VITE_SUPABASE_URL=$(grep "^VITE_SUPABASE_URL=" .env.local | cut -d '=' -f2- | tr -d '"' | tr -d "'" || echo "")
+    fi
+    # Try to get from GCP secrets if available
+    if [ -z "$VITE_SUPABASE_URL" ] && [ ! -z "$GCP_PROJECT_ID" ]; then
+        echo -e "${BLUE}   Fetching VITE_SUPABASE_URL from GCP secrets...${NC}"
+        export VITE_SUPABASE_URL=$(gcloud secrets versions access latest --secret=supabase-url --project=$GCP_PROJECT_ID 2>/dev/null || echo "")
+    fi
+fi
+
+if [ -z "$VITE_SUPABASE_ANON_KEY" ]; then
+    if [ -f .env.local ]; then
+        export VITE_SUPABASE_ANON_KEY=$(grep "^VITE_SUPABASE_ANON_KEY=" .env.local | cut -d '=' -f2- | tr -d '"' | tr -d "'" || echo "")
+    fi
+    # Use default from documentation if not found
+    if [ -z "$VITE_SUPABASE_ANON_KEY" ]; then
+        export VITE_SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5jZmVxYnB6YmZ2cG5uZ3BhcmdzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ2MzQyNDAsImV4cCI6MjA4MDIxMDI0MH0.4f5n5KZ0-UWhmicF2RFxO2ZwwsquG2h9YWycBUpjrPA"
+        echo -e "${YELLOW}⚠️  Using default VITE_SUPABASE_ANON_KEY from documentation${NC}"
+    fi
+fi
+
+# Verify required variables are set
 if [ -z "$GEMINI_API_KEY" ]; then
     echo -e "${RED}❌ Error: GEMINI_API_KEY is empty, cannot proceed with build${NC}"
+    exit 1
+fi
+
+if [ -z "$VITE_SUPABASE_URL" ]; then
+    echo -e "${RED}❌ Error: VITE_SUPABASE_URL is required${NC}"
+    exit 1
+fi
+
+if [ -z "$VITE_SUPABASE_ANON_KEY" ]; then
+    echo -e "${RED}❌ Error: VITE_SUPABASE_ANON_KEY is required${NC}"
     exit 1
 fi
 
 # Build with cache optimization and build args
 echo -e "${GREEN}📦 Building Docker image with optimizations...${NC}"
 echo -e "${BLUE}   GEMINI_API_KEY length: ${#GEMINI_API_KEY}${NC}"
+echo -e "${BLUE}   VITE_SUPABASE_URL: ${VITE_SUPABASE_URL}${NC}"
+echo -e "${BLUE}   VITE_SUPABASE_ANON_KEY: ${VITE_SUPABASE_ANON_KEY:0:20}...${NC}"
 # Use explicit substitution format - Cloud Build requires KEY=VALUE format
 gcloud builds submit \
   --config=cloudbuild.yaml \
   --region=$REGION \
-  --substitutions=_GEMINI_API_KEY="${GEMINI_API_KEY}",_ARCHIVE_API_URL="${ARCHIVE_API_URL}",_TAG_NAME="latest" \
+  --substitutions=_GEMINI_API_KEY="${GEMINI_API_KEY}",_ARCHIVE_API_URL="${ARCHIVE_API_URL}",_TAG_NAME="latest",_VITE_SUPABASE_URL="${VITE_SUPABASE_URL}",_VITE_SUPABASE_ANON_KEY="${VITE_SUPABASE_ANON_KEY}" \
   --machine-type=e2-highcpu-8 \
   --timeout=20m
 

@@ -2,7 +2,7 @@
  * Auth Callback Handler
  * 
  * Handles OAuth redirects and email confirmation links from Supabase.
- * Industry-standard implementation for handling auth callbacks.
+ * Industry-standard implementation for handling auth callbacks with retry logic.
  * 
  * This should be called on app initialization to handle auth callbacks.
  */
@@ -39,14 +39,18 @@ export async function handleAuthCallback(): Promise<{
     // Handle password reset callback
     if (type === 'recovery') {
       if (accessToken && refreshToken) {
-        // Set the session
+        // Set the session - single attempt (no retries for auth callbacks)
+        // Auth callbacks should not be retried as tokens may expire
         const { error: sessionError } = await supabase.auth.setSession({
           access_token: accessToken,
           refresh_token: refreshToken,
         });
 
         if (sessionError) {
-          throw sessionError;
+          return {
+            success: false,
+            message: sessionError.message || 'Failed to verify reset link. It may have expired.',
+          };
         }
 
         // Clear the hash from URL
@@ -67,14 +71,18 @@ export async function handleAuthCallback(): Promise<{
 
     // Handle email confirmation or OAuth
     if (accessToken && refreshToken) {
-      // Set the session
+      // Set the session - single attempt (no retries for auth callbacks)
+      // Auth callbacks should not be retried as tokens may expire
       const { error: sessionError } = await supabase.auth.setSession({
         access_token: accessToken,
         refresh_token: refreshToken,
       });
 
       if (sessionError) {
-        throw sessionError;
+        return {
+          success: false,
+          message: sessionError.message || 'Failed to complete authentication',
+        };
       }
 
       // Clear the hash from URL

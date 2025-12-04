@@ -9,6 +9,7 @@ import React, { useState, FormEvent, useEffect } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { supabase } from '../../lib/supabase';
+import { classifyError } from '../../utils/errorHandler';
 
 interface UpdatePasswordFormProps {
   onSuccess?: () => void;
@@ -63,11 +64,39 @@ export function UpdatePasswordForm({ onSuccess }: UpdatePasswordFormProps) {
       return;
     }
 
-    // Update password
+    // Update password with enhanced error handling
     const { error: updateError } = await updatePassword(password);
 
     if (updateError) {
-      setError(updateError.message || t.genericError);
+      // Classify error for better user messaging
+      const errorClassification = classifyError(updateError);
+      
+      // User-friendly error messages based on error type
+      if (updateError.message.includes('Password') || 
+          updateError.message.includes('password') ||
+          updateError.message.includes('weak')) {
+        setError(t.passwordTooWeak || updateError.message);
+      } else if (errorClassification.type === 'network') {
+        // Network errors - provide helpful guidance
+        setError(
+          'Unable to connect to authentication service. ' +
+          'Please check your internet connection and try again.'
+        );
+      } else if (errorClassification.type === 'server') {
+        // Server errors - suggest retry
+        setError(
+          'The server encountered an error. This is usually temporary. ' +
+          'Please try again in a moment.'
+        );
+      } else if (errorClassification.type === 'auth') {
+        // Auth-specific errors (e.g., session expired)
+        setError(
+          'Your session may have expired. Please request a new password reset link.'
+        );
+      } else {
+        // Generic errors
+        setError(errorClassification.userMessage || updateError.message || t.genericError);
+      }
       return;
     }
 

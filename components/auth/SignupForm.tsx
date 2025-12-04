@@ -12,6 +12,7 @@
 import React, { useState, FormEvent } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { classifyError } from '../../utils/errorHandler';
 
 interface SignupFormProps {
   onSuccess?: () => void;
@@ -74,17 +75,39 @@ export function SignupForm({ onSuccess, onSwitchToLogin }: SignupFormProps) {
       return;
     }
 
-    // Sign up
+    // Sign up with enhanced error handling
     const { error: signUpError } = await signUp(email.trim(), password);
 
     if (signUpError) {
-      // User-friendly error messages
-      if (signUpError.message.includes('User already registered')) {
+      // Classify error for better user messaging
+      const errorClassification = classifyError(signUpError);
+      
+      // User-friendly error messages based on error type
+      if (signUpError.message.includes('User already registered') || 
+          signUpError.message.includes('already registered')) {
         setError(t.userAlreadyExists);
-      } else if (signUpError.message.includes('Password')) {
+      } else if (signUpError.message.includes('Password') || 
+                 signUpError.message.includes('password')) {
         setError(t.passwordTooWeak);
+      } else if (errorClassification.type === 'network') {
+        // Network errors - provide helpful guidance
+        setError(
+          'Unable to connect to authentication service. ' +
+          'Please check your internet connection and try again. ' +
+          'If the problem persists, the service may be temporarily unavailable.'
+        );
+      } else if (errorClassification.type === 'server') {
+        // Server errors - suggest retry
+        setError(
+          'The server encountered an error. This is usually temporary. ' +
+          'Please try again in a moment. If the problem continues, please contact support.'
+        );
+      } else if (errorClassification.type === 'auth') {
+        // Auth-specific errors
+        setError(errorClassification.userMessage || t.genericError);
       } else {
-        setError(signUpError.message || t.genericError);
+        // Generic errors
+        setError(errorClassification.userMessage || signUpError.message || t.genericError);
       }
       return;
     }

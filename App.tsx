@@ -7,6 +7,7 @@ import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
 import { UserMenu } from './components/auth/UserMenu';
 import { UpdatePasswordForm } from './components/auth/UpdatePasswordForm';
 import { handleAuthCallback } from './pages/AuthCallback';
+import { ErrorBoundary } from './components/ErrorBoundary';
 
 function AppContent() {
   const { user, initialized } = useAuth();
@@ -130,11 +131,32 @@ function AppContent() {
 
 function App() {
   return (
-    <LanguageProvider>
-      <AuthProvider>
-        <AppContent />
-      </AuthProvider>
-    </LanguageProvider>
+    <ErrorBoundary
+      onError={(error, errorInfo) => {
+        // Log errors for monitoring
+        console.error('App-level error:', error, errorInfo);
+      }}
+    >
+      <LanguageProvider>
+        <ErrorBoundary
+          resetOnPropsChange={false}
+          onError={(error, errorInfo) => {
+            console.error('LanguageProvider error:', error, errorInfo);
+          }}
+        >
+          <AuthProvider>
+            <ErrorBoundary
+              resetOnPropsChange={false}
+              onError={(error, errorInfo) => {
+                console.error('AuthProvider error:', error, errorInfo);
+              }}
+            >
+              <AppContent />
+            </ErrorBoundary>
+          </AuthProvider>
+        </ErrorBoundary>
+      </LanguageProvider>
+    </ErrorBoundary>
   );
 }
 
