@@ -3,12 +3,14 @@ import { Window } from './components/Window';
 import { MemeStudio } from './components/MemeStudio';
 import { LandingPage } from './components/LandingPage';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
+import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
 import { UserMenu } from './components/auth/UserMenu';
 import { UpdatePasswordForm } from './components/auth/UpdatePasswordForm';
 import { handleAuthCallback } from './pages/AuthCallback';
 
 function AppContent() {
   const { user, initialized } = useAuth();
+  const { t } = useLanguage();
   const [showPasswordUpdate, setShowPasswordUpdate] = useState(false);
   const [authCallbackProcessed, setAuthCallbackProcessed] = useState(false);
 
@@ -45,9 +47,9 @@ function AppContent() {
   if (!initialized) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#008080] via-[#0080FF] to-[#8000FF]">
-        <Window title="Loading..." icon="⏳">
+        <Window title={t.loading} icon="⏳">
           <div className="p-6 text-center">
-            <p className="font-gal text-black">Loading MEOWACC 2000...</p>
+            <p className="font-gal text-black">{t.loading} MEOWACC 2000...</p>
           </div>
         </Window>
       </div>
@@ -128,9 +130,11 @@ function AppContent() {
 
 function App() {
   return (
-    <AuthProvider>
-      <AppContent />
-    </AuthProvider>
+    <LanguageProvider>
+      <AuthProvider>
+        <AppContent />
+      </AuthProvider>
+    </LanguageProvider>
   );
 }
 

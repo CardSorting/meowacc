@@ -11,6 +11,7 @@
 
 import React, { useState, FormEvent } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 interface LoginFormProps {
   onSuccess?: () => void;
@@ -20,6 +21,7 @@ interface LoginFormProps {
 
 export function LoginForm({ onSuccess, onSwitchToSignup, onSwitchToReset }: LoginFormProps) {
   const { signIn, loading } = useAuth();
+  const { t } = useLanguage();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -35,22 +37,22 @@ export function LoginForm({ onSuccess, onSwitchToSignup, onSwitchToReset }: Logi
 
     // Validation
     if (!email.trim()) {
-      setError('Email is required');
+      setError(t.emailRequired);
       return;
     }
 
     if (!validateEmail(email)) {
-      setError('Please enter a valid email address');
+      setError(t.invalidEmail);
       return;
     }
 
     if (!password) {
-      setError('Password is required');
+      setError(t.passwordRequired);
       return;
     }
 
     if (password.length < 6) {
-      setError('Password must be at least 6 characters');
+      setError(t.passwordTooShort);
       return;
     }
 
@@ -60,11 +62,11 @@ export function LoginForm({ onSuccess, onSwitchToSignup, onSwitchToReset }: Logi
     if (signInError) {
       // User-friendly error messages
       if (signInError.message.includes('Invalid login credentials')) {
-        setError('Invalid email or password. Please try again.');
+        setError(t.invalidCredentials);
       } else if (signInError.message.includes('Email not confirmed')) {
-        setError('Please check your email and confirm your account before signing in.');
+        setError(t.emailNotConfirmed);
       } else {
-        setError(signInError.message || 'An error occurred. Please try again.');
+        setError(signInError.message || t.genericError);
       }
       return;
     }
@@ -79,7 +81,7 @@ export function LoginForm({ onSuccess, onSwitchToSignup, onSwitchToReset }: Logi
     <form onSubmit={handleSubmit} className="space-y-5 font-gal">
       <div className="space-y-1">
         <label htmlFor="login-email" className="block text-sm font-black mb-1.5 text-black">
-          📧 Email
+          📧 {t.email}
         </label>
         <input
           id="login-email"
@@ -96,7 +98,7 @@ export function LoginForm({ onSuccess, onSwitchToSignup, onSwitchToReset }: Logi
 
       <div className="space-y-1">
         <label htmlFor="login-password" className="block text-sm font-black mb-1.5 text-black">
-          🔒 Password
+          🔒 {t.password}
         </label>
         <div className="relative">
           <input
@@ -137,7 +139,7 @@ export function LoginForm({ onSuccess, onSwitchToSignup, onSwitchToReset }: Logi
           className="text-sm text-blue-800 hover:text-gal-pink underline font-gal transition-colors"
           disabled={loading}
         >
-          Forgot password?
+          {t.forgotPassword}
         </button>
       </div>
 
@@ -150,12 +152,12 @@ export function LoginForm({ onSuccess, onSwitchToSignup, onSwitchToReset }: Logi
           {loading ? (
             <>
               <span className="animate-spin">⚙️</span>
-              <span>Signing in...</span>
+              <span>{t.signingIn}</span>
             </>
           ) : (
             <>
               <span>🔑</span>
-              <span>Sign In</span>
+              <span>{t.signIn}</span>
             </>
           )}
         </span>
@@ -166,14 +168,14 @@ export function LoginForm({ onSuccess, onSwitchToSignup, onSwitchToReset }: Logi
 
       {onSwitchToSignup && (
         <div className="text-center text-sm font-gal pt-2">
-          <span className="text-gray-700">Don't have an account? </span>
+          <span className="text-gray-700">{t.dontHaveAccount} </span>
           <button
             type="button"
             onClick={onSwitchToSignup}
             className="text-blue-800 hover:text-gal-pink underline font-bold transition-colors"
             disabled={loading}
           >
-            Sign up
+            {t.signUp}
           </button>
         </div>
       )}

@@ -16,6 +16,7 @@ import { LoginForm } from './LoginForm';
 import { SignupForm } from './SignupForm';
 import { ResetPasswordForm } from './ResetPasswordForm';
 import { UpdatePasswordForm } from './UpdatePasswordForm';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 type AuthMode = 'login' | 'signup' | 'reset' | 'update-password';
 
@@ -26,6 +27,7 @@ interface AuthModalProps {
 }
 
 export function AuthModal({ initialMode = 'login', onClose, onSuccess }: AuthModalProps) {
+  const { t } = useLanguage();
   const [mode, setMode] = useState<AuthMode>(initialMode);
 
   const handleSuccess = () => {
@@ -38,10 +40,10 @@ export function AuthModal({ initialMode = 'login', onClose, onSuccess }: AuthMod
 
   const getTitle = () => {
     switch (mode) {
-      case 'login': return 'Sign In';
-      case 'signup': return 'Create Account';
-      case 'reset': return 'Reset Password';
-      case 'update-password': return 'Update Password';
+      case 'login': return t.signInTitle;
+      case 'signup': return t.signUpTitle;
+      case 'reset': return t.resetPasswordTitle;
+      case 'update-password': return t.updatePasswordTitle;
       default: return 'Authentication';
     }
   };
@@ -56,6 +58,16 @@ export function AuthModal({ initialMode = 'login', onClose, onSuccess }: AuthMod
     }
   };
 
+  const getSubtitle = () => {
+    switch (mode) {
+      case 'login': return t.signInSubtitle;
+      case 'signup': return t.signUpSubtitle;
+      case 'reset': return t.resetPasswordSubtitle;
+      case 'update-password': return t.updatePasswordSubtitle;
+      default: return '';
+    }
+  };
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70 p-4 backdrop-blur-sm">
       <div className="max-w-md w-full relative animate-fade-in">
@@ -67,18 +79,15 @@ export function AuthModal({ initialMode = 'login', onClose, onSuccess }: AuthMod
           <div className="absolute inset-0 bg-gradient-to-br from-transparent via-white/5 to-transparent opacity-30 pointer-events-none animate-shine" style={{ backgroundSize: '200% 200%' }}></div>
           
           <div className="p-6 md:p-8 bg-win-gray max-h-[80vh] overflow-y-auto relative z-10">
-        {/* Header */}
+            {/* Header */}
             <div className="mb-6 text-center">
               <div className="inline-block mb-2">
                 <span className="text-3xl animate-pulse">{getIcon()}</span>
               </div>
               <p className="text-sm font-gal text-gray-700 leading-relaxed">
-            {mode === 'login' && 'Welcome back! Please sign in to your account.'}
-            {mode === 'signup' && 'Create a new account to get started.'}
-            {mode === 'reset' && 'Enter your email to receive a password reset link.'}
-            {mode === 'update-password' && 'Enter your new password below.'}
-          </p>
-        </div>
+                {getSubtitle()}
+              </p>
+            </div>
 
         {/* Forms */}
         <div>
@@ -114,9 +123,9 @@ export function AuthModal({ initialMode = 'login', onClose, onSuccess }: AuthMod
               <button
                 onClick={onClose}
                 className="font-pixel text-sm px-6 py-2 bg-win-gray shadow-out active:shadow-in active:translate-y-[1px] text-black hover:brightness-110 transition-all"
-                aria-label="Close"
+                aria-label={t.close}
               >
-                Close
+                {t.close}
               </button>
             </div>
           </div>

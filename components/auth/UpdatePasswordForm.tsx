@@ -7,6 +7,7 @@
 
 import React, { useState, FormEvent, useEffect } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
+import { useLanguage } from '../../contexts/LanguageContext';
 import { supabase } from '../../lib/supabase';
 
 interface UpdatePasswordFormProps {
@@ -15,6 +16,7 @@ interface UpdatePasswordFormProps {
 
 export function UpdatePasswordForm({ onSuccess }: UpdatePasswordFormProps) {
   const { updatePassword, loading } = useAuth();
+  const { t } = useLanguage();
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -46,18 +48,18 @@ export function UpdatePasswordForm({ onSuccess }: UpdatePasswordFormProps) {
 
     // Validation
     if (!password) {
-      setError('Password is required');
+      setError(t.passwordRequired);
       return;
     }
 
     const passwordValidation = validatePassword(password);
     if (!passwordValidation.valid) {
-      setError(passwordValidation.message || 'Invalid password');
+      setError(passwordValidation.message || t.passwordTooShort);
       return;
     }
 
     if (password !== confirmPassword) {
-      setError('Passwords do not match');
+      setError(t.passwordsDoNotMatch);
       return;
     }
 
@@ -65,7 +67,7 @@ export function UpdatePasswordForm({ onSuccess }: UpdatePasswordFormProps) {
     const { error: updateError } = await updatePassword(password);
 
     if (updateError) {
-      setError(updateError.message || 'An error occurred. Please try again.');
+      setError(updateError.message || t.genericError);
       return;
     }
 
@@ -83,11 +85,11 @@ export function UpdatePasswordForm({ onSuccess }: UpdatePasswordFormProps) {
           <div className="relative z-10">
             <div className="flex items-center gap-2 mb-2">
               <span className="text-2xl">⚠️</span>
-              <p className="font-black text-base">Invalid or expired reset link</p>
+              <p className="font-black text-base">{t.invalidResetLink}</p>
             </div>
             <p className="text-sm mt-2 leading-relaxed">
-            This password reset link is invalid or has expired. Please request a new one.
-          </p>
+              {t.invalidResetLinkDesc}
+            </p>
           </div>
         </div>
       </div>
@@ -98,7 +100,7 @@ export function UpdatePasswordForm({ onSuccess }: UpdatePasswordFormProps) {
     <form onSubmit={handleSubmit} className="space-y-5 font-gal">
       <div className="space-y-1">
         <label htmlFor="update-password" className="block text-sm font-black mb-1.5 text-black">
-          🔒 New Password
+          🔒 {t.newPassword}
         </label>
         <div className="relative">
           <input
@@ -123,13 +125,13 @@ export function UpdatePasswordForm({ onSuccess }: UpdatePasswordFormProps) {
         </div>
         <p className="text-xs text-gray-600 mt-1.5 font-gal flex items-center gap-1">
           <span>💡</span>
-          <span>Must be at least 6 characters long</span>
+          <span>{t.passwordRequirements}</span>
         </p>
       </div>
 
       <div className="space-y-1">
         <label htmlFor="update-confirm-password" className="block text-sm font-black mb-1.5 text-black">
-          🔒 Confirm New Password
+          🔒 {t.confirmNewPassword}
         </label>
         <input
           id="update-confirm-password"
@@ -162,12 +164,12 @@ export function UpdatePasswordForm({ onSuccess }: UpdatePasswordFormProps) {
           {loading ? (
             <>
               <span className="animate-spin">⚙️</span>
-              <span>Updating...</span>
+              <span>{t.updating}</span>
             </>
           ) : (
             <>
               <span>🔒</span>
-              <span>Update Password</span>
+              <span>{t.updatePassword}</span>
             </>
           )}
         </span>

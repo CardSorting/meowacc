@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Window } from './Window';
 import { Y2KButton } from './Y2KButton';
 import { AuthModal } from './auth/AuthModal';
+import { useLanguage } from '../contexts/LanguageContext';
+import { playClick } from '../services/audio';
 import { 
   Sparkle, 
   KawaiiStar, 
@@ -21,6 +23,7 @@ interface LandingPageProps {
 }
 
 export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
+  const { language, toggleLanguage, t } = useLanguage();
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [authMode, setAuthMode] = useState<'login' | 'signup'>('signup');
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -75,6 +78,21 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
           })}
         </div>
 
+        {/* Language Switcher - Top Right */}
+        <div className="fixed top-4 right-4 z-50">
+          <button
+            onClick={() => {
+              playClick();
+              toggleLanguage();
+            }}
+            className="bg-win-gray shadow-out px-3 py-1.5 font-pixel text-sm text-black hover:brightness-110 active:shadow-in active:translate-y-[1px] transition-all flex items-center gap-2"
+            title={language === 'en' ? '日本語に切り替え' : 'Switch to English'}
+          >
+            <span>{language === 'en' ? '🇯🇵' : '🇺🇸'}</span>
+            <span>{language === 'en' ? 'JP' : 'EN'}</span>
+          </button>
+        </div>
+
         {/* Desktop Icons - Hidden on mobile */}
         <div className="fixed top-6 left-6 flex flex-col gap-8 z-0 pointer-events-none hidden md:flex">
           <div className="flex flex-col items-center gap-1 w-20 group pointer-events-auto cursor-pointer">
@@ -93,7 +111,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
 
         {/* Main Content */}
         <div className="max-w-6xl w-full z-10 animate-fade-in">
-          <Window title="MEOWACC 2000 - Welcome!" icon="🎨" className="shadow-2xl relative">
+          <Window title={t.landingWelcome} icon="🎨" className="shadow-2xl relative">
             {/* Enhanced Holographic Sheen Overlay */}
             <div className="absolute inset-0 bg-gradient-to-br from-transparent via-white/15 to-transparent opacity-50 pointer-events-none animate-shine" style={{ backgroundSize: '200% 200%' }}></div>
             
@@ -145,18 +163,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                 </div>
                 
                 <h1 className="text-5xl md:text-7xl font-gal font-black mb-6 text-black leading-tight drop-shadow-md">
-                  Transform Your Data Into
+                  {t.landingTitle}
                   <br />
                   <span className="text-shine inline-block relative">
-                    Kawaii Infographics
+                    {t.landingTitleHighlight}
                     <span className="absolute -top-2 -right-2 animate-bounce">
                       <Sparkle size={24} color="#FF69B4" className="svg-glow" />
                     </span>
                   </span>
                 </h1>
                 <p className="text-xl md:text-2xl font-gal text-gray-700 mb-10 max-w-3xl mx-auto leading-relaxed">
-                  Upload your data and watch it transform into adorable, educational infographics 
-                  with chibi cat girls, pastel colors, and Y2K vibes! ✨
+                  {t.landingSubtitle}
                 </p>
                 
                 {/* Decorative bottom elements */}
@@ -181,9 +198,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                       <div className="text-5xl group-hover:scale-125 group-hover:rotate-12 transition-all duration-300">📊</div>
                       <Sparkle className="opacity-60 group-hover:opacity-100 transition-opacity svg-glow" size={20} color="#FF69B4" />
                     </div>
-                    <h3 className="font-gal font-black text-black mb-3 text-xl">Data Analysis</h3>
+                    <h3 className="font-gal font-black text-black mb-3 text-xl">{t.featureDataAnalysis}</h3>
                     <p className="text-sm font-gal text-gray-700 leading-relaxed">
-                      Upload any image and let AI analyze it for you with advanced pattern recognition
+                      {t.featureDataAnalysisDesc}
                     </p>
                   </div>
                 </div>
@@ -197,9 +214,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                       <div className="text-5xl group-hover:scale-125 group-hover:rotate-12 transition-all duration-300">✨</div>
                       <KawaiiStar className="opacity-60 group-hover:opacity-100 transition-opacity svg-glow" size={20} color="#FFD700" />
                     </div>
-                    <h3 className="font-gal font-black text-black mb-3 text-xl">Kawaii Magic</h3>
+                    <h3 className="font-gal font-black text-black mb-3 text-xl">{t.featureKawaiiMagic}</h3>
                     <p className="text-sm font-gal text-gray-700 leading-relaxed">
-                      Transform data into cute, educational infographics with chibi characters
+                      {t.featureKawaiiMagicDesc}
                     </p>
                   </div>
                 </div>
@@ -213,9 +230,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                       <div className="text-5xl group-hover:scale-125 group-hover:rotate-12 transition-all duration-300">🎯</div>
                       <KawaiiHeart className="opacity-60 group-hover:opacity-100 transition-opacity svg-glow" size={20} color="#FF69B4" />
                     </div>
-                    <h3 className="font-gal font-black text-black mb-3 text-xl">Easy Export</h3>
+                    <h3 className="font-gal font-black text-black mb-3 text-xl">{t.featureEasyExport}</h3>
                     <p className="text-sm font-gal text-gray-700 leading-relaxed">
-                      Download your creations in high quality formats ready to share
+                      {t.featureEasyExportDesc}
                     </p>
                   </div>
                 </div>
@@ -225,7 +242,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
               <div className="mb-12">
                 <div className="text-center mb-6">
                   <h2 className="text-3xl md:text-4xl font-gal font-black mb-4 text-black">
-                    <span className="text-shine">How It Works</span>
+                    <span className="text-shine">{t.howItWorks}</span>
                   </h2>
                   {/* SVG divider */}
                   <div className="flex items-center justify-center gap-2 my-4">
@@ -236,10 +253,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                   {[
-                    { step: '1', icon: '📤', title: 'Upload', desc: 'Choose your image', svg: <Sparkle size={16} color="#FF69B4" /> },
-                    { step: '2', icon: '🔍', title: 'Analyze', desc: 'AI processes data', svg: <KawaiiStar size={16} color="#FFD700" /> },
-                    { step: '3', icon: '✨', title: 'Transform', desc: 'Kawaii magic happens', svg: <KawaiiHeart size={16} color="#FF69B4" /> },
-                    { step: '4', icon: '💾', title: 'Export', desc: 'Download & share', svg: <Sparkle size={16} color="#98FF98" /> },
+                    { step: '1', icon: '📤', title: t.stepUpload, desc: t.stepUploadDesc, svg: <Sparkle size={16} color="#FF69B4" /> },
+                    { step: '2', icon: '🔍', title: t.stepAnalyze, desc: t.stepAnalyzeDesc, svg: <KawaiiStar size={16} color="#FFD700" /> },
+                    { step: '3', icon: '✨', title: t.stepTransform, desc: t.stepTransformDesc, svg: <KawaiiHeart size={16} color="#FF69B4" /> },
+                    { step: '4', icon: '💾', title: t.stepExport, desc: t.stepExportDesc, svg: <Sparkle size={16} color="#98FF98" /> },
                   ].map((item, idx) => (
                     <div key={idx} className="bg-win-light shadow-out p-6 text-center group hover:shadow-[0_0_15px_rgba(255,105,180,0.3)] transition-all duration-300 relative">
                       {/* SVG corner decoration */}
@@ -267,10 +284,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                   
                   <div className="relative z-10">
                     <h3 className="text-2xl md:text-3xl font-gal font-black text-black mb-4">
-                      Ready to Create Something <span className="text-shine">Kawaii</span>? 🎨
+                      {t.ctaTitle} <span className="text-shine">{t.ctaTitleHighlight}</span>? 🎨
                     </h3>
                     <p className="text-base font-gal text-gray-700 mb-6 max-w-2xl mx-auto">
-                      Join thousands of creators transforming their data into adorable infographics
+                      {t.ctaSubtitle}
                     </p>
                     
                     <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -284,7 +301,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                       >
                         <span className="relative z-10 flex items-center justify-center gap-3">
                           <span className="group-hover:animate-spin-slow inline-block text-2xl">🚀</span>
-                          <span className="font-bold">Get Started Free</span>
+                          <span className="font-bold">{t.getStarted}</span>
                         </span>
                         <div className="absolute inset-0 bg-gradient-to-r from-gal-pink/30 via-transparent to-gal-pink/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                       </Y2KButton>
@@ -298,7 +315,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                       >
                         <span className="relative z-10 flex items-center justify-center gap-3">
                           <span className="group-hover:scale-110 transition-transform duration-300 inline-block text-2xl">🔑</span>
-                          <span className="font-bold">Sign In</span>
+                          <span className="font-bold">{t.signIn}</span>
                         </span>
                       </Y2KButton>
                     </div>
@@ -333,7 +350,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                       <Sparkle size={20} color="#FF69B4" className="svg-glow" />
                     </span>
                     <p className="text-sm md:text-base font-gal text-gray-700 font-bold">
-                      Free to use • No credit card required • Start creating in seconds
+                      {t.freeToUse}
                     </p>
                     <span className="text-lg animate-pulse" style={{ animationDelay: '0.5s' }}>
                       <Sparkle size={20} color="#FF69B4" className="svg-glow" />

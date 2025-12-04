@@ -10,6 +10,7 @@
 
 import React, { useState, FormEvent } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 interface ResetPasswordFormProps {
   onSuccess?: () => void;
@@ -18,6 +19,7 @@ interface ResetPasswordFormProps {
 
 export function ResetPasswordForm({ onSuccess, onSwitchToLogin }: ResetPasswordFormProps) {
   const { resetPassword, loading } = useAuth();
+  const { t } = useLanguage();
   const [email, setEmail] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
@@ -33,12 +35,12 @@ export function ResetPasswordForm({ onSuccess, onSwitchToLogin }: ResetPasswordF
 
     // Validation
     if (!email.trim()) {
-      setError('Email is required');
+      setError(t.emailRequired);
       return;
     }
 
     if (!validateEmail(email)) {
-      setError('Please enter a valid email address');
+      setError(t.invalidEmail);
       return;
     }
 
@@ -46,7 +48,7 @@ export function ResetPasswordForm({ onSuccess, onSwitchToLogin }: ResetPasswordF
     const { error: resetError } = await resetPassword(email.trim());
 
     if (resetError) {
-      setError(resetError.message || 'An error occurred. Please try again.');
+      setError(resetError.message || t.genericError);
       return;
     }
 
@@ -65,11 +67,11 @@ export function ResetPasswordForm({ onSuccess, onSwitchToLogin }: ResetPasswordF
           <div className="relative z-10">
             <div className="flex items-center gap-2 mb-2">
               <span className="text-2xl animate-bounce">📧</span>
-              <p className="font-black text-base">Password reset email sent!</p>
+              <p className="font-black text-base">{t.passwordResetSent}</p>
             </div>
             <p className="text-sm mt-2 leading-relaxed">
-            Check your email for a link to reset your password. If it doesn't appear within a few minutes, check your spam folder.
-          </p>
+              {t.passwordResetSentDesc}
+            </p>
           </div>
         </div>
         {onSwitchToLogin && (
@@ -79,7 +81,7 @@ export function ResetPasswordForm({ onSuccess, onSwitchToLogin }: ResetPasswordF
           >
             <span className="relative z-10 flex items-center justify-center gap-2">
               <span>🔑</span>
-              <span>Back to Sign In</span>
+              <span>{t.backToSignIn}</span>
             </span>
             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
           </button>
@@ -92,12 +94,12 @@ export function ResetPasswordForm({ onSuccess, onSwitchToLogin }: ResetPasswordF
     <form onSubmit={handleSubmit} className="space-y-5 font-gal">
       <div>
         <p className="text-sm text-gray-700 mb-5 font-gal leading-relaxed">
-          Enter your email address and we'll send you a link to reset your password.
+          {t.resetPasswordDesc}
         </p>
         <div className="space-y-1">
           <label htmlFor="reset-email" className="block text-sm font-black mb-1.5 text-black">
-            📧 Email
-        </label>
+            📧 {t.email}
+          </label>
         <input
           id="reset-email"
           type="email"
@@ -130,12 +132,12 @@ export function ResetPasswordForm({ onSuccess, onSwitchToLogin }: ResetPasswordF
           {loading ? (
             <>
               <span className="animate-spin">⚙️</span>
-              <span>Sending...</span>
+              <span>{t.sending}</span>
             </>
           ) : (
             <>
               <span>📧</span>
-              <span>Send Reset Link</span>
+              <span>{t.sendResetLink}</span>
             </>
           )}
         </span>
@@ -152,7 +154,7 @@ export function ResetPasswordForm({ onSuccess, onSwitchToLogin }: ResetPasswordF
             className="text-blue-800 hover:text-gal-pink underline font-bold transition-colors"
             disabled={loading}
           >
-            Back to Sign In
+            {t.backToSignIn}
           </button>
         </div>
       )}

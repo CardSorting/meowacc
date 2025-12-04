@@ -11,6 +11,7 @@
 
 import React, { useState, FormEvent } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 interface SignupFormProps {
   onSuccess?: () => void;
@@ -19,6 +20,7 @@ interface SignupFormProps {
 
 export function SignupForm({ onSuccess, onSwitchToLogin }: SignupFormProps) {
   const { signUp, loading } = useAuth();
+  const { t } = useLanguage();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -47,28 +49,28 @@ export function SignupForm({ onSuccess, onSwitchToLogin }: SignupFormProps) {
 
     // Validation
     if (!email.trim()) {
-      setError('Email is required');
+      setError(t.emailRequired);
       return;
     }
 
     if (!validateEmail(email)) {
-      setError('Please enter a valid email address');
+      setError(t.invalidEmail);
       return;
     }
 
     if (!password) {
-      setError('Password is required');
+      setError(t.passwordRequired);
       return;
     }
 
     const passwordValidation = validatePassword(password);
     if (!passwordValidation.valid) {
-      setError(passwordValidation.message || 'Invalid password');
+      setError(passwordValidation.message || t.passwordTooShort);
       return;
     }
 
     if (password !== confirmPassword) {
-      setError('Passwords do not match');
+      setError(t.passwordsDoNotMatch);
       return;
     }
 
@@ -78,11 +80,11 @@ export function SignupForm({ onSuccess, onSwitchToLogin }: SignupFormProps) {
     if (signUpError) {
       // User-friendly error messages
       if (signUpError.message.includes('User already registered')) {
-        setError('An account with this email already exists. Please sign in instead.');
+        setError(t.userAlreadyExists);
       } else if (signUpError.message.includes('Password')) {
-        setError('Password does not meet requirements. Please choose a stronger password.');
+        setError(t.passwordTooWeak);
       } else {
-        setError(signUpError.message || 'An error occurred. Please try again.');
+        setError(signUpError.message || t.genericError);
       }
       return;
     }
@@ -102,11 +104,11 @@ export function SignupForm({ onSuccess, onSwitchToLogin }: SignupFormProps) {
           <div className="relative z-10">
             <div className="flex items-center gap-2 mb-2">
               <span className="text-2xl animate-bounce">✨</span>
-              <p className="font-black text-base">Account created successfully!</p>
+              <p className="font-black text-base">{t.accountCreated}</p>
             </div>
             <p className="text-sm mt-2 leading-relaxed">
-            Please check your email to confirm your account before signing in.
-          </p>
+              {t.accountCreatedDesc}
+            </p>
           </div>
         </div>
         {onSwitchToLogin && (
@@ -116,7 +118,7 @@ export function SignupForm({ onSuccess, onSwitchToLogin }: SignupFormProps) {
           >
             <span className="relative z-10 flex items-center justify-center gap-2">
               <span>🔑</span>
-              <span>Go to Sign In</span>
+              <span>{t.goToSignIn}</span>
             </span>
             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
           </button>
@@ -129,7 +131,7 @@ export function SignupForm({ onSuccess, onSwitchToLogin }: SignupFormProps) {
     <form onSubmit={handleSubmit} className="space-y-5 font-gal">
       <div className="space-y-1">
         <label htmlFor="signup-email" className="block text-sm font-black mb-1.5 text-black">
-          📧 Email
+          📧 {t.email}
         </label>
         <input
           id="signup-email"
@@ -146,7 +148,7 @@ export function SignupForm({ onSuccess, onSwitchToLogin }: SignupFormProps) {
 
       <div className="space-y-1">
         <label htmlFor="signup-password" className="block text-sm font-black mb-1.5 text-black">
-          🔒 Password
+          🔒 {t.password}
         </label>
         <div className="relative">
           <input
@@ -171,13 +173,13 @@ export function SignupForm({ onSuccess, onSwitchToLogin }: SignupFormProps) {
         </div>
         <p className="text-xs text-gray-600 mt-1.5 font-gal flex items-center gap-1">
           <span>💡</span>
-          <span>Must be at least 6 characters long</span>
+          <span>{t.passwordRequirements}</span>
         </p>
       </div>
 
       <div className="space-y-1">
         <label htmlFor="signup-confirm-password" className="block text-sm font-black mb-1.5 text-black">
-          🔒 Confirm Password
+          🔒 {t.confirmPassword}
         </label>
         <input
           id="signup-confirm-password"
@@ -210,12 +212,12 @@ export function SignupForm({ onSuccess, onSwitchToLogin }: SignupFormProps) {
           {loading ? (
             <>
               <span className="animate-spin">⚙️</span>
-              <span>Creating account...</span>
+              <span>{t.creatingAccount}</span>
             </>
           ) : (
             <>
               <span>✨</span>
-              <span>Sign Up</span>
+              <span>{t.signUp}</span>
             </>
           )}
         </span>
@@ -226,14 +228,14 @@ export function SignupForm({ onSuccess, onSwitchToLogin }: SignupFormProps) {
 
       {onSwitchToLogin && (
         <div className="text-center text-sm font-gal pt-2">
-          <span className="text-gray-700">Already have an account? </span>
+          <span className="text-gray-700">{t.alreadyHaveAccount} </span>
           <button
             type="button"
             onClick={onSwitchToLogin}
             className="text-blue-800 hover:text-gal-pink underline font-bold transition-colors"
             disabled={loading}
           >
-            Sign in
+            {t.signInLink}
           </button>
         </div>
       )}
