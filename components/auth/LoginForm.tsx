@@ -21,12 +21,13 @@ interface LoginFormProps {
 }
 
 export function LoginForm({ onSuccess, onSwitchToSignup, onSwitchToReset }: LoginFormProps) {
-  const { signIn, loading } = useAuth();
+  const { signIn, signInWithGitHub, signInWithGoogle, loading } = useAuth();
   const { t } = useLanguage();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
+  const [oauthLoading, setOauthLoading] = useState<'github' | 'google' | null>(null);
 
   const validateEmail = (email: string): boolean => {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -155,6 +156,68 @@ export function LoginForm({ onSuccess, onSwitchToSignup, onSwitchToReset }: Logi
           </div>
         </div>
       )}
+
+      {/* OAuth Buttons */}
+      <div className="space-y-3">
+        <div className="relative">
+          <div className="absolute inset-0 flex items-center">
+            <div className="w-full border-t-2 border-win-shadow"></div>
+          </div>
+          <div className="relative flex justify-center text-sm">
+            <span className="px-2 bg-win-gray text-gray-600 font-gal">or continue with</span>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            onClick={async () => {
+              setOauthLoading('github');
+              setError(null);
+              const { error: oauthError } = await signInWithGitHub();
+              if (oauthError) {
+                setError(oauthError.message || 'Failed to sign in with GitHub');
+                setOauthLoading(null);
+              }
+            }}
+            disabled={loading || oauthLoading !== null}
+            className="flex items-center justify-center gap-2 px-4 py-2.5 bg-win-light border-2 border-win-shadow shadow-in active:shadow-out active:translate-y-[1px] text-black disabled:bg-gray-300 disabled:cursor-not-allowed hover:brightness-110 transition-all font-gal text-sm"
+          >
+            {oauthLoading === 'github' ? (
+              <span className="animate-spin">⚙️</span>
+            ) : (
+              <>
+                <span>🐙</span>
+                <span>GitHub</span>
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={async () => {
+              setOauthLoading('google');
+              setError(null);
+              const { error: oauthError } = await signInWithGoogle();
+              if (oauthError) {
+                setError(oauthError.message || 'Failed to sign in with Google');
+                setOauthLoading(null);
+              }
+            }}
+            disabled={loading || oauthLoading !== null}
+            className="flex items-center justify-center gap-2 px-4 py-2.5 bg-win-light border-2 border-win-shadow shadow-in active:shadow-out active:translate-y-[1px] text-black disabled:bg-gray-300 disabled:cursor-not-allowed hover:brightness-110 transition-all font-gal text-sm"
+          >
+            {oauthLoading === 'google' ? (
+              <span className="animate-spin">⚙️</span>
+            ) : (
+              <>
+                <span>🔍</span>
+                <span>Google</span>
+              </>
+            )}
+          </button>
+        </div>
+      </div>
 
       <div className="flex items-center justify-between pt-1">
         <button

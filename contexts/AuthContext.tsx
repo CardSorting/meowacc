@@ -27,6 +27,8 @@ interface AuthContextType {
   // Methods
   signIn: (email: string, password: string) => Promise<{ error: AuthError | null }>;
   signUp: (email: string, password: string) => Promise<{ error: AuthError | null }>;
+  signInWithGitHub: () => Promise<{ error: AuthError | null }>;
+  signInWithGoogle: () => Promise<{ error: AuthError | null }>;
   signOut: () => Promise<{ error: AuthError | null }>;
   resetPassword: (email: string) => Promise<{ error: AuthError | null }>;
   updatePassword: (newPassword: string) => Promise<{ error: AuthError | null }>;
@@ -480,6 +482,108 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   /**
+   * Sign in with GitHub OAuth
+   * Redirects to GitHub for authentication
+   */
+  const signInWithGitHub = useCallback(async () => {
+    setLoading(true);
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'github',
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback`,
+        },
+      });
+
+      if (error) {
+        setLoading(false);
+        const appError = handleSupabaseError(error, 'signInWithGitHub');
+        console.error('GitHub OAuth error:', {
+          message: appError.message,
+          code: appError.code,
+          statusCode: appError.statusCode,
+        });
+
+        const authError: AuthError = {
+          message: appError.message,
+          status: appError.statusCode || 0,
+          name: appError.code,
+        } as AuthError;
+
+        return { error: authError };
+      }
+
+      // OAuth redirect will happen, so we don't set loading to false here
+      // The onAuthStateChange listener will handle the session update
+      return { error: null };
+    } catch (err) {
+      setLoading(false);
+      const appError = err instanceof AppError 
+        ? err 
+        : handleSupabaseError(err, 'signInWithGitHub');
+
+      const authError: AuthError = {
+        message: appError.message,
+        status: appError.statusCode || 0,
+        name: appError.code,
+      } as AuthError;
+
+      return { error: authError };
+    }
+  }, []);
+
+  /**
+   * Sign in with Google OAuth
+   * Redirects to Google for authentication
+   */
+  const signInWithGoogle = useCallback(async () => {
+    setLoading(true);
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback`,
+        },
+      });
+
+      if (error) {
+        setLoading(false);
+        const appError = handleSupabaseError(error, 'signInWithGoogle');
+        console.error('Google OAuth error:', {
+          message: appError.message,
+          code: appError.code,
+          statusCode: appError.statusCode,
+        });
+
+        const authError: AuthError = {
+          message: appError.message,
+          status: appError.statusCode || 0,
+          name: appError.code,
+        } as AuthError;
+
+        return { error: authError };
+      }
+
+      // OAuth redirect will happen, so we don't set loading to false here
+      // The onAuthStateChange listener will handle the session update
+      return { error: null };
+    } catch (err) {
+      setLoading(false);
+      const appError = err instanceof AppError 
+        ? err 
+        : handleSupabaseError(err, 'signInWithGoogle');
+
+      const authError: AuthError = {
+        message: appError.message,
+        status: appError.statusCode || 0,
+        name: appError.code,
+      } as AuthError;
+
+      return { error: authError };
+    }
+  }, []);
+
+  /**
    * Refresh session manually
    * Follows Supabase best practices:
    * - Single attempt (no manual retries)
@@ -512,6 +616,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     isOnline,
     signIn,
     signUp,
+    signInWithGitHub,
+    signInWithGoogle,
     signOut,
     resetPassword,
     updatePassword,
