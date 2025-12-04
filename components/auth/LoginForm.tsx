@@ -21,13 +21,16 @@ interface LoginFormProps {
 }
 
 export function LoginForm({ onSuccess, onSwitchToSignup, onSwitchToReset }: LoginFormProps) {
-  const { signIn, signInWithGitHub, signInWithGoogle, loading } = useAuth();
+  const { signIn, signInWithGitHub, signInWithGoogle, resendConfirmationEmail, loading } = useAuth();
   const { t } = useLanguage();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
   const [oauthLoading, setOauthLoading] = useState<'github' | 'google' | null>(null);
+  const [isEmailNotConfirmed, setIsEmailNotConfirmed] = useState(false);
+  const [resendingEmail, setResendingEmail] = useState(false);
+  const [resendSuccess, setResendSuccess] = useState(false);
 
   const validateEmail = (email: string): boolean => {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -62,17 +65,29 @@ export function LoginForm({ onSuccess, onSwitchToSignup, onSwitchToReset }: Logi
     const { error: signInError } = await signIn(email.trim(), password);
 
     if (signInError) {
+      // Reset email confirmation state
+      setIsEmailNotConfirmed(false);
+      setResendSuccess(false);
+      
       // Classify error for better user messaging
       const errorClassification = classifyError(signInError);
+      const errorMessage = signInError.message.toLowerCase();
       
-      // User-friendly error messages based on error type
-      if (signInError.message.includes('Invalid login credentials') || 
-          signInError.message.includes('Invalid credentials') ||
-          signInError.message.includes('invalid_credentials')) {
+      // Check for email not confirmed error
+      const isEmailConfirmError = 
+        errorMessage.includes('email not confirmed') ||
+        errorMessage.includes('email_not_confirmed') ||
+        errorMessage.includes('email confirmation') ||
+        signInError.name === 'AUTH_EMAIL_NOT_CONFIRMED' ||
+        errorClassification.type === 'auth' && errorMessage.includes('confirm');
+      
+      if (isEmailConfirmError) {
+        setIsEmailNotConfirmed(true);
+        setError(t.emailNotConfirmed || 'Please confirm your email address before signing in. Check your inbox for a confirmation link.');
+      } else if (errorMessage.includes('invalid login credentials') || 
+                 errorMessage.includes('invalid credentials') ||
+                 errorMessage.includes('invalid_credentials')) {
         setError(t.invalidCredentials);
-      } else if (signInError.message.includes('Email not confirmed') || 
-                 signInError.message.includes('email_not_confirmed')) {
-        setError(t.emailNotConfirmed);
       } else if (errorClassification.type === 'network') {
         // Network errors - provide helpful guidance
         setError(
@@ -149,10 +164,58 @@ export function LoginForm({ onSuccess, onSwitchToSignup, onSwitchToReset }: Logi
       </div>
 
       {error && (
-        <div className="bg-red-200 border-2 border-red-600 shadow-out px-4 py-3 text-sm font-gal text-red-900 animate-fade-in">
-          <div className="flex items-center gap-2">
-            <span>⚠️</span>
-            <span>{error}</span>
+        <div className={`${isEmailNotConfirmed ? 'bg-yellow-100 border-yellow-600' : 'bg-red-200 border-red-600'} border-2 shadow-out px-4 py-3 text-sm font-gal ${isEmailNotConfirmed ? 'text-yellow-900' : 'text-red-900'} animate-fade-in`}>
+          <div className="space-y-3">
+            <div className="flex items-center gap-2">
+              <span>{isEmailNotConfirmed ? '📧' : '⚠️'}</span>
+              <span>{error}</span>
+            </div>
+            {isEmailNotConfirmed && (
+              <div className="space-y-2 pl-6">
+                <p className="text-xs opacity-90">
+                  Didn't receive the email? Check your spam folder or click below to resend.
+                </p>
+                {resendSuccess ? (
+                  <div className="bg-green-200 border border-green-500 px-3 py-2 rounded text-xs">
+                    <span className="flex items-center gap-2">
+                      <span>✅</span>
+                      <span>Confirmation email sent! Please check your inbox.</span>
+                    </span>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      if (!email.trim()) {
+                        setError('Please enter your email address first.');
+                        return;
+                      }
+                      setResendingEmail(true);
+                      setResendSuccess(false);
+                      setError(null);
+                      
+                      const { error: resendError } = await resendConfirmationEmail(email.trim());
+                      
+                      if (resendError) {
+                        setError(resendError.message || 'Failed to resend confirmation email. Please try again.');
+                        setResendingEmail(false);
+                      } else {
+                        setResendSuccess(true);
+                        setResendingEmail(false);
+                        // Clear success message after 5 seconds
+                        setTimeout(() => {
+                          setResendSuccess(false);
+                        }, 5000);
+                      }
+                    }}
+                    disabled={resendingEmail || loading}
+                    className="text-xs text-blue-800 hover:text-blue-900 underline font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  >
+                    {resendingEmail ? 'Sending...' : 'Resend confirmation email'}
+                  </button>
+                )}
+              </div>
+            )}
           </div>
         </div>
       )}

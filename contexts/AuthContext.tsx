@@ -32,6 +32,7 @@ interface AuthContextType {
   signOut: () => Promise<{ error: AuthError | null }>;
   resetPassword: (email: string) => Promise<{ error: AuthError | null }>;
   updatePassword: (newPassword: string) => Promise<{ error: AuthError | null }>;
+  resendConfirmationEmail: (email: string) => Promise<{ error: AuthError | null }>;
   refreshSession: () => Promise<void>;
 }
 
@@ -286,10 +287,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         ? err 
         : handleSupabaseError(err, 'signIn');
 
+      // Extract status code from original error if available (for Supabase AuthApiError)
+      let statusCode = appError.statusCode;
+      if (!statusCode && err && typeof err === 'object') {
+        const errorObj = err as any;
+        statusCode = errorObj.status || errorObj.statusCode;
+      }
+
       console.error('Sign in error:', {
         message: appError.message,
         code: appError.code,
-        statusCode: appError.statusCode,
+        statusCode: statusCode,
         context: appError.context,
         originalError: appError.originalError,
       });
@@ -297,7 +305,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       // Convert AppError to AuthError format for compatibility
       const authError: AuthError = {
         message: appError.message,
-        status: appError.statusCode || 0,
+        status: statusCode || 0,
         name: appError.code,
       } as AuthError;
 
@@ -345,10 +353,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         ? err 
         : handleSupabaseError(err, 'signUp');
 
+      // Extract status code from original error if available (for Supabase AuthApiError)
+      let statusCode = appError.statusCode;
+      if (!statusCode && err && typeof err === 'object') {
+        const errorObj = err as any;
+        statusCode = errorObj.status || errorObj.statusCode;
+      }
+
       console.error('Sign up error:', {
         message: appError.message,
         code: appError.code,
-        statusCode: appError.statusCode,
+        statusCode: statusCode,
         context: appError.context,
         originalError: appError.originalError,
       });
@@ -356,7 +371,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       // Convert AppError to AuthError format for compatibility
       const authError: AuthError = {
         message: appError.message,
-        status: appError.statusCode || 0,
+        status: statusCode || 0,
         name: appError.code,
       } as AuthError;
 
@@ -478,6 +493,55 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return { error: authError };
     } finally {
       setLoading(false);
+    }
+  }, []);
+
+  /**
+   * Resend email confirmation
+   * Sends a new confirmation email to the user
+   */
+  const resendConfirmationEmail = useCallback(async (email: string) => {
+    try {
+      // Use retryable operation wrapper for better error handling
+      await createRetryableSupabaseOperation(
+        async () => {
+          const { error } = await supabase.auth.resend({
+            type: 'signup',
+            email: email,
+            options: {
+              emailRedirectTo: `${window.location.origin}/auth/callback`,
+            },
+          });
+
+          if (error) {
+            throw handleSupabaseError(error, 'resendConfirmationEmail');
+          }
+        },
+        { operation: 'resendConfirmationEmail', component: 'AuthContext' }
+      );
+
+      return { error: null };
+    } catch (err) {
+      // Handle errors with proper classification
+      const appError = err instanceof AppError 
+        ? err 
+        : handleSupabaseError(err, 'resendConfirmationEmail');
+
+      console.error('Resend confirmation email error:', {
+        message: appError.message,
+        code: appError.code,
+        statusCode: appError.statusCode,
+        context: appError.context,
+      });
+
+      // Convert AppError to AuthError format for compatibility
+      const authError: AuthError = {
+        message: appError.message,
+        status: appError.statusCode || 0,
+        name: appError.code,
+      } as AuthError;
+
+      return { error: authError };
     }
   }, []);
 
@@ -621,6 +685,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     signOut,
     resetPassword,
     updatePassword,
+    resendConfirmationEmail,
     refreshSession,
   };
 

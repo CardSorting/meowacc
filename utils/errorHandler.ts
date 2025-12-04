@@ -66,17 +66,24 @@ export function classifyError(error: unknown): {
       };
     }
 
-    // Auth errors
+    // Auth errors - including email confirmation
     if (
       message.includes('unauthorized') ||
       message.includes('forbidden') ||
       message.includes('invalid credentials') ||
-      message.includes('token')
+      message.includes('email not confirmed') ||
+      message.includes('email_not_confirmed') ||
+      message.includes('email confirmation') ||
+      message.includes('token') ||
+      message.includes('session') ||
+      message.includes('authentication')
     ) {
       return {
         type: 'auth',
         retryable: false,
-        userMessage: 'Authentication error. Please sign in again.',
+        userMessage: message.includes('email not confirmed') || message.includes('email_not_confirmed')
+          ? 'Please confirm your email address before signing in. Check your inbox for a confirmation link.'
+          : 'Authentication error. Please sign in again.',
       };
     }
 
@@ -98,7 +105,7 @@ export function classifyError(error: unknown): {
     // Validation errors
     if (
       message.includes('validation') ||
-      message.includes('invalid') ||
+      (message.includes('invalid') && !message.includes('credentials')) ||
       message.includes('required') ||
       message.includes('format')
     ) {
@@ -106,6 +113,25 @@ export function classifyError(error: unknown): {
         type: 'validation',
         retryable: false,
         userMessage: error.message,
+      };
+    }
+  }
+
+  // Handle error objects (like Supabase AuthApiError)
+  if (error && typeof error === 'object') {
+    const errorObj = error as any;
+    const message = (errorObj.message || '').toLowerCase();
+    
+    // Check for email confirmation errors
+    if (
+      message.includes('email not confirmed') ||
+      message.includes('email_not_confirmed') ||
+      message.includes('email confirmation')
+    ) {
+      return {
+        type: 'auth',
+        retryable: false,
+        userMessage: 'Please confirm your email address before signing in. Check your inbox for a confirmation link.',
       };
     }
   }
@@ -122,6 +148,15 @@ function getErrorTypeFromCode(code: string): 'network' | 'auth' | 'validation' |
   if (code.startsWith('AUTH_')) return 'auth';
   if (code.startsWith('VALIDATION_')) return 'validation';
   if (code.startsWith('SERVER_')) return 'server';
+  // Also check for specific auth error codes
+  if (code === 'AUTH_EMAIL_NOT_CONFIRMED' || 
+      code === 'AUTH_INVALID_CREDENTIALS' || 
+      code === 'AUTH_USER_NOT_FOUND' ||
+      code === 'AUTH_EMAIL_EXISTS' ||
+      code === 'AUTH_TOKEN_EXPIRED' ||
+      code === 'AUTH_RATE_LIMIT') {
+    return 'auth';
+  }
   return 'unknown';
 }
 
@@ -263,6 +298,119 @@ export function handleSupabaseError(error: unknown, operation: string): AppError
     return error;
   }
 
+  // Handle Supabase AuthApiError with status codes
+  if (error && typeof error === 'object') {
+    const errorObj = error as any;
+    const message = (errorObj.message || '').toLowerCase();
+    const status = errorObj.status || errorObj.statusCode;
+    
+    // Email not confirmed errors
+    if (
+      message.includes('email not confirmed') ||
+      message.includes('email_not_confirmed') ||
+      message.includes('email confirmation') ||
+      errorObj.name === 'EmailNotConfirmed' ||
+      status === 400 && message.includes('confirm')
+    ) {
+      return new AppError(
+        'Please confirm your email address before signing in. Check your inbox for a confirmation link.',
+        'AUTH_EMAIL_NOT_CONFIRMED',
+        400,
+        { operation },
+        error instanceof Error ? error : new Error(String(error))
+      );
+    }
+
+    // Invalid credentials
+    if (
+      (message.includes('invalid') && message.includes('credentials')) ||
+      message.includes('invalid login') ||
+      message.includes('invalid_credentials') ||
+      status === 400 && message.includes('credentials')
+    ) {
+      return new AppError(
+        'Invalid email or password. Please check your credentials and try again.',
+        'AUTH_INVALID_CREDENTIALS',
+        401,
+        { operation },
+        error instanceof Error ? error : new Error(String(error))
+      );
+    }
+
+    // User not found
+    if (
+      message.includes('user not found') ||
+      message.includes('user_not_found') ||
+      status === 400 && message.includes('user')
+    ) {
+      return new AppError(
+        'No account found with this email address.',
+        'AUTH_USER_NOT_FOUND',
+        404,
+        { operation },
+        error instanceof Error ? error : new Error(String(error))
+      );
+    }
+
+    // Too many requests / rate limiting
+    if (
+      message.includes('too many requests') ||
+      message.includes('rate limit') ||
+      status === 429
+    ) {
+      return new AppError(
+        'Too many requests. Please wait a moment and try again.',
+        'AUTH_RATE_LIMIT',
+        429,
+        { operation },
+        error instanceof Error ? error : new Error(String(error))
+      );
+    }
+
+    // Email already exists
+    if (
+      message.includes('user already registered') ||
+      message.includes('already registered') ||
+      message.includes('email already exists')
+    ) {
+      return new AppError(
+        'An account with this email already exists. Please sign in instead.',
+        'AUTH_EMAIL_EXISTS',
+        400,
+        { operation },
+        error instanceof Error ? error : new Error(String(error))
+      );
+    }
+
+    // Weak password
+    if (
+      message.includes('password') && 
+      (message.includes('weak') || message.includes('too short') || message.includes('requirements'))
+    ) {
+      return new AppError(
+        'Password does not meet requirements. Please use a stronger password.',
+        'AUTH_WEAK_PASSWORD',
+        400,
+        { operation },
+        error instanceof Error ? error : new Error(String(error))
+      );
+    }
+
+    // Token expired
+    if (
+      message.includes('token') && 
+      (message.includes('expired') || message.includes('invalid') || message.includes('revoked'))
+    ) {
+      return new AppError(
+        'Your session has expired. Please sign in again.',
+        'AUTH_TOKEN_EXPIRED',
+        401,
+        { operation },
+        error instanceof Error ? error : new Error(String(error))
+      );
+    }
+  }
+
   if (error instanceof Error) {
     const message = error.message.toLowerCase();
 
@@ -288,18 +436,7 @@ export function handleSupabaseError(error: unknown, operation: string): AppError
       );
     }
 
-    // Auth errors
-    if (message.includes('invalid') && message.includes('credentials')) {
-      return new AppError(
-        'Invalid email or password.',
-        'AUTH_INVALID_CREDENTIALS',
-        401,
-        { operation },
-        error
-      );
-    }
-
-    // Generic error
+    // Generic error with original message
     return new AppError(
       error.message || 'An error occurred',
       'UNKNOWN_ERROR',
