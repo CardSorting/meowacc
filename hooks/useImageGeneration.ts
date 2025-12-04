@@ -5,8 +5,27 @@ import { extractPromptFromResponse } from '../utils/promptExtractor';
 import { InfographicVariant, InfographicIntensity, GenerateJobPayload } from '../src/types/prompts';
 import { compressImage, cleanBase64, needsCompression } from '../utils/imageCompression';
 import { authenticatedFetch } from '../lib/auth';
+import { 
+  safeJsonParse, 
+  validateApiUrl, 
+  isNetworkError,
+  createResponseValidator,
+  logApiCall 
+} from '../utils/apiHelpers';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://api.meowacc.com';
+// Validate API URL on module load
+const API_BASE_URL_ENV = import.meta.env.VITE_API_URL || 'https://api.meowacc.com';
+const apiUrlValidation = validateApiUrl(API_BASE_URL_ENV);
+if (!apiUrlValidation.valid) {
+  console.error('Invalid API URL configuration:', apiUrlValidation.error);
+  console.warn('Falling back to default API URL: https://api.meowacc.com');
+}
+const API_BASE_URL = apiUrlValidation.normalized || 'https://api.meowacc.com';
+
+// Response validators
+const analyzeJobResponseValidator = createResponseValidator<{ jobId: string; estimatedWait?: number; queuePosition?: number }>(['jobId']);
+const generateJobResponseValidator = createResponseValidator<{ jobId: string; estimatedWait?: number; queuePosition?: number }>(['jobId']);
+const jobStatusResponseValidator = createResponseValidator<{ status: string; result?: any; error?: string; queuePosition?: number }>(['status']);
 
 export const useImageGeneration = () => {
   const [generatedImage, setGeneratedImage] = useState<string | null>(null);
@@ -66,21 +85,31 @@ export const useImageGeneration = () => {
             throw new Error(`Job not found. The job may not have been created properly or may have expired.`);
           }
           
-          // Try to extract error details from response
-          let errorMessage = `Failed to get job status: ${response.statusText}`;
-          try {
-            const errorData = await response.json();
-            if (errorData.error || errorData.message) {
-              errorMessage = errorData.error || errorData.message;
-            }
-          } catch {
-            // If we can't parse, use the default message
+        // Try to extract error details from response using safe parsing
+        let errorMessage = `Failed to get job status: ${response.statusText}`;
+        
+        const parseResult = await safeJsonParse<{ error?: string; message?: string }>(response, { logErrors: false });
+        
+        if (parseResult.success && parseResult.data) {
+          const errorData = parseResult.data;
+          if (errorData.error || errorData.message) {
+            errorMessage = errorData.error || errorData.message || errorMessage;
           }
+        } else if (parseResult.error) {
+          errorMessage = parseResult.error;
+        }
           
           throw new Error(errorMessage);
         }
 
-        let status: any = await response.json();
+        // Parse response safely
+        const parseResult = await safeJsonParse<any>(response, { logErrors: false });
+        
+        if (!parseResult.success || !parseResult.data) {
+          throw new Error(parseResult.error || 'Failed to parse job status response');
+        }
+        
+        let status = parseResult.data;
         
         // If lightweight response indicates job completed, fetch full result
         if (isLightweight && status.status === 'completed' && status.hasResult) {
@@ -88,8 +117,10 @@ export const useImageGeneration = () => {
             signal: abortSignal,
           });
           if (fullResponse.ok) {
-            const fullStatus: any = await fullResponse.json();
-            status = { ...status, ...fullStatus };
+            const fullParseResult = await safeJsonParse<any>(fullResponse, { logErrors: false });
+            if (fullParseResult.success && fullParseResult.data) {
+              status = { ...status, ...fullParseResult.data };
+            }
           }
         }
 
@@ -230,12 +261,14 @@ export const useImageGeneration = () => {
           throw new Error(errorMessage);
         }
 
-        // Try to extract detailed error message from response body
+        // Try to extract detailed error message from response body using safe parsing
         let errorMessage = `Failed to submit job: ${response.statusText}`;
         let errorCode: string | undefined;
         
-        try {
-          const errorData = await response.json();
+        const parseResult = await safeJsonParse<{ error?: string; code?: string; message?: string; requestId?: string; details?: any }>(response);
+        
+        if (parseResult.success && parseResult.data) {
+          const errorData = parseResult.data;
           if (errorData.error) {
             errorMessage = errorData.error;
           }
@@ -247,17 +280,18 @@ export const useImageGeneration = () => {
           }
           
           // Log full error details for debugging
-          console.error('Analysis job submission failed:', JSON.stringify({
+          logApiCall('POST', `${API_BASE_URL}/v1/ai/analyze`, {
             status: response.status,
-            statusText: response.statusText,
-            code: errorCode,
-            error: errorMessage,
-            requestId: errorData.requestId,
-            details: errorData.details,
-          }, null, 2));
-        } catch (parseError) {
-          // If we can't parse the error response, use status text
-          console.error('Failed to parse error response:', parseError);
+            error: new Error(errorMessage),
+            responseBody: errorData,
+          });
+        } else {
+          // Use the error message from safe parsing
+          errorMessage = parseResult.error || errorMessage;
+          logApiCall('POST', `${API_BASE_URL}/v1/ai/analyze`, {
+            status: response.status,
+            error: new Error(errorMessage),
+          });
         }
         
         const fullError = errorCode 
@@ -267,17 +301,30 @@ export const useImageGeneration = () => {
         throw new Error(fullError);
       }
 
-      const { jobId, estimatedWait, queuePosition: initialQueuePosition } = await response.json();
+      // Parse response safely
+      const parseResult = await safeJsonParse<{ jobId: string; estimatedWait?: number; queuePosition?: number }>(response);
+      
+      if (!parseResult.success || !parseResult.data) {
+        throw new Error(parseResult.error || 'Failed to parse server response');
+      }
+      
+      // Validate response structure
+      if (!analyzeJobResponseValidator(parseResult.data)) {
+        throw new Error('Server returned an invalid response structure. Please try again.');
+      }
+      
+      const { jobId, estimatedWait, queuePosition: initialQueuePosition } = parseResult.data;
       
       // Validate jobId was returned
       if (!jobId) {
         throw new Error('Server did not return a job ID. Please try again.');
       }
       
-      setQueuePosition(initialQueuePosition);
+      setQueuePosition(initialQueuePosition ?? null);
 
-      if (initialQueuePosition > 0) {
-        setLogContent(`Queue position: ${initialQueuePosition}\nEstimated wait: ~${Math.ceil(estimatedWait / 1000)}s\nWaiting...`);
+      if (initialQueuePosition && initialQueuePosition > 0) {
+        const waitSeconds = estimatedWait ? Math.ceil(estimatedWait / 1000) : 0;
+        setLogContent(`Queue position: ${initialQueuePosition}\nEstimated wait: ~${waitSeconds}s\nWaiting...`);
       } else {
         setLogContent('Processing...');
       }
@@ -318,14 +365,22 @@ export const useImageGeneration = () => {
         return; // Cancelled, don't show error
       }
       playError();
+      
+      // Detect network errors
+      const isNetworkErr = isNetworkError(err);
       const errorMessage = err instanceof Error ? err.message : 'Unknown error occurred';
+      
       setError(errorMessage);
       
-      // Only add UPLINK_LOST if it's a network/connection error, not a business logic error
-      if (errorMessage.includes('not found') || errorMessage.includes('Job not found')) {
+      // Provide helpful error messages based on error type
+      if (isNetworkErr) {
+        setLogContent((prev: string) => prev + '\n\n[NETWORK ERROR]: Connection failed. Please check your internet connection and try again.');
+      } else if (errorMessage.includes('not found') || errorMessage.includes('Job not found')) {
         setLogContent((prev: string) => prev + '\n\n[ERROR]: Job tracking unavailable. The job may still be processing.');
-      } else if (errorMessage.includes('network') || errorMessage.includes('fetch') || errorMessage.includes('Failed to')) {
-        setLogContent((prev: string) => prev + '\n\n[SYSTEM ERROR]: UPLINK_LOST');
+      } else if (errorMessage.includes('HTML') || errorMessage.includes('error page')) {
+        setLogContent((prev: string) => prev + '\n\n[SYSTEM ERROR]: API endpoint unavailable. The backend service may be down.');
+      } else if (errorMessage.includes('401') || errorMessage.includes('Authentication')) {
+        setLogContent((prev: string) => prev + '\n\n[AUTH ERROR]: Please sign in again.');
       }
       
       console.error('Analysis error:', errorMessage);
@@ -407,11 +462,83 @@ export const useImageGeneration = () => {
       });
 
       if (!response.ok) {
-        throw new Error(`Failed to submit job: ${response.statusText}`);
+        // Handle 404 specifically
+        if (response.status === 404) {
+          const errorMessage = 'The generation endpoint was not found. Please check that the backend service is running and the API URL is correct.';
+          console.error('Generation job submission failed:', {
+            status: response.status,
+            statusText: response.statusText,
+            error: errorMessage,
+            url: `${API_BASE_URL}/v1/ai/generate`,
+            suggestion: 'Verify VITE_API_URL environment variable is set correctly',
+          });
+          throw new Error(errorMessage);
+        }
+
+        // Handle 401 Unauthorized - might need to sign in again
+        if (response.status === 401) {
+          const errorMessage = 'Authentication failed. Please sign in again.';
+          console.error('Generation job submission failed: Authentication required', {
+            status: response.status,
+            statusText: response.statusText,
+          });
+          throw new Error(errorMessage);
+        }
+
+        // Try to extract detailed error message from response body using safe parsing
+        let errorMessage = `Failed to submit job: ${response.statusText}`;
+        let errorCode: string | undefined;
+        
+        const parseResult = await safeJsonParse<{ error?: string; code?: string; message?: string; requestId?: string; details?: any }>(response);
+        
+        if (parseResult.success && parseResult.data) {
+          const errorData = parseResult.data;
+          if (errorData.error) {
+            errorMessage = errorData.error;
+          }
+          if (errorData.code) {
+            errorCode = errorData.code;
+          }
+          if (errorData.message) {
+            errorMessage = errorData.message;
+          }
+          
+          // Log full error details for debugging
+          logApiCall('POST', `${API_BASE_URL}/v1/ai/generate`, {
+            status: response.status,
+            error: new Error(errorMessage),
+            responseBody: errorData,
+          });
+        } else {
+          // Use the error message from safe parsing
+          errorMessage = parseResult.error || errorMessage;
+          logApiCall('POST', `${API_BASE_URL}/v1/ai/generate`, {
+            status: response.status,
+            error: new Error(errorMessage),
+          });
+        }
+        
+        const fullError = errorCode 
+          ? `${errorMessage} (${errorCode})`
+          : errorMessage;
+        
+        throw new Error(fullError);
       }
 
-      const { jobId, estimatedWait, queuePosition: initialQueuePosition } = await response.json();
-      setQueuePosition(initialQueuePosition);
+      // Parse response safely
+      const parseResult = await safeJsonParse<{ jobId: string; estimatedWait?: number; queuePosition?: number }>(response);
+      
+      if (!parseResult.success || !parseResult.data) {
+        throw new Error(parseResult.error || 'Failed to parse server response');
+      }
+      
+      // Validate response structure
+      if (!generateJobResponseValidator(parseResult.data)) {
+        throw new Error('Server returned an invalid response structure. Please try again.');
+      }
+      
+      const { jobId, estimatedWait, queuePosition: initialQueuePosition } = parseResult.data;
+      setQueuePosition(initialQueuePosition ?? null);
 
       // Poll for result
       const result = await pollJobStatus(jobId, (status) => {
@@ -447,8 +574,17 @@ export const useImageGeneration = () => {
         return; // Cancelled, don't show error
       }
       playError();
+      
+      // Detect network errors
+      const isNetworkErr = isNetworkError(err);
       const errorMessage = err instanceof Error ? err.message : t.unknownError;
+      
       setError(errorMessage);
+      
+      // Log network errors for debugging
+      if (isNetworkErr) {
+        console.error('Network error during image generation:', errorMessage);
+      }
     } finally {
       setLoading(false);
       setQueuePosition(null);

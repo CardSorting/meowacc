@@ -5,8 +5,18 @@
  * and handles the Backblaze B2 API interactions securely on the server side.
  */
 
+import { safeJsonParse, validateApiUrl } from '../utils/apiHelpers';
+
 // Use environment variable or default to the deployed endpoint
-const CLOUD_RUN_UPLOAD_URL: string = (import.meta.env.VITE_ARCHIVE_API_URL as string) || "https://api.meowacc.com/v1/archive";
+const CLOUD_RUN_UPLOAD_URL_ENV = (import.meta.env.VITE_ARCHIVE_API_URL as string) || "https://api.meowacc.com/v1/archive";
+
+// Validate API URL
+const urlValidation = validateApiUrl(CLOUD_RUN_UPLOAD_URL_ENV);
+if (!urlValidation.valid) {
+  console.error('Invalid archive API URL configuration:', urlValidation.error);
+  console.warn('Falling back to default archive API URL: https://api.meowacc.com/v1/archive');
+}
+const CLOUD_RUN_UPLOAD_URL: string = urlValidation.normalized || "https://api.meowacc.com/v1/archive";
 
 // Response type from the archive API
 interface ArchiveUploadResponse {
@@ -53,12 +63,33 @@ export const uploadToArchive = async (base64Image: string): Promise<ArchiveUploa
     });
 
     if (!response.ok) {
+        // Try to get a better error message from the response
+        let errorMessage = `Archive upload failed: ${response.status} ${response.statusText}`;
+        
+        const parseResult = await safeJsonParse<{ error?: string; message?: string }>(response, { logErrors: false });
+        if (parseResult.success && parseResult.data) {
+          const errorData = parseResult.data;
+          if (errorData.error || errorData.message) {
+            errorMessage = errorData.error || errorData.message || errorMessage;
+          }
+        } else if (parseResult.error && !parseResult.error.includes('HTML')) {
+          // Only use parse error if it's not an HTML page (HTML errors are less informative)
+          errorMessage = parseResult.error;
+        }
+        
         // We throw here to catch in the block below, but we generally 
         // don't want to block the user experience for archival failures.
-        throw new Error(`Archive upload failed: ${response.status} ${response.statusText}`);
+        throw new Error(errorMessage);
     }
 
-    const data: ArchiveUploadResponse = await response.json();
+    // Parse response safely
+    const parseResult = await safeJsonParse<ArchiveUploadResponse>(response, { logErrors: false });
+    
+    if (!parseResult.success || !parseResult.data) {
+      throw new Error(parseResult.error || 'Failed to parse archive upload response');
+    }
+    
+    const data = parseResult.data;
     console.log("✨ Successfully archived to Backblaze via Cloud Run", data);
     return data;
   } catch (error) {
