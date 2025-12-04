@@ -8,6 +8,8 @@ export default defineConfig(({ mode }) => {
     // During Docker build, ENV vars are set but loadEnv only reads .env files
     const geminiApiKey = process.env.GEMINI_API_KEY || env.GEMINI_API_KEY || '';
     const archiveApiUrl = process.env.VITE_ARCHIVE_API_URL || env.VITE_ARCHIVE_API_URL || 'https://api.meowacc.com/v1/archive';
+    const supabaseUrl = process.env.VITE_SUPABASE_URL || env.VITE_SUPABASE_URL || '';
+    const supabaseAnonKey = process.env.VITE_SUPABASE_ANON_KEY || env.VITE_SUPABASE_ANON_KEY || '';
     const isProduction = mode === 'production';
     
     return {
@@ -19,7 +21,9 @@ export default defineConfig(({ mode }) => {
       define: {
         'process.env.API_KEY': JSON.stringify(geminiApiKey),
         'process.env.GEMINI_API_KEY': JSON.stringify(geminiApiKey),
-        'import.meta.env.VITE_ARCHIVE_API_URL': JSON.stringify(archiveApiUrl)
+        'import.meta.env.VITE_ARCHIVE_API_URL': JSON.stringify(archiveApiUrl),
+        'import.meta.env.VITE_SUPABASE_URL': JSON.stringify(supabaseUrl),
+        'import.meta.env.VITE_SUPABASE_ANON_KEY': JSON.stringify(supabaseAnonKey)
       },
       resolve: {
         alias: {

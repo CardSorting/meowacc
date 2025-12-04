@@ -11,6 +11,8 @@ steps:
       - 'GEMINI_API_KEY=${_GEMINI_API_KEY}'
       - 'ARCHIVE_API_URL=${_ARCHIVE_API_URL}'
       - 'TAG_NAME=${_TAG_NAME}'
+      - 'VITE_SUPABASE_URL=${_VITE_SUPABASE_URL}'
+      - 'VITE_SUPABASE_ANON_KEY=${_VITE_SUPABASE_ANON_KEY}'
     args:
       - '-c'
       - |
@@ -46,6 +48,8 @@ steps:
           "--build-arg" "VERSION=$${TAG_NAME:-latest}"
           "--build-arg" "VITE_ARCHIVE_API_URL=$${ARCHIVE_API_URL:-https://api.meowacc.com/v1/archive}"
           "--build-arg" "GEMINI_API_KEY=$$GEMINI_API_KEY"
+          "--build-arg" "VITE_SUPABASE_URL=$$VITE_SUPABASE_URL"
+          "--build-arg" "VITE_SUPABASE_ANON_KEY=$$VITE_SUPABASE_ANON_KEY"
           "-t" "gcr.io/$PROJECT_ID/meowacc-frontend:latest"
           "-f" "Dockerfile"
           "--progress=plain"

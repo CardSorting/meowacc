@@ -71,19 +71,34 @@ fi
 echo -e "${GREEN}✅ Local build successful${NC}"
 echo ""
 
-# Check for GEMINI_API_KEY
-if [ -z "$GEMINI_API_KEY" ]; then
-    if [ -f .env.local ]; then
+# Check for required environment variables
+if [ -f .env.local ]; then
+    if [ -z "$GEMINI_API_KEY" ]; then
         export GEMINI_API_KEY=$(grep "^GEMINI_API_KEY=" .env.local | cut -d '=' -f2- | tr -d '"' | tr -d "'" || echo "")
     fi
-    if [ -z "$GEMINI_API_KEY" ]; then
-        echo -e "${RED}❌ Error: GEMINI_API_KEY is required${NC}"
-        exit 1
+    if [ -z "$VITE_SUPABASE_URL" ]; then
+        export VITE_SUPABASE_URL=$(grep "^VITE_SUPABASE_URL=" .env.local | cut -d '=' -f2- | tr -d '"' | tr -d "'" || echo "")
     fi
-    echo -e "${GREEN}✅ Found GEMINI_API_KEY in .env.local${NC}"
-else
-    echo -e "${GREEN}✅ GEMINI_API_KEY is set${NC}"
+    if [ -z "$VITE_SUPABASE_ANON_KEY" ]; then
+        export VITE_SUPABASE_ANON_KEY=$(grep "^VITE_SUPABASE_ANON_KEY=" .env.local | cut -d '=' -f2- | tr -d '"' | tr -d "'" || echo "")
+    fi
 fi
+
+# Verify required variables
+if [ -z "$GEMINI_API_KEY" ]; then
+    echo -e "${RED}❌ Error: GEMINI_API_KEY is required${NC}"
+    exit 1
+fi
+if [ -z "$VITE_SUPABASE_URL" ]; then
+    echo -e "${RED}❌ Error: VITE_SUPABASE_URL is required${NC}"
+    exit 1
+fi
+if [ -z "$VITE_SUPABASE_ANON_KEY" ]; then
+    echo -e "${RED}❌ Error: VITE_SUPABASE_ANON_KEY is required${NC}"
+    exit 1
+fi
+
+echo -e "${GREEN}✅ Found all required environment variables${NC}"
 
 echo ""
 echo -e "${BLUE}📋 Deployment Configuration:${NC}"
@@ -101,7 +116,7 @@ echo -e "${BLUE}   GEMINI_API_KEY length: ${#GEMINI_API_KEY}${NC}"
 BUILD_OUTPUT=$(gcloud builds submit \
   --config=cloudbuild.yaml \
   --region=$REGION \
-  --substitutions=_GEMINI_API_KEY="${GEMINI_API_KEY}",_ARCHIVE_API_URL="${ARCHIVE_API_URL}",_TAG_NAME="latest" \
+  --substitutions=_GEMINI_API_KEY="${GEMINI_API_KEY}",_ARCHIVE_API_URL="${ARCHIVE_API_URL}",_TAG_NAME="latest",_VITE_SUPABASE_URL="${VITE_SUPABASE_URL}",_VITE_SUPABASE_ANON_KEY="${VITE_SUPABASE_ANON_KEY}" \
   --machine-type=e2-highcpu-8 \
   --timeout=20m 2>&1)
 

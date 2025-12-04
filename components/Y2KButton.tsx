@@ -14,14 +14,14 @@ export const Y2KButton: React.FC<Y2KButtonProps> = ({
   onMouseEnter,
   ...props 
 }) => {
-  // Standard Windows Button Base
-  const baseStyles = "font-pixel text-sm md:text-base px-3 py-1 bg-win-gray shadow-out active:shadow-in active:translate-y-[1px] focus:outline-dotted focus:outline-1 focus:outline-black flex items-center justify-center gap-2 transition-none";
+  // Standard Windows Button Base with enhanced styling
+  const baseStyles = "font-pixel text-sm md:text-base px-3 py-1 bg-win-gray shadow-out active:shadow-in active:translate-y-[1px] focus:outline-dotted focus:outline-1 focus:outline-black flex items-center justify-center gap-2 transition-all relative overflow-hidden group";
   
   // Variants mainly change text or subtle cues, Win95 buttons were mostly gray
   const variants = {
-    primary: "text-black", // Standard
-    secondary: "text-gray-700",
-    danger: "text-black",
+    primary: "text-black hover:brightness-110", // Standard
+    secondary: "text-gray-700 hover:brightness-110",
+    danger: "text-black hover:brightness-110",
   };
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -41,7 +41,9 @@ export const Y2KButton: React.FC<Y2KButtonProps> = ({
       onMouseEnter={handleMouseEnter}
       {...props}
     >
-      {children}
+      {/* Subtle shine effect on hover */}
+      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+      <span className="relative z-10">{children}</span>
     </button>
   );
 };

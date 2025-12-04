@@ -7,10 +7,11 @@
  * - Password Reset
  * - Update Password
  * 
- * Industry-standard implementation with smooth transitions and UX.
+ * Windows 95/98 styled implementation matching MemeStudio aesthetic.
  */
 
 import React, { useState } from 'react';
+import { Window } from '../Window';
 import { LoginForm } from './LoginForm';
 import { SignupForm } from './SignupForm';
 import { ResetPasswordForm } from './ResetPasswordForm';
@@ -35,27 +36,43 @@ export function AuthModal({ initialMode = 'login', onClose, onSuccess }: AuthMod
     }
   };
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
-      <div className="bg-white rounded-lg shadow-xl max-w-md w-full p-6 relative max-h-[90vh] overflow-y-auto">
-        {/* Close button */}
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-2xl leading-none"
-          aria-label="Close"
-        >
-          ×
-        </button>
+  const getTitle = () => {
+    switch (mode) {
+      case 'login': return 'Sign In';
+      case 'signup': return 'Create Account';
+      case 'reset': return 'Reset Password';
+      case 'update-password': return 'Update Password';
+      default: return 'Authentication';
+    }
+  };
 
+  const getIcon = () => {
+    switch (mode) {
+      case 'login': return '🔑';
+      case 'signup': return '✨';
+      case 'reset': return '📧';
+      case 'update-password': return '🔒';
+      default: return '🔐';
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70 p-4 backdrop-blur-sm">
+      <div className="max-w-md w-full relative animate-fade-in">
+        <Window title={getTitle()} icon={getIcon()} className="shadow-2xl relative">
+          {/* Subtle glow effect */}
+          <div className="absolute -inset-1 bg-gradient-to-r from-gal-pink/20 via-purple-500/20 to-blue-400/20 rounded-sm blur-sm opacity-50"></div>
+          
+          {/* Holographic Sheen Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-br from-transparent via-white/5 to-transparent opacity-30 pointer-events-none animate-shine" style={{ backgroundSize: '200% 200%' }}></div>
+          
+          <div className="p-6 md:p-8 bg-win-gray max-h-[80vh] overflow-y-auto relative z-10">
         {/* Header */}
-        <div className="mb-6">
-          <h2 className="text-2xl font-bold text-gray-900">
-            {mode === 'login' && 'Sign In'}
-            {mode === 'signup' && 'Create Account'}
-            {mode === 'reset' && 'Reset Password'}
-            {mode === 'update-password' && 'Update Password'}
-          </h2>
-          <p className="text-sm text-gray-600 mt-1">
+            <div className="mb-6 text-center">
+              <div className="inline-block mb-2">
+                <span className="text-3xl animate-pulse">{getIcon()}</span>
+              </div>
+              <p className="text-sm font-gal text-gray-700 leading-relaxed">
             {mode === 'login' && 'Welcome back! Please sign in to your account.'}
             {mode === 'signup' && 'Create a new account to get started.'}
             {mode === 'reset' && 'Enter your email to receive a password reset link.'}
@@ -91,6 +108,19 @@ export function AuthModal({ initialMode = 'login', onClose, onSuccess }: AuthMod
             <UpdatePasswordForm onSuccess={handleSuccess} />
           )}
         </div>
+
+            {/* Close button */}
+            <div className="mt-6 flex justify-center">
+              <button
+                onClick={onClose}
+                className="font-pixel text-sm px-6 py-2 bg-win-gray shadow-out active:shadow-in active:translate-y-[1px] text-black hover:brightness-110 transition-all"
+                aria-label="Close"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </Window>
       </div>
     </div>
   );
