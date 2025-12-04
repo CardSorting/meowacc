@@ -190,7 +190,41 @@ export const useImageGeneration = () => {
       });
 
       if (!response.ok) {
-        throw new Error(`Failed to submit job: ${response.statusText}`);
+        // Try to extract detailed error message from response body
+        let errorMessage = `Failed to submit job: ${response.statusText}`;
+        let errorCode: string | undefined;
+        
+        try {
+          const errorData = await response.json();
+          if (errorData.error) {
+            errorMessage = errorData.error;
+          }
+          if (errorData.code) {
+            errorCode = errorData.code;
+          }
+          if (errorData.message) {
+            errorMessage = errorData.message;
+          }
+          
+          // Log full error details for debugging
+          console.error('Analysis job submission failed:', {
+            status: response.status,
+            statusText: response.statusText,
+            code: errorCode,
+            error: errorMessage,
+            requestId: errorData.requestId,
+            details: errorData.details,
+          });
+        } catch (parseError) {
+          // If we can't parse the error response, use status text
+          console.error('Failed to parse error response:', parseError);
+        }
+        
+        const fullError = errorCode 
+          ? `${errorMessage} (${errorCode})`
+          : errorMessage;
+        
+        throw new Error(fullError);
       }
 
       const { jobId, estimatedWait, queuePosition: initialQueuePosition } = await response.json();
