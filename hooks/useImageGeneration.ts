@@ -60,7 +60,24 @@ export const useImageGeneration = () => {
             await new Promise((resolve) => setTimeout(resolve, 500));
             continue;
           }
-          throw new Error(`Failed to get job status: ${response.statusText}`);
+          
+          // Provide more helpful error message for 404
+          if (response.status === 404) {
+            throw new Error(`Job not found. The job may not have been created properly or may have expired.`);
+          }
+          
+          // Try to extract error details from response
+          let errorMessage = `Failed to get job status: ${response.statusText}`;
+          try {
+            const errorData = await response.json();
+            if (errorData.error || errorData.message) {
+              errorMessage = errorData.error || errorData.message;
+            }
+          } catch {
+            // If we can't parse, use the default message
+          }
+          
+          throw new Error(errorMessage);
         }
 
         let status: any = await response.json();
@@ -207,14 +224,14 @@ export const useImageGeneration = () => {
           }
           
           // Log full error details for debugging
-          console.error('Analysis job submission failed:', {
+          console.error('Analysis job submission failed:', JSON.stringify({
             status: response.status,
             statusText: response.statusText,
             code: errorCode,
             error: errorMessage,
             requestId: errorData.requestId,
             details: errorData.details,
-          });
+          }, null, 2));
         } catch (parseError) {
           // If we can't parse the error response, use status text
           console.error('Failed to parse error response:', parseError);
@@ -228,6 +245,12 @@ export const useImageGeneration = () => {
       }
 
       const { jobId, estimatedWait, queuePosition: initialQueuePosition } = await response.json();
+      
+      // Validate jobId was returned
+      if (!jobId) {
+        throw new Error('Server did not return a job ID. Please try again.');
+      }
+      
       setQueuePosition(initialQueuePosition);
 
       if (initialQueuePosition > 0) {
@@ -274,8 +297,16 @@ export const useImageGeneration = () => {
       playError();
       const errorMessage = err instanceof Error ? err.message : 'Unknown error occurred';
       setError(errorMessage);
-      setLogContent((prev: string) => prev + '\n\n[SYSTEM ERROR]: UPLINK_LOST');
+      
+      // Only add UPLINK_LOST if it's a network/connection error, not a business logic error
+      if (errorMessage.includes('not found') || errorMessage.includes('Job not found')) {
+        setLogContent((prev: string) => prev + '\n\n[ERROR]: Job tracking unavailable. The job may still be processing.');
+      } else if (errorMessage.includes('network') || errorMessage.includes('fetch') || errorMessage.includes('Failed to')) {
+        setLogContent((prev: string) => prev + '\n\n[SYSTEM ERROR]: UPLINK_LOST');
+      }
+      
       console.error('Analysis error:', errorMessage);
+      console.error('Full error details:', err);
     } finally {
       setAnalyzing(false);
       setQueuePosition(null);
