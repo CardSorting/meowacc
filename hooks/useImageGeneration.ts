@@ -207,6 +207,29 @@ export const useImageGeneration = () => {
       });
 
       if (!response.ok) {
+        // Handle 404 specifically
+        if (response.status === 404) {
+          const errorMessage = 'The analysis endpoint was not found. Please check that the backend service is running and the API URL is correct.';
+          console.error('Analysis job submission failed:', {
+            status: response.status,
+            statusText: response.statusText,
+            error: errorMessage,
+            url: `${API_BASE_URL}/v1/ai/analyze`,
+            suggestion: 'Verify VITE_API_URL environment variable is set correctly',
+          });
+          throw new Error(errorMessage);
+        }
+
+        // Handle 401 Unauthorized - might need to sign in again
+        if (response.status === 401) {
+          const errorMessage = 'Authentication failed. Please sign in again.';
+          console.error('Analysis job submission failed: Authentication required', {
+            status: response.status,
+            statusText: response.statusText,
+          });
+          throw new Error(errorMessage);
+        }
+
         // Try to extract detailed error message from response body
         let errorMessage = `Failed to submit job: ${response.statusText}`;
         let errorCode: string | undefined;

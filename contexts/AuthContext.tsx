@@ -74,6 +74,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (timeUntilRefresh <= 0) {
       supabase.auth.refreshSession().then(({ data: { session: newSession }, error }) => {
         if (error) {
+          // Check for refresh token errors
+          const isRefreshTokenError = 
+            error.message?.includes('Invalid Refresh Token') ||
+            error.message?.includes('Refresh Token Not Found') ||
+            error.message?.includes('refresh_token_not_found') ||
+            error.status === 401;
+
+          if (isRefreshTokenError) {
+            // Invalid refresh token - clear session
+            console.warn('Refresh token invalid during immediate refresh, clearing session:', error.message);
+            try {
+              supabase.auth.signOut({ scope: 'local' }).catch(() => {});
+            } catch {
+              // Ignore errors
+            }
+            updateSession(null);
+            clearAuthCache();
+            return;
+          }
+
           // Log but don't retry - Supabase's autoRefreshToken will handle it
           console.warn('Session refresh failed (will retry automatically):', error.message);
           return;
@@ -81,7 +101,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (newSession) {
           updateSession(newSession);
         }
-      }).catch((err) => {
+      }).catch((err: any) => {
+        // Handle refresh token errors
+        const errorMessage = err?.message || 'Unknown error';
+        const isRefreshTokenError = 
+          errorMessage.includes('Invalid Refresh Token') ||
+          errorMessage.includes('Refresh Token Not Found') ||
+          errorMessage.includes('refresh_token_not_found');
+
+        if (isRefreshTokenError) {
+          try {
+            supabase.auth.signOut({ scope: 'local' }).catch(() => {});
+          } catch {
+            // Ignore errors
+          }
+          updateSession(null);
+          clearAuthCache();
+          return;
+        }
+
         // Log error but don't retry - Supabase handles retries internally
         console.error('Error refreshing session:', err);
       });
@@ -92,6 +130,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const timeoutId = setTimeout(() => {
       supabase.auth.refreshSession().then(({ data: { session: newSession }, error }) => {
         if (error) {
+          // Check for refresh token errors
+          const isRefreshTokenError = 
+            error.message?.includes('Invalid Refresh Token') ||
+            error.message?.includes('Refresh Token Not Found') ||
+            error.message?.includes('refresh_token_not_found') ||
+            error.status === 401;
+
+          if (isRefreshTokenError) {
+            // Invalid refresh token - clear session
+            console.warn('Refresh token invalid during scheduled refresh, clearing session:', error.message);
+            try {
+              supabase.auth.signOut({ scope: 'local' }).catch(() => {});
+            } catch {
+              // Ignore errors
+            }
+            updateSession(null);
+            clearAuthCache();
+            return;
+          }
+
           // Log but don't retry - Supabase's autoRefreshToken will handle it
           console.warn('Session refresh failed (will retry automatically):', error.message);
           return;
@@ -99,7 +157,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (newSession) {
           updateSession(newSession);
         }
-      }).catch((err) => {
+      }).catch((err: any) => {
+        // Handle refresh token errors
+        const errorMessage = err?.message || 'Unknown error';
+        const isRefreshTokenError = 
+          errorMessage.includes('Invalid Refresh Token') ||
+          errorMessage.includes('Refresh Token Not Found') ||
+          errorMessage.includes('refresh_token_not_found');
+
+        if (isRefreshTokenError) {
+          try {
+            supabase.auth.signOut({ scope: 'local' }).catch(() => {});
+          } catch {
+            // Ignore errors
+          }
+          updateSession(null);
+          clearAuthCache();
+          return;
+        }
+
         // Log error but don't retry - Supabase handles retries internally
         console.error('Error refreshing session:', err);
       });
@@ -653,21 +729,63 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
    * - Single attempt (no manual retries)
    * - Relies on Supabase's built-in autoRefreshToken mechanism
    * - Errors are logged but don't trigger infinite retries
+   * - Handles invalid refresh tokens gracefully
    */
   const refreshSession = useCallback(async () => {
     try {
       const { data: { session }, error } = await supabase.auth.refreshSession();
       
       if (error) {
-        // Log error but don't retry - Supabase's autoRefreshToken handles retries
+        // Check for refresh token errors
+        const isRefreshTokenError = 
+          error.message?.includes('Invalid Refresh Token') ||
+          error.message?.includes('Refresh Token Not Found') ||
+          error.message?.includes('refresh_token_not_found') ||
+          error.status === 401;
+
+        if (isRefreshTokenError) {
+          // Invalid refresh token - clear session and sign out locally
+          console.warn('Refresh token invalid or expired, clearing session:', error.message);
+          try {
+            // Sign out locally to clear invalid session
+            await supabase.auth.signOut({ scope: 'local' });
+          } catch (signOutError) {
+            // Ignore signOut errors
+            console.warn('Error during signOut:', signOutError);
+          }
+          updateSession(null);
+          clearAuthCache();
+          return;
+        }
+
+        // Other errors - log but don't clear session
         console.error('Error refreshing session:', error);
         return;
       }
 
       updateSession(session);
-    } catch (err) {
+    } catch (err: any) {
+      // Handle unexpected errors
+      const errorMessage = err?.message || 'Unknown error';
+      const isRefreshTokenError = 
+        errorMessage.includes('Invalid Refresh Token') ||
+        errorMessage.includes('Refresh Token Not Found') ||
+        errorMessage.includes('refresh_token_not_found');
+
+      if (isRefreshTokenError) {
+        // Try to clear invalid session
+        try {
+          await supabase.auth.signOut({ scope: 'local' });
+        } catch {
+          // Ignore errors
+        }
+        updateSession(null);
+        clearAuthCache();
+        return;
+      }
+
       console.error('Error refreshing session:', err);
-      // Don't clear session on error - let it expire naturally
+      // Don't clear session on other errors - let it expire naturally
       // Supabase's autoRefreshToken will handle retries automatically
     }
   }, [updateSession]);

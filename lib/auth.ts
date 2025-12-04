@@ -94,7 +94,37 @@ class AuthManager {
       try {
         const { data: { session }, error } = await supabase.auth.refreshSession();
 
-        if (error || !session) {
+        // Handle refresh token errors gracefully
+        if (error) {
+          // Check for specific refresh token errors
+          const isRefreshTokenError = 
+            error.message?.includes('Invalid Refresh Token') ||
+            error.message?.includes('Refresh Token Not Found') ||
+            error.message?.includes('refresh_token_not_found') ||
+            error.status === 401;
+
+          if (isRefreshTokenError) {
+            // Invalid refresh token - clear session and localStorage
+            console.warn('Refresh token invalid or expired, clearing session:', error.message);
+            try {
+              // Clear Supabase session from localStorage
+              await supabase.auth.signOut({ scope: 'local' });
+            } catch (signOutError) {
+              // Ignore signOut errors, just clear our cache
+              console.warn('Error during signOut:', signOutError);
+            }
+            this.clearCache();
+            this.processRequestQueue(null, new Error('Session expired. Please sign in again.'));
+            return null;
+          }
+
+          // Other errors - just clear cache
+          console.warn('Session refresh error:', error.message);
+          this.clearCache();
+          return null;
+        }
+
+        if (!session) {
           this.clearCache();
           return null;
         }
@@ -113,9 +143,25 @@ class AuthManager {
         this.processRequestQueue(session.access_token);
 
         return session.access_token;
-      } catch (error) {
+      } catch (error: any) {
+        // Handle unexpected errors
+        const errorMessage = error?.message || 'Unknown error during token refresh';
+        const isRefreshTokenError = 
+          errorMessage.includes('Invalid Refresh Token') ||
+          errorMessage.includes('Refresh Token Not Found') ||
+          errorMessage.includes('refresh_token_not_found');
+
+        if (isRefreshTokenError) {
+          // Try to clear session
+          try {
+            await supabase.auth.signOut({ scope: 'local' });
+          } catch {
+            // Ignore errors
+          }
+        }
+
         this.clearCache();
-        this.processRequestQueue(null, error as Error);
+        this.processRequestQueue(null, new Error(errorMessage));
         return null;
       } finally {
         this.isRefreshing = false;
@@ -224,7 +270,21 @@ export async function authenticatedFetch(
         // Retry with new token
         headers.set('Authorization', `Bearer ${newToken}`);
         return authenticatedFetch(url, { ...options, headers }, retryCount + 1);
+      } else {
+        // Token refresh failed - return 401 response so caller can handle it
+        // This might indicate the user needs to sign in again
+        return response;
       }
+    }
+
+    // Handle 404 Not Found - provide better error context
+    if (response.status === 404) {
+      // Don't retry 404s, but log helpful information
+      console.error('API endpoint not found (404):', {
+        url,
+        method: options.method || 'GET',
+        message: 'The requested resource was not found. This may indicate the backend service is not running or the endpoint URL is incorrect.',
+      });
     }
 
     return response;
