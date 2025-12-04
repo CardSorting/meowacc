@@ -57,10 +57,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
   return (
     <>
       {/* Enhanced Glitter Background Effect */}
-      <div className="fixed inset-0 bg-glitter opacity-40 pointer-events-none z-0"></div>
+      <div className="fixed inset-0 bg-glitter opacity-20 pointer-events-none z-0"></div>
       
-      {/* Solid background color - gradients removed */}
-      <div className="fixed inset-0 bg-gradient-to-br from-[#008080] via-[#0080FF] to-[#8000FF] pointer-events-none z-0"></div>
+      {/* Solid background color - no gradients */}
+      <div className="fixed inset-0 bg-[#0066CC] pointer-events-none z-0"></div>
       
       {/* Floating decorative SVG elements in background */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
@@ -110,34 +110,32 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
               <Sparkle size={16} color="#FF69B4" className="svg-glow" />
             </div>
             <div className="text-4xl filter drop-shadow-lg mb-1 transition-all duration-300 group-active:translate-y-1 group-hover:scale-125 group-hover:rotate-12">💻</div>
-            <span className="text-white bg-gradient-to-r from-[#008080] to-[#00A0A0] text-xs px-2 py-0.5 dotted-border shadow-sm font-pixel group-hover:bg-gradient-to-r group-hover:from-[#00A0A0] group-hover:to-[#008080] transition-all duration-300">My Computer</span>
+            <span className="text-white bg-[#008080] text-xs px-2 py-0.5 dotted-border shadow-sm font-pixel group-hover:bg-[#00A0A0] transition-all duration-300">My Computer</span>
           </div>
           <div className="flex flex-col items-center gap-1 w-20 group pointer-events-auto cursor-pointer relative">
             <div className="absolute -top-1 -right-1 opacity-0 group-hover:opacity-100 transition-opacity">
               <KawaiiStar size={16} color="#FFD700" className="svg-glow" />
             </div>
             <div className="text-4xl filter drop-shadow-lg mb-1 transition-all duration-300 group-active:translate-y-1 group-hover:scale-125 group-hover:rotate-12">🗑️</div>
-            <span className="text-white bg-gradient-to-r from-[#008080] to-[#00A0A0] text-xs px-2 py-0.5 dotted-border shadow-sm font-pixel group-hover:bg-gradient-to-r group-hover:from-[#00A0A0] group-hover:to-[#008080] transition-all duration-300">Recycle Bin</span>
+            <span className="text-white bg-[#008080] text-xs px-2 py-0.5 dotted-border shadow-sm font-pixel group-hover:bg-[#00A0A0] transition-all duration-300">Recycle Bin</span>
           </div>
           <div className="flex flex-col items-center gap-1 w-20 group pointer-events-auto cursor-pointer relative">
             <div className="absolute -top-1 -right-1 opacity-0 group-hover:opacity-100 transition-opacity">
               <KawaiiHeart size={16} color="#FF69B4" className="svg-glow" />
             </div>
             <div className="text-4xl filter drop-shadow-lg mb-1 transition-all duration-300 group-active:translate-y-1 group-hover:scale-125 group-hover:rotate-12">🌐</div>
-            <span className="text-white bg-gradient-to-r from-[#008080] to-[#00A0A0] text-xs px-2 py-0.5 dotted-border shadow-sm font-pixel group-hover:bg-gradient-to-r group-hover:from-[#00A0A0] group-hover:to-[#008080] transition-all duration-300">Internet</span>
+            <span className="text-white bg-[#008080] text-xs px-2 py-0.5 dotted-border shadow-sm font-pixel group-hover:bg-[#00A0A0] transition-all duration-300">Internet</span>
           </div>
         </div>
 
         {/* Main Content */}
         <div className="max-w-6xl w-full z-10 animate-fade-in">
           <Window title={t.landingWelcome} icon="🎨" className="shadow-2xl relative">
-            {/* Enhanced Holographic Sheen Overlay with multiple layers */}
-            <div className="absolute inset-0 bg-gradient-to-br from-transparent via-white/15 to-transparent opacity-50 pointer-events-none animate-shine" style={{ backgroundSize: '200% 200%' }}></div>
-            <div className="absolute inset-0 bg-gradient-to-tl from-transparent via-white/10 to-transparent opacity-40 pointer-events-none animate-shine" style={{ backgroundSize: '200% 200%', animationDelay: '1.5s' }}></div>
+            {/* Simple overlay - no gradients */}
+            <div className="absolute inset-0 bg-white/5 pointer-events-none"></div>
             
-            {/* Enhanced glow border effect with animation */}
-            <div className="absolute -inset-1 bg-gradient-to-r from-gal-pink/30 via-purple-500/30 to-blue-400/30 rounded-sm blur-md opacity-60 animate-pulse"></div>
-            <div className="absolute -inset-2 bg-gradient-to-l from-blue-400/20 via-purple-500/20 to-gal-pink/20 rounded-sm blur-lg opacity-40"></div>
+            {/* Simple border effect - no gradients */}
+            <div className="absolute -inset-1 bg-gal-pink/40 rounded-sm opacity-50"></div>
             
             <div className="p-6 md:p-12 bg-win-gray relative z-10 overflow-hidden">
               {/* Language Switcher - Enhanced top right with SVG decorations */}
@@ -160,7 +158,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                     title={language === 'en' ? '日本語に切り替え' : 'Switch to English'}
                   >
                     {/* Hover glow effect */}
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     
                     <span className="relative z-10 flex items-center gap-2.5">
                       <span className="text-xl group-hover:scale-125 group-hover:rotate-12 transition-all duration-300">
@@ -174,7 +172,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
               </div>
               
               {/* Decorative Top Border */}
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gal-pink to-transparent opacity-50"></div>
+              <div className="absolute top-0 left-0 right-0 h-1 bg-gal-pink opacity-50"></div>
               
               {/* Hero Section - Enhanced with Custom SVGs */}
               <div className="text-center mb-16 relative">
@@ -203,24 +201,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                 <div className="relative inline-block mb-10">
                   {/* Main emoji with enhanced glow and effects */}
                   <div className="relative">
-                    <div className="text-8xl md:text-[12rem] mb-4 animate-bounce relative z-20 drop-shadow-2xl filter" style={{ 
-                      filter: 'drop-shadow(0 0 20px rgba(255,105,180,0.5)) drop-shadow(0 0 40px rgba(255,105,180,0.3))'
-                    }}>🎨</div>
-                    {/* Enhanced glow layers with color */}
-                    <div className="absolute inset-0 text-8xl md:text-[12rem] blur-3xl opacity-50 animate-pulse z-10" style={{ 
-                      filter: 'blur(40px)',
-                      color: '#FF69B4'
-                    }}>🎨</div>
-                    <div className="absolute inset-0 text-8xl md:text-[12rem] blur-2xl opacity-40 animate-pulse z-0" style={{ 
-                      filter: 'blur(30px)',
-                      color: '#FFD700',
-                      animationDelay: '0.5s' 
-                    }}>🎨</div>
-                    <div className="absolute inset-0 text-8xl md:text-[12rem] blur-xl opacity-30 animate-pulse z-0" style={{ 
-                      filter: 'blur(20px)',
-                      color: '#98FF98',
-                      animationDelay: '1s' 
-                    }}>🎨</div>
+                    <div className="text-8xl md:text-[12rem] mb-4 animate-bounce relative z-20 drop-shadow-2xl">🎨</div>
                     
                     {/* Enhanced orbiting SVG elements with more variety */}
                     <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-spin-slow" style={{ animationDuration: '10s' }}>
@@ -257,13 +238,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                   </div>
                 </div>
                 
-                {/* Enhanced title with gradient text and improved styling */}
+                {/* Enhanced title with solid colors for better visibility */}
                 <h1 className="text-5xl md:text-8xl font-gal font-black mb-8 leading-tight relative inline-block">
-                  <span className="relative z-10 text-gradient-rainbow text-shadow-outline animate-text-glow">
+                  <span className="relative z-10 text-white text-shadow-outline">
                     {t.landingTitle}
                   </span>
                   <br />
-                  <span className="text-gradient-y2k inline-block relative z-10 text-shadow-rainbow animate-text-glow" style={{ animationDelay: '0.2s' }}>
+                  <span className="text-gal-pink inline-block relative z-10 text-shadow-outline" style={{ animationDelay: '0.2s' }}>
                     {t.landingTitleHighlight}
                     {/* Enhanced sparkle decorations */}
                     <span className="absolute -top-3 -right-3 animate-bounce">
@@ -276,13 +257,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                       <KawaiiBow size={32} color="#FF69B4" className="svg-glow" />
                     </span>
                   </span>
-                  {/* Enhanced background glow effect for title */}
-                  <div className="absolute inset-0 blur-3xl opacity-40 bg-gradient-kawaii -z-10"></div>
-                  <div className="absolute inset-0 blur-xl opacity-30 bg-gradient-holographic -z-10" style={{ animationDelay: '1s' }}></div>
                 </h1>
                 
-                <p className="text-xl md:text-3xl font-gal mb-12 max-w-4xl mx-auto leading-relaxed font-black relative">
-                  <span className="text-gradient-sunset text-shadow-glow inline-block">
+                <p className="text-2xl md:text-4xl font-gal mb-12 max-w-4xl mx-auto leading-relaxed font-black relative">
+                  <span className="text-white text-shadow-glow inline-block">
                     {t.landingSubtitle}
                   </span>
                   {/* Enhanced decorative elements */}
@@ -307,9 +285,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                 </div>
               </div>
 
-              {/* Enhanced Features Grid with Custom SVGs */}
+              {/* Enhanced Features Grid with Custom SVGs - Solid Colors */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-                <div className="bg-gradient-to-br from-win-light via-gal-pink/5 to-win-light shadow-out p-10 hover:shadow-[0_0_40px_rgba(255,105,180,0.6)] transition-all duration-500 group relative overflow-hidden border-2 border-transparent hover:border-gradient-pink">
+                <div className="bg-win-light shadow-out p-10 hover:shadow-[0_0_40px_rgba(255,105,180,0.6)] transition-all duration-500 group relative overflow-hidden border-2 border-gal-pink/30 hover:border-gal-pink">
                   {/* Enhanced SVG decorative elements */}
                   <div className="absolute top-3 right-3 opacity-20 group-hover:opacity-70 transition-all duration-500 group-hover:scale-125 group-hover:rotate-12">
                     <GradientStar size={44} className="svg-glow" />
@@ -317,10 +295,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                   <div className="absolute bottom-3 left-3 opacity-10 group-hover:opacity-40 transition-all duration-500 group-hover:scale-110">
                     <KawaiiGem size={36} color="#FFD700" className="svg-glow" />
                   </div>
-                  {/* Enhanced hover glow effect with multiple gradients */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-gal-pink/0 via-gal-pink/0 to-gal-pink/0 group-hover:from-gal-pink/20 group-hover:via-yellow-200/15 group-hover:to-gal-pink/20 transition-all duration-500"></div>
-                  <div className="absolute inset-0 bg-gradient-y2k opacity-0 group-hover:opacity-10 transition-all duration-500"></div>
-                  {/* Corner accent with gradient */}
+                  {/* Simple hover effect - solid color */}
+                  <div className="absolute inset-0 bg-gal-pink/0 group-hover:bg-gal-pink/10 transition-all duration-500"></div>
+                  {/* Corner accent */}
                   <div className="absolute top-0 left-0 w-0 h-0 border-t-[20px] border-t-gal-pink/30 border-r-[20px] border-r-transparent group-hover:border-t-gal-pink/60 transition-all duration-500"></div>
                   <div className="relative z-10">
                     <div className="flex items-center gap-4 mb-5">
@@ -330,21 +307,20 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                         <KawaiiMusicNote size={16} color="#FFD700" className="opacity-40 group-hover:opacity-70 transition-opacity" />
                       </div>
                     </div>
-                    <h3 className="font-gal font-black mb-4 text-2xl text-gradient-pink text-shadow-glow group-hover:scale-105 transition-all duration-300">{t.featureDataAnalysis}</h3>
-                    <p className="text-sm md:text-base font-gal text-gray-800 leading-relaxed font-bold">
+                    <h3 className="font-gal font-black mb-4 text-2xl md:text-3xl text-gal-pink text-shadow-glow group-hover:scale-105 transition-all duration-300">{t.featureDataAnalysis}</h3>
+                    <p className="text-base md:text-lg font-gal text-gray-900 leading-relaxed font-black">
                       {t.featureDataAnalysisDesc}
                     </p>
                   </div>
                 </div>
-                <div className="bg-gradient-to-br from-win-light via-gal-pink/5 to-win-light shadow-out p-10 hover:shadow-[0_0_40px_rgba(255,105,180,0.6)] transition-all duration-500 group relative overflow-hidden border-2 border-transparent hover:border-gradient-pink">
+                <div className="bg-win-light shadow-out p-10 hover:shadow-[0_0_40px_rgba(255,105,180,0.6)] transition-all duration-500 group relative overflow-hidden border-2 border-gal-pink/30 hover:border-gal-pink">
                   <div className="absolute top-3 right-3 opacity-20 group-hover:opacity-70 transition-all duration-500 group-hover:scale-125 group-hover:rotate-12">
                     <KawaiiHeart size={44} color="#FF69B4" className="svg-glow" />
                   </div>
                   <div className="absolute bottom-3 left-3 opacity-10 group-hover:opacity-40 transition-all duration-500 group-hover:scale-110">
                     <KawaiiFlower size={36} color="#FF69B4" className="svg-glow" />
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-br from-gal-pink/0 via-gal-pink/0 to-gal-pink/0 group-hover:from-gal-pink/20 group-hover:via-pink-200/15 group-hover:to-gal-pink/20 transition-all duration-500"></div>
-                  <div className="absolute inset-0 bg-gradient-kawaii opacity-0 group-hover:opacity-10 transition-all duration-500"></div>
+                  <div className="absolute inset-0 bg-gal-pink/0 group-hover:bg-gal-pink/10 transition-all duration-500"></div>
                   <div className="absolute top-0 left-0 w-0 h-0 border-t-[20px] border-t-gal-pink/30 border-r-[20px] border-r-transparent group-hover:border-t-gal-pink/60 transition-all duration-500"></div>
                   <div className="relative z-10">
                     <div className="flex items-center gap-4 mb-5">
@@ -354,21 +330,20 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                         <KawaiiCandy className="opacity-40 group-hover:opacity-70 transition-opacity" />
                       </div>
                     </div>
-                    <h3 className="font-gal font-black mb-4 text-2xl text-gradient-pink text-shadow-glow group-hover:scale-105 transition-all duration-300">{t.featureKawaiiMagic}</h3>
-                    <p className="text-sm md:text-base font-gal text-gray-800 leading-relaxed font-bold">
+                    <h3 className="font-gal font-black mb-4 text-2xl md:text-3xl text-gal-pink text-shadow-glow group-hover:scale-105 transition-all duration-300">{t.featureKawaiiMagic}</h3>
+                    <p className="text-base md:text-lg font-gal text-gray-900 leading-relaxed font-black">
                       {t.featureKawaiiMagicDesc}
                     </p>
                   </div>
                 </div>
-                <div className="bg-gradient-to-br from-win-light via-gal-mint/5 to-win-light shadow-out p-10 hover:shadow-[0_0_40px_rgba(152,255,152,0.6)] transition-all duration-500 group relative overflow-hidden border-2 border-transparent hover:border-gradient-pink">
+                <div className="bg-win-light shadow-out p-10 hover:shadow-[0_0_40px_rgba(152,255,152,0.6)] transition-all duration-500 group relative overflow-hidden border-2 border-gal-mint/30 hover:border-gal-mint">
                   <div className="absolute top-3 right-3 opacity-20 group-hover:opacity-70 transition-all duration-500 group-hover:scale-125 group-hover:rotate-12">
                     <Sparkle size={44} color="#98FF98" className="svg-glow" />
                   </div>
                   <div className="absolute bottom-3 left-3 opacity-10 group-hover:opacity-40 transition-all duration-500 group-hover:scale-110">
                     <KawaiiBalloon size={36} color="#98FF98" className="svg-glow" />
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-br from-gal-mint/0 via-gal-mint/0 to-gal-mint/0 group-hover:from-gal-mint/20 group-hover:via-green-200/15 group-hover:to-gal-mint/20 transition-all duration-500"></div>
-                  <div className="absolute inset-0 bg-gradient-sunset opacity-0 group-hover:opacity-10 transition-all duration-500"></div>
+                  <div className="absolute inset-0 bg-gal-mint/0 group-hover:bg-gal-mint/10 transition-all duration-500"></div>
                   <div className="absolute top-0 left-0 w-0 h-0 border-t-[20px] border-t-gal-mint/30 border-r-[20px] border-r-transparent group-hover:border-t-gal-mint/60 transition-all duration-500"></div>
                   <div className="relative z-10">
                     <div className="flex items-center gap-4 mb-5">
@@ -378,8 +353,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                         <KawaiiGem size={16} color="#98FF98" className="opacity-40 group-hover:opacity-70 transition-opacity" />
                       </div>
                     </div>
-                    <h3 className="font-gal font-black mb-4 text-2xl text-gradient-pink text-shadow-glow group-hover:scale-105 transition-all duration-300">{t.featureEasyExport}</h3>
-                    <p className="text-sm md:text-base font-gal text-gray-800 leading-relaxed font-bold">
+                    <h3 className="font-gal font-black mb-4 text-2xl md:text-3xl text-gal-mint text-shadow-glow group-hover:scale-105 transition-all duration-300">{t.featureEasyExport}</h3>
+                    <p className="text-base md:text-lg font-gal text-gray-900 leading-relaxed font-black">
                       {t.featureEasyExportDesc}
                     </p>
                   </div>
@@ -390,7 +365,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
               <div className="mb-16">
                 <div className="text-center mb-10">
                   <h2 className="text-4xl md:text-5xl font-gal font-black mb-6 relative inline-block">
-                    <span className="text-gradient-rainbow text-shadow-rainbow relative z-10 animate-text-glow">{t.howItWorks}</span>
+                    <span className="text-gal-pink text-shadow-outline relative z-10">{t.howItWorks}</span>
                     {/* Enhanced background decoration */}
                     <div className="absolute -top-2 -left-2 opacity-40 animate-pulse-glow">
                       <GradientStar size={70} className="svg-glow" />
@@ -404,13 +379,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                   </h2>
                   {/* Enhanced SVG divider */}
                   <div className="flex items-center justify-center gap-4 my-6">
-                    <div className="flex-1 h-1 bg-gradient-to-r from-transparent via-gal-pink/50 to-gal-pink/50"></div>
+                    <div className="flex-1 h-1 bg-gal-pink/50"></div>
                     <div className="flex items-center gap-2">
                       <KawaiiStar size={28} color="#FF69B4" className="svg-glow animate-pulse" />
                       <KawaiiHeart size={24} color="#FFD700" className="svg-glow animate-pulse" style={{ animationDelay: '0.3s' }} />
                       <KawaiiStar size={28} color="#98FF98" className="svg-glow animate-pulse" style={{ animationDelay: '0.6s' }} />
                     </div>
-                    <div className="flex-1 h-1 bg-gradient-to-l from-transparent via-gal-pink/50 to-gal-pink/50"></div>
+                    <div className="flex-1 h-1 bg-gal-pink/50"></div>
                   </div>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
@@ -430,29 +405,28 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                         <KawaiiGem size={24} color={item.accent} />
                       </div>
                       {/* Hover background effect */}
-                      <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-transparent group-hover:from-gal-pink/10 group-hover:via-transparent group-hover:to-transparent transition-all duration-500"></div>
-                      {/* Enhanced step badge with gradient */}
-                      <div className="absolute -top-3 -left-3 w-12 h-12 bg-gradient-kawaii rounded-full flex items-center justify-center text-white font-pixel font-bold text-lg shadow-out group-hover:scale-125 group-hover:rotate-12 transition-all duration-500 border-2 border-white relative overflow-hidden">
-                        <div className="absolute inset-0 bg-gradient-holographic opacity-30"></div>
+                      <div className="absolute inset-0 bg-gal-pink/0 group-hover:bg-gal-pink/10 transition-all duration-500"></div>
+                      {/* Enhanced step badge - solid color */}
+                      <div className="absolute -top-3 -left-3 w-12 h-12 bg-gal-pink rounded-full flex items-center justify-center text-white font-pixel font-bold text-lg shadow-out group-hover:scale-125 group-hover:rotate-12 transition-all duration-500 border-2 border-white relative">
                         <span className="relative z-10 text-shadow-3d">{item.step}</span>
                       </div>
                       {/* Connecting line (hidden on last item) */}
                       {idx < 3 && (
-                        <div className="hidden md:block absolute top-1/2 -right-3 w-6 h-0.5 bg-gradient-to-r from-gal-pink/50 to-transparent group-hover:from-gal-pink group-hover:w-8 transition-all duration-500"></div>
+                        <div className="hidden md:block absolute top-1/2 -right-3 w-6 h-0.5 bg-gal-pink/50 group-hover:bg-gal-pink group-hover:w-8 transition-all duration-500"></div>
                       )}
                       <div className="relative z-10">
                         <div className="text-5xl mb-4 group-hover:scale-125 group-hover:rotate-12 transition-all duration-500 filter drop-shadow-md">{item.icon}</div>
-                        <h4 className="font-gal font-black mb-2 text-lg text-gradient-pink text-shadow-glow group-hover:scale-105 transition-all duration-300">{item.title}</h4>
-                        <p className="text-xs md:text-sm font-gal text-gray-700 leading-relaxed font-bold">{item.desc}</p>
+                        <h4 className="font-gal font-black mb-2 text-lg md:text-xl text-gal-pink text-shadow-glow group-hover:scale-105 transition-all duration-300">{item.title}</h4>
+                        <p className="text-sm md:text-base font-gal text-gray-900 leading-relaxed font-black">{item.desc}</p>
                       </div>
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* Enhanced CTA Section */}
+              {/* Enhanced CTA Section - Solid Colors */}
               <div className="mb-12">
-                <div className="bg-gradient-kawaii/30 border-2 border-gradient-rainbow shadow-out p-10 md:p-12 text-center relative overflow-hidden">
+                <div className="bg-gal-pink/20 border-2 border-gal-pink shadow-out p-10 md:p-12 text-center relative overflow-hidden">
                   {/* Enhanced animated background pattern */}
                   <div className="absolute inset-0 opacity-15">
                     <div className="absolute top-0 left-0 w-full h-full bg-glitter"></div>
@@ -486,8 +460,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                   
                   <div className="relative z-10">
                     <h3 className="text-3xl md:text-4xl font-gal font-black mb-6 relative inline-block">
-                      <span className="text-gradient-rainbow text-shadow-rainbow animate-text-glow">
-                        {t.ctaTitle} <span className="text-gradient-y2k">{t.ctaTitleHighlight}</span>?
+                      <span className="text-white text-shadow-outline">
+                        {t.ctaTitle} <span className="text-gal-pink">{t.ctaTitleHighlight}</span>?
                       </span>
                       <span className="ml-3 inline-block animate-bounce-rotate text-4xl filter drop-shadow-lg">🎨</span>
                       {/* Enhanced decorative sparkles */}
@@ -501,8 +475,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                         <KawaiiBow size={36} color="#FF69B4" className="svg-glow" />
                       </span>
                     </h3>
-                    <p className="text-lg md:text-xl font-gal mb-8 max-w-3xl mx-auto font-black leading-relaxed">
-                      <span className="text-gradient-sunset text-shadow-glow">
+                    <p className="text-xl md:text-2xl font-gal mb-8 max-w-3xl mx-auto font-black leading-relaxed">
+                      <span className="text-white text-shadow-glow">
                         {t.ctaSubtitle}
                       </span>
                     </p>
@@ -514,16 +488,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                           setAuthMode('signup');
                           setShowAuthModal(true);
                         }}
-                        className="min-w-[260px] text-xl py-5 relative overflow-hidden group border-2 border-gradient-rainbow hover:border-gradient-rainbow transition-all duration-300 bg-gradient-kawaii/20 hover:bg-gradient-kawaii/30"
+                        className="min-w-[260px] text-xl py-5 relative overflow-hidden group border-2 border-gal-pink hover:border-gal-pink transition-all duration-300 bg-gal-pink/30 hover:bg-gal-pink/40"
                       >
                         <span className="relative z-10 flex items-center justify-center gap-3">
                           <span className="group-hover:animate-spin-slow inline-block text-3xl filter drop-shadow-lg">🚀</span>
-                          <span className="font-bold text-lg text-gradient-pink text-shadow-glow">{t.getStarted}</span>
+                          <span className="font-bold text-lg text-white text-shadow-glow">{t.getStarted}</span>
                           <GradientStar size={24} className="opacity-60 group-hover:opacity-100 transition-opacity svg-glow" />
                         </span>
-                        <div className="absolute inset-0 bg-gradient-to-r from-gal-pink/40 via-transparent to-gal-pink/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                        <div className="absolute inset-0 bg-gradient-to-br from-white/0 via-white/0 to-white/0 group-hover:from-white/15 group-hover:via-white/8 group-hover:to-white/15 transition-all duration-300"></div>
-                        <div className="absolute inset-0 bg-gradient-holographic opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+                        <div className="absolute inset-0 bg-gal-pink/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                       </Y2KButton>
                       <Y2KButton
                         variant="secondary"
@@ -531,15 +503,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                           setAuthMode('login');
                           setShowAuthModal(true);
                         }}
-                        className="min-w-[260px] text-xl py-5 relative overflow-hidden group border-2 border-gradient-pink hover:border-gradient-pink transition-all duration-300 bg-gradient-sunset/20 hover:bg-gradient-sunset/30"
+                        className="min-w-[260px] text-xl py-5 relative overflow-hidden group border-2 border-gal-mint hover:border-gal-mint transition-all duration-300 bg-gal-mint/30 hover:bg-gal-mint/40"
                       >
                         <span className="relative z-10 flex items-center justify-center gap-3">
                           <span className="group-hover:scale-110 transition-transform duration-300 inline-block text-3xl filter drop-shadow-lg">🔑</span>
-                          <span className="font-bold text-lg text-gradient-y2k text-shadow-glow">{t.signIn}</span>
+                          <span className="font-bold text-lg text-white text-shadow-glow">{t.signIn}</span>
                           <KawaiiHeart size={20} color="#FF69B4" className="opacity-60 group-hover:opacity-100 transition-opacity svg-glow" />
                         </span>
-                        <div className="absolute inset-0 bg-gradient-to-br from-white/0 via-white/0 to-white/0 group-hover:from-white/15 group-hover:via-white/8 group-hover:to-white/15 transition-all duration-300"></div>
-                        <div className="absolute inset-0 bg-gradient-y2k opacity-0 group-hover:opacity-15 transition-opacity duration-300"></div>
+                        <div className="absolute inset-0 bg-gal-mint/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                       </Y2KButton>
                     </div>
                   </div>
@@ -557,9 +528,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                     </div>
                   </div>
                   
-                  <div className="inline-flex items-center gap-4 bg-gradient-to-r from-win-light via-gal-pink/10 to-win-light shadow-in px-8 py-4 rounded-sm border-2 border-win-shadow relative overflow-hidden group">
-                    {/* Animated background shimmer */}
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 animate-shimmer"></div>
+                  <div className="inline-flex items-center gap-4 bg-win-light shadow-in px-8 py-4 rounded-sm border-2 border-win-shadow relative overflow-hidden group">
+                    {/* Simple hover effect */}
+                    <div className="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                     
                     {/* Enhanced SVG decorations */}
                     <div className="absolute -left-3 -top-3 animate-pulse-glow">
@@ -586,8 +557,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                     <span className="text-xl animate-pulse-glow relative z-10">
                       <Sparkle size={24} color="#FF69B4" className="svg-glow" />
                     </span>
-                    <p className="text-base md:text-lg font-gal text-gray-800 font-black relative z-10">
-                      {t.freeToUse}
+                    <p className="text-lg md:text-xl font-gal text-gray-900 font-black relative z-10">
+                      <span className="text-gal-pink">
+                        {t.freeToUse}
+                      </span>
                     </p>
                     <span className="text-xl animate-pulse-glow relative z-10" style={{ animationDelay: '0.5s' }}>
                       <Sparkle size={24} color="#FF69B4" className="svg-glow" />
@@ -605,7 +578,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
               
               {/* Language Switcher - Enhanced Integrated Section */}
               <div className="mt-12 flex justify-center">
-                <div className="inline-flex items-center gap-5 bg-gradient-to-r from-win-light via-gal-pink/5 to-win-light shadow-out px-8 py-5 border-2 border-win-shadow relative group overflow-visible">
+                <div className="inline-flex items-center gap-5 bg-win-light shadow-out px-8 py-5 border-2 border-win-shadow relative group overflow-visible">
                   {/* Enhanced Decorative SVG elements */}
                   <div className="absolute -left-3 -top-3 opacity-70 group-hover:opacity-100 transition-opacity animate-pulse-glow">
                     <KawaiiStar size={24} color="#FFD700" className="svg-glow" />
@@ -620,16 +593,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                     <KawaiiGem size={22} color="#98FF98" className="svg-glow" />
                   </div>
                   
-                  {/* Enhanced background glow on hover */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-gal-pink/0 via-gal-pink/0 to-gal-pink/0 group-hover:from-gal-pink/15 group-hover:via-purple-200/10 group-hover:to-gal-pink/15 transition-all duration-500"></div>
+                  {/* Simple hover effect */}
+                  <div className="absolute inset-0 bg-gal-pink/0 group-hover:bg-gal-pink/10 transition-all duration-500"></div>
                   
                   {/* Corner accents */}
                   <div className="absolute top-0 left-0 w-0 h-0 border-t-[15px] border-t-gal-pink/20 border-r-[15px] border-r-transparent group-hover:border-t-gal-pink/40 transition-all duration-500"></div>
                   <div className="absolute top-0 right-0 w-0 h-0 border-t-[15px] border-t-gal-pink/20 border-l-[15px] border-l-transparent group-hover:border-t-gal-pink/40 transition-all duration-500"></div>
                   
-                  <span className="text-lg font-gal font-black relative z-10 flex items-center gap-3">
+                  <span className="text-xl font-gal font-black relative z-10 flex items-center gap-3">
                     <span className="text-2xl filter drop-shadow-md">🌐</span>
-                    <span className="text-gradient-pink text-shadow-glow">{language === 'en' ? 'Language' : '言語'}:</span>
+                    <span className="text-gal-pink text-shadow-glow">{language === 'en' ? 'Language' : '言語'}:</span>
                   </span>
                   
                   <div className="relative z-10">
@@ -641,9 +614,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
                       className="bg-win-gray shadow-out px-6 py-3 font-pixel text-sm text-black hover:brightness-110 active:shadow-in active:translate-y-[1px] transition-all flex items-center gap-3 group relative overflow-hidden border-2 border-win-shadow hover:border-gal-pink/30"
                       title={language === 'en' ? '日本語に切り替え' : 'Switch to English'}
                     >
-                      {/* Enhanced hover glow effect */}
-                      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                      <div className="absolute inset-0 bg-gradient-to-br from-gal-pink/0 via-gal-pink/0 to-gal-pink/0 group-hover:from-gal-pink/10 group-hover:via-transparent group-hover:to-gal-pink/10 transition-all duration-300"></div>
+                      {/* Simple hover effect */}
+                      <div className="absolute inset-0 bg-white/15 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                      <div className="absolute inset-0 bg-gal-pink/0 group-hover:bg-gal-pink/10 transition-all duration-300"></div>
                       
                       <span className="relative z-10 flex items-center gap-3">
                         <span className="text-2xl group-hover:scale-125 group-hover:rotate-12 transition-all duration-300 filter drop-shadow-md">
@@ -661,22 +634,22 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
         </div>
 
         {/* Enhanced Taskbar */}
-        <div className="fixed bottom-0 left-0 right-0 h-10 bg-gradient-to-r from-win-gray via-[#C8C8C8] to-win-gray shadow-out flex items-center px-2 gap-1 z-50 border-t-2 border-white/30">
-          <button className="flex items-center gap-1.5 px-3 py-1 bg-gradient-to-b from-[#D4D4D4] to-win-gray shadow-out active:shadow-in font-bold text-sm hover:brightness-110 active:translate-y-[1px] transition-all duration-200 group relative overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+        <div className="fixed bottom-0 left-0 right-0 h-10 bg-win-gray shadow-out flex items-center px-2 gap-1 z-50 border-t-2 border-white/30">
+          <button className="flex items-center gap-1.5 px-3 py-1 bg-[#D4D4D4] shadow-out active:shadow-in font-bold text-sm hover:brightness-110 active:translate-y-[1px] transition-all duration-200 group relative overflow-hidden">
+            <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
             <span className="font-gal italic font-black relative z-10 flex items-center gap-1.5">
               <span className="text-base group-hover:scale-110 transition-transform duration-300">🪟</span>
               <span>Start</span>
             </span>
           </button>
-          <div className="w-[2px] h-7 bg-gradient-to-b from-gray-500 via-gray-400 to-gray-500 mx-1 shadow-in"></div>
+          <div className="w-[2px] h-7 bg-gray-500 mx-1 shadow-in"></div>
           <div className="flex-1 flex items-center gap-1">
             {/* Optional taskbar icons */}
             <div className="flex items-center gap-1 opacity-60">
               <div className="w-6 h-6 bg-win-gray shadow-out flex items-center justify-center text-xs">📁</div>
             </div>
           </div>
-          <div className="bg-gradient-to-b from-[#B0B0B0] to-win-gray shadow-in px-4 py-1 text-xs flex items-center gap-2.5 border-2 border-win-shadow">
+          <div className="bg-[#B0B0B0] shadow-in px-4 py-1 text-xs flex items-center gap-2.5 border-2 border-win-shadow">
             <span className="w-5 h-5 flex items-center justify-center text-sm filter drop-shadow-sm">🔈</span>
             <span className="hidden sm:inline font-pixel font-bold text-gray-800">11:59 PM</span>
             {/* Decorative sparkle */}
