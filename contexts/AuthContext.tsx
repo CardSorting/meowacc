@@ -143,7 +143,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           return;
         }
 
-        // Single attempt - Supabase handles retries internally
+        // Get initial session - this will trigger INITIAL_SESSION event in onAuthStateChange
+        // The listener will handle setting initialized state
         const { data: { session }, error } = await supabase.auth.getSession();
         
         if (!mounted) return;
@@ -151,30 +152,86 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (error) {
           // Log error but don't retry manually - Supabase handles it
           console.error('Error getting initial session:', error);
+          // If there's an error, we still need to mark as initialized
+          setInitialized(true);
+          setLoading(false);
         }
         
-        updateSession(session);
-        setLoading(false);
-        setInitialized(true);
+        // Note: onAuthStateChange will fire with INITIAL_SESSION event
+        // and handle updating session and initialized state
+        // We update here as a fallback, but the listener is the source of truth
+        if (session) {
+          updateSession(session);
+        }
       } catch (err) {
         if (!mounted) return;
         console.error('Error initializing auth:', err);
-        setLoading(false);
+        // On error, mark as initialized so app can continue
         setInitialized(true);
+        setLoading(false);
       }
     };
 
-    initializeAuth();
-
-    // Listen for auth state changes
+    // Listen for auth state changes FIRST
+    // This is the single source of truth for auth state per Supabase best practices
+    // The listener must be set up before getSession() to catch INITIAL_SESSION event
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
+    } = supabase.auth.onAuthStateChange((event, session) => {
       if (!mounted) return;
       
-      updateSession(session);
-      setLoading(false);
+      // Handle different auth events according to Supabase best practices
+      switch (event) {
+        case 'INITIAL_SESSION':
+          // Initial session loaded - this happens on app startup
+          updateSession(session);
+          setLoading(false);
+          setInitialized(true);
+          break;
+          
+        case 'SIGNED_IN':
+          // User successfully signed in - session is now available
+          updateSession(session);
+          setLoading(false);
+          break;
+          
+        case 'SIGNED_OUT':
+          // User signed out - clear session
+          updateSession(null);
+          clearAuthCache();
+          setLoading(false);
+          break;
+          
+        case 'TOKEN_REFRESHED':
+          // Token was refreshed - update session with new tokens
+          if (session) {
+            updateSession(session);
+          }
+          break;
+          
+        case 'USER_UPDATED':
+          // User metadata was updated - refresh session
+          if (session) {
+            updateSession(session);
+          }
+          break;
+          
+        case 'PASSWORD_RECOVERY':
+          // Password recovery flow initiated
+          updateSession(session);
+          setLoading(false);
+          break;
+          
+        default:
+          // For any other events, update session if available
+          updateSession(session);
+          setLoading(false);
+      }
     });
+
+    // Initialize auth after listener is set up
+    // This ensures INITIAL_SESSION event is caught by the listener
+    initializeAuth();
 
     return () => {
       mounted = false;
@@ -210,7 +267,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         { operation: 'signIn', component: 'AuthContext' }
       );
 
-      updateSession(result.session);
+      // According to Supabase best practices, we should rely on onAuthStateChange
+      // to update the session state. The listener will fire with 'SIGNED_IN' event.
+      // However, we can update immediately for better UX, and the listener will
+      // ensure consistency if there's any timing issue.
+      if (result.session) {
+        updateSession(result.session);
+      }
+      // Note: onAuthStateChange will fire with 'SIGNED_IN' event and update state
+      // This ensures state consistency even if there are timing issues
+
       return { error: null };
     } catch (err) {
       // Handle errors with proper classification
