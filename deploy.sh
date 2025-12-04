@@ -52,17 +52,23 @@ if [ -z "$GEMINI_API_KEY" ]; then
     echo -e "${YELLOW}   Checking for .env.local file...${NC}"
     if [ -f .env.local ]; then
         export GEMINI_API_KEY=$(grep "^GEMINI_API_KEY=" .env.local | cut -d '=' -f2- | tr -d '"' | tr -d "'")
-        if [ ! -z "$GEMINI_API_KEY" ]; then
-            echo -e "${GREEN}✅ Found GEMINI_API_KEY in .env.local${NC}"
-        else
-            echo -e "${RED}❌ Error: GEMINI_API_KEY not found in .env.local${NC}"
-            echo -e "${YELLOW}   Please set GEMINI_API_KEY environment variable or add it to .env.local${NC}"
-            exit 1
-        fi
+    fi
+    # Try to get from GCP secrets if available
+    if [ -z "$GEMINI_API_KEY" ] && [ ! -z "$GCP_PROJECT_ID" ]; then
+        echo -e "${BLUE}   Fetching GEMINI_API_KEY from GCP secrets...${NC}"
+        export GEMINI_API_KEY=$(gcloud secrets versions access latest --secret=GEMINI_API_KEY --project=$GCP_PROJECT_ID 2>/dev/null || echo "")
+    fi
+    # Try to get from ev. file as fallback
+    if [ -z "$GEMINI_API_KEY" ] && [ -f "ev." ]; then
+        export GEMINI_API_KEY=$(grep "^GEMINI_API_KEY=" ev. | cut -d '=' -f2- | tr -d '"' | tr -d "'" || echo "")
+    fi
+    if [ ! -z "$GEMINI_API_KEY" ]; then
+        echo -e "${GREEN}✅ Found GEMINI_API_KEY${NC}"
     else
         echo -e "${RED}❌ Error: GEMINI_API_KEY is required for deployment${NC}"
         echo -e "${YELLOW}   Set it with: export GEMINI_API_KEY=your_api_key${NC}"
         echo -e "${YELLOW}   Or create .env.local with: GEMINI_API_KEY=your_api_key${NC}"
+        echo -e "${YELLOW}   Or ensure it exists in GCP Secret Manager${NC}"
         exit 1
     fi
 fi
@@ -77,11 +83,24 @@ if [ -z "$VITE_SUPABASE_URL" ]; then
         echo -e "${BLUE}   Fetching VITE_SUPABASE_URL from GCP secrets...${NC}"
         export VITE_SUPABASE_URL=$(gcloud secrets versions access latest --secret=supabase-url --project=$GCP_PROJECT_ID 2>/dev/null || echo "")
     fi
+    # Try to get from ev. file as fallback
+    if [ -z "$VITE_SUPABASE_URL" ] && [ -f "ev." ]; then
+        export VITE_SUPABASE_URL=$(grep "^VITE_SUPABASE_URL=" ev. | cut -d '=' -f2- | tr -d '"' | tr -d "'" || echo "")
+    fi
 fi
 
 if [ -z "$VITE_SUPABASE_ANON_KEY" ]; then
     if [ -f .env.local ]; then
         export VITE_SUPABASE_ANON_KEY=$(grep "^VITE_SUPABASE_ANON_KEY=" .env.local | cut -d '=' -f2- | tr -d '"' | tr -d "'" || echo "")
+    fi
+    # Try to get from GCP secrets if available
+    if [ -z "$VITE_SUPABASE_ANON_KEY" ] && [ ! -z "$GCP_PROJECT_ID" ]; then
+        echo -e "${BLUE}   Fetching VITE_SUPABASE_ANON_KEY from GCP secrets...${NC}"
+        export VITE_SUPABASE_ANON_KEY=$(gcloud secrets versions access latest --secret=supabase-anon-key --project=$GCP_PROJECT_ID 2>/dev/null || echo "")
+    fi
+    # Try to get from ev. file as fallback
+    if [ -z "$VITE_SUPABASE_ANON_KEY" ] && [ -f "ev." ]; then
+        export VITE_SUPABASE_ANON_KEY=$(grep "^VITE_SUPABASE_ANON_KEY=" ev. | cut -d '=' -f2- | tr -d '"' | tr -d "'" || echo "")
     fi
     # Use default from documentation if not found
     if [ -z "$VITE_SUPABASE_ANON_KEY" ]; then
